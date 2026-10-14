@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "frontier-tuning-preview",
+  "version": "1.0.0-preview",
+  "description": "Frontier Tuning Preview skills-only package. Guide Setup, Baseline, Optimize and Deploy with native decision choices through the installed Frontier Tuning CLI.",
+  "author": {
+    "name": "Microsoft",
+    "url": "https://www.microsoft.com"
+  },
+  "homepage": "https://github.com/microsoft/frontier-tuning-ghcp-plugin",
+  "repository": "https://github.com/microsoft/frontier-tuning-ghcp-plugin",
+  "license": "MIT",
+  "keywords": [
+    "frontier-tuning",
+    "agent-learning-environment",
+    "evaluation",
+    "fine-tuning",
+    "microsoft-365-copilot"
+  ]
+}
