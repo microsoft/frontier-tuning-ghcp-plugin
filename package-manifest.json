@@ -1,11 +1,11 @@
 {
   "name": "frontier-tuning-preview",
   "version": "1.0.0-preview",
-  "buildId": "1f522f04346dcd4c1aa56e2c38e1fd0fb38744539a57d3282bdc219956e59d7f",
+  "buildId": "cb1a5599a9154c2448ec35cbd4778c699b2ab6518a5fc9576b7ec330fc5627d9",
   "files": [
     {
       "path": "README.md",
-      "sha256": "d5c7ed39402eff3167159b333a5d2a9da4e0270b29416d79c6787a43f9b4816c"
+      "sha256": "245762bfcc172368d6ffcd5cd17048d2e2e3ab6723e752a065372fe8bdc97aec"
     },
     {
       "path": "plugin.json",
