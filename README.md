@@ -1,6 +1,6 @@
 # Frontier Tuning Preview
 
-Version `1.0.0-preview` is a skills-only development candidate for
+Version `1.0.1-preview` is a skills-only development candidate for
 conversational **Setup → Baseline → Optimize → Deploy** through Frontier Tuning CLI.
 
 Ask Copilot:
@@ -43,7 +43,8 @@ after installing or updating, then ask Copilot to start tuning a workflow.
 Start with the [guide](skills/frontier-tuning-preview/GUIDE.md).
 The [preview scope](skills/frontier-tuning-preview/references/preview-scope.md)
 describes the delivered content and release acceptance.
-The human owns CLI installation, authentication and access.
+Copilot checks the CLI first and, with your approval at each step, can install
+it, sign you in and relay the preview terms for your acceptance.
 
 This repository holds the released plugin; each release replaces it.
 For help, see [support](https://github.com/microsoft/frontier-tuning-ghcp-plugin/blob/main/SUPPORT.md);

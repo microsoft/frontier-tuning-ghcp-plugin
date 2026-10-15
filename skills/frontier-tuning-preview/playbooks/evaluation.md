@@ -125,17 +125,34 @@ supported first evaluation as a different action rather than silently replacing 
    Explain only material new choices or missing prerequisites. No optimistic
    cost/ETA or hidden whole-workspace default. Instructions prohibiting writes
    are not proof that the execution path technically suppresses them.
-3. Start `evaluate start` using explicit `-e`, `--sample-id`, `--skill-id`,
-   `--base-model` and `--strategy` ([the recipes](tuning-flows.md)).
-   Repeat `--sample-id` for each agreed case. With `--per-model`, report every returned job;
-   never report only the first while presenting the whole comparison.
+3. Start the run with this exact form. Repeat `--sample-id` for each agreed case.
+   For several models, repeat `--base-model`. Add `--per-model` only when one job
+   per model was agreed; without it they form one blended job:
+   `frontier-tuning -o json -e "<ale-id>" evaluate start --skill-id "<skill-id>" --base-model "<model-id>" --sample-id "<sample-id>" --strategy "Simple"`.
+   [The recipes](tuning-flows.md) cover other strategies and comparisons. With `--per-model`, report every returned job;
+   never report only the first while presenting the whole comparison. Right
+   after the start, read no status and look for no wait command. With background
+   commands, start the waiter in step 5. Without them, report the receipt, tell the
+   person to ask for an update, and end the turn.
 4. Preserve the actual returned job/run IDs, requested settings and submission
-   time. After an exact read establishes the run, show its status and identity
-   in chat. Quietly verify before claiming success.
+   time. The returned receipt establishes the run: show its status and identity
+   in chat without a separate status read. Quietly verify before claiming success.
    A known pre-dispatch refusal preserves the unused request/target; an unknown
    actual effect requires exact reads, not another submission. Honor cancellation.
-5. Read `evaluate status "<run-id>"` and
-   `evaluate results "<run-id>" --samples --schema samples-v1`. Read job-list state, detailed results
+5. Without background commands, the `evaluate start` receipt is the run's
+   current status, and a status read right after it only repeats it. Report the
+   receipt, tell the person to ask for an update when they want one, and end the
+   turn. Read `evaluate status "<run-id>"` only after they ask, even if they asked
+   to see results when it finishes.
+   Otherwise start one [evaluation waiter](../references/cli.md#wait-for-an-evaluation)
+   per returned job as an attached background command, then end the turn without
+   reading or waiting on its output.
+   The agent issues no status reads of its own while a waiter runs, unless
+   the person asks. When the host reports that a waiter exited, act on its
+   [exit code](../references/cli.md#wait-for-an-evaluation); after success, read
+   `evaluate results "<run-id>" --samples --schema samples-v1`, and for a Baseline
+   continue [Baseline review](evaluate.md#2-review-answers-and-quality-checks) in
+   the order that exit code gives. Read job-list state, detailed results
    and diagnostics as separately timed observations. Derive elapsed time from
    the evaluation's `CreatedAt` (`+00:00` UTC) against the current UTC time, as in
    [While a run is in progress](tuning-flows.md#while-a-run-is-in-progress).
@@ -312,6 +329,7 @@ invocation rows; call out the row/sample basis before treating a small
 difference as a behavior change.
 
 Show the identified evaluation's answers, grader reasoning and status in chat.
+For a Baseline review, start with the [results table and usage](../references/baseline-review.md).
 Inspection, comparison baseline and acceptance are separate choices. Do not
 add a second chat polling loop or silently monitor other jobs.
 If the detail is unread, report the gap without a performance verdict.

@@ -54,9 +54,10 @@ or transfer earlier approvals.
 
 For an Environment-role denial, preserve the exact ALE and required role
 and seek its owner's assistance. Do not downgrade clients, change identity or
-grant permissions automatically. A preview-terms notice is a separate human
-decision before explicit login, not an authentication defect or a setup consent.
-Use the supported human sign-in and configuration recovery for the selected CLI.
+grant permissions automatically. A preview-terms notice is not an authentication
+defect; handle it as in [Preview terms](setup.md#6-preview-terms), before the explicit login.
+For a missing or expired sign-in, follow [Sign in](setup.md#5-sign-in), with the
+person's approval at each step.
 Never infer authorization from a read error.
 
 For a pending execution requiring user input, show the actual request and
@@ -122,7 +123,8 @@ Track source/read time, reported phase, resubmissions, expected/completed/graded
 counts, original submittedAt or labelled earliest observation, and mutable
 provider Created separately. Missing counters are null, not zero.
 
-Derive elapsed time as
+Start each report with the [stage line](../references/conversation.md#progress),
+such as **Baseline · Running**. Derive elapsed time as
 [While a run is in progress](tuning-flows.md#while-a-run-is-in-progress) says.
 
 Repeated Executing-to-Submitting transitions with increasing resubmissions mean
