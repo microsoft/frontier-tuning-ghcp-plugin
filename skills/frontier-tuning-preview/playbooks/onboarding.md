@@ -16,17 +16,19 @@ person's original task. Installation presence alone is not a connection.
 | Next decision | Resolve that gap, open the existing ALE, or create the requested new ALE |
 | Exit | Continue the original work, or explain the specific remaining blocker |
 
-A goal is enough to begin business-process discovery and drafting. Reuse known
+A goal is enough to begin business-process discovery and drafting, once
+[readiness](setup.md) has passed. Reuse known
 setup; do not require an installation tutorial or full questionnaire.
 
 For "overview", "show environments" or "show my ALEs", read one directory
 page in chat using the entry skill's list procedure. Resolve a name to its
 exact ID and disambiguate duplicate names.
 
-1. Run the requested supported CLI command directly. Use
+1. Run the requested supported CLI command directly, after
+   [readiness](setup.md). Use
    [CLI compatibility](../references/cli.md) for the current command contract.
-   Installation, sign-in, preview terms and persistent configuration remain
-   human decisions.
+   Installation, sign-in, preview terms and persistent configuration happen
+   only with the person's approval, through [CLI readiness](setup.md).
 2. Reuse the acting account and the exact ALE the user named or selected.
    Read that target with `environments get "<ale-id>"` and explicit `-e`.
 3. When the person asks whether any ALEs exist, read a directory page before
@@ -35,8 +37,8 @@ exact ID and disambiguate duplicate names.
    running and one recommended next step using [resumption](../references/resume.md).
    Keep exact IDs in supporting detail. Use `ask_user` choices for a missing
    new-versus-existing decision or an ambiguous target.
-5. Resolve a genuine missing prerequisite through the supported human setup
-   flow, then continue the original request. Keep credentials private.
+5. Resolve a genuine missing prerequisite through [CLI readiness](setup.md), then
+   continue the original request. Keep credentials private.
 
 The primary external reference is **https://aka.ms/ft-cli/start**.
 A service-role denial needs the owner's help. Keep host permissions and

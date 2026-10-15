@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "frontier-tuning-preview",
-  "version": "1.0.0-preview",
+  "version": "1.0.1-preview",
   "description": "Frontier Tuning Preview skills-only package. Guide Setup, Baseline, Optimize and Deploy with native decision choices through the installed Frontier Tuning CLI.",
   "author": {
     "name": "Microsoft",

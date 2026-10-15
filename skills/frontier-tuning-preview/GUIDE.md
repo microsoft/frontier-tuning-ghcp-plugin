@@ -27,6 +27,10 @@ CLI commands. A paid-plan acceptance never replaces later content/result review.
 
 ## Entry points
 
+Check [readiness](playbooks/setup.md) before offering or asking about any of
+these: a supported, signed-in CLI comes first, and the person's request resumes
+once it passes.
+
 | Start with | Continue with |
 | --- | --- |
 | A new business goal | [Setup](playbooks/define.md): reuse supplied material and ask only about meaningful missing details |
@@ -39,7 +43,9 @@ CLI commands. A paid-plan acceptance never replaces later content/result review.
 
 Use the supported [CLI contract](references/cli.md), including its version gate.
 Installation, sign-in, preview terms and persistent connection settings remain
-human decisions. Keep the acting account and exact environment IDs.
+human decisions; the [CLI readiness playbook](playbooks/setup.md) walks the person through
+them, with their approval at each step. Keep the acting account and exact
+environment IDs.
 
 ## Guidance depth
 

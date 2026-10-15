@@ -49,7 +49,8 @@ Use the installed CLI's supported public connection and the
 The calls below are templates: replace IDs and content with exact observed
 values and the person's agreed request. Use explicit `-e` for ALE operations
 and a task-local `-c` for creation.
-Installation, sign-in, terms and persistent configuration remain human decisions.
+Installation, sign-in, terms and persistent configuration happen only with the
+person's approval, through [setup](setup.md).
 
 Every ALE call names its exact `workspaceId`. Choose explicit development/calibration
 sample IDs before refinement and keep final validation samples out of every

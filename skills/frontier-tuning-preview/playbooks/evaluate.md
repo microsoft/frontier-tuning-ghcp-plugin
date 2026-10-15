@@ -21,13 +21,23 @@ the whole journey. A progress request reads the existing job.
 
 One run can reveal a case-level failure. Quantify variation only from adequate
 comparable repeated evidence; respect an explicitly agreed smaller run count.
-Identical repeated scores have zero observed variation. They do not require
-more spending until scores differ, or prove the agent is reliable on all tasks.
+When repeated scores are identical, say so as "zero observed variation". That
+does not require more spending until scores differ, or prove the agent is
+reliable on all tasks.
 Unread/ungraded results remain unknown. Different examples cannot be paired.
 
 ## 2. Review answers and quality checks
 
-Show a few failed and high-scoring examples with the actual answer and the
+After a [background waiter](../references/cli.md#wait-for-an-evaluation) exits,
+the results turn ends with a next step and no `ask_user`; ask the questions below
+once the person replies, even when the request asked for questions upfront. When
+the person asks to review an already completed run, with no waiter, and asks for a
+question after the results, ask it in that turn.
+
+Once the run is complete, start the reply with the
+[results table and usage](../references/baseline-review.md), before any
+summary or warning.
+Then show a few failed and high-scoring examples with the actual answer and the
 check's explanation. Ask separately, when not already answered:
 
 - "Does this answer handle the request correctly?"
