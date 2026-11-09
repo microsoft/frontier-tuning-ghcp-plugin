@@ -15,8 +15,10 @@ playbooks and their references as static Markdown and JSON.
 The skill invokes the installed `frontier-tuning` CLI through host shell tools.
 The [CLI contract](cli.md) describes the source-reviewed command baseline and
 its version gate: CLI 1.x, at or above 1.0.14.
-The human owns installation, sign-in, terms and account access.
-Directory listing runs the version gate, then the entry skill's one-page procedure.
+Before any question, the skill checks that the CLI is supported and signed in.
+With the person's approval at each step, it can install the CLI, sign them in
+and relay the preview terms for their acceptance ([CLI readiness](../playbooks/setup.md)).
+Directory listing runs after that check, then the entry skill's one-page procedure.
 Scope questions are answered directly from this package.
 
 The [guide](../GUIDE.md) and [conversation contract](conversation.md) keep

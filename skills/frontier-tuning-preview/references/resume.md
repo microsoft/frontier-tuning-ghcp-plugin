@@ -28,8 +28,8 @@ or create a document as a substitute for this chat summary.
 | Partial setup | Verify completed resources and prepare the agreed missing pieces |
 | Setup ready, confirmation missing | Present all prepared details and the Confirm setup / Change setup / Not now checkpoint |
 | Setup confirmed and unchanged | Present the next evaluation plan and its separate cost-acceptance choices |
-| Pending evaluation | `evaluate status "<RUN_ID>"` |
-| Baseline ready | `evaluate results "<RUN_ID>" --samples --schema samples-v1`, then review answers/grading and obtain the human next-step decision |
+| Pending evaluation | `evaluate status "<RUN_ID>"`. Show the stage line first, such as **Baseline · Running**. Give the elapsed minutes from `createdAt` to the current UTC time. Compute them in the shell when it can read the clock, as in [While a run is in progress](../playbooks/tuning-flows.md#while-a-run-is-in-progress); otherwise subtract the two UTC times and show both. Show no results table. |
+| Baseline ready | `evaluate results "<RUN_ID>" --samples --schema samples-v1`, then the [results table and usage](baseline-review.md), then review answers/grading and obtain the human next-step decision |
 | Refinement pending/ready | `skills refine status` / `skills refine detail` on the exact ID |
 | Candidate already evaluated | Read both results, compare, and obtain the decision |
 | Model training pending | `tune status "<TUNING_ID>"` |

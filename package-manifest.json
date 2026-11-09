@@ -1,23 +1,23 @@
 {
   "name": "frontier-tuning-preview",
-  "version": "1.0.0-preview",
-  "buildId": "cb1a5599a9154c2448ec35cbd4778c699b2ab6518a5fc9576b7ec330fc5627d9",
+  "version": "1.0.1-preview",
+  "buildId": "73ccdfc3e9f882a925fccfa1c29f92983589a182c92429fc9f07f5b294430437",
   "files": [
     {
       "path": "README.md",
-      "sha256": "245762bfcc172368d6ffcd5cd17048d2e2e3ab6723e752a065372fe8bdc97aec"
+      "sha256": "ba61225ade0d2e77bdb5d37af9f22aa63504950078058877d1f97c0fc8f3b1b4"
     },
     {
       "path": "plugin.json",
-      "sha256": "a833252b2aec563a54af5ac33b82c722e586eff7417c072a456de98244712b48"
+      "sha256": "433b163711572db4e44c014d1d3c7d746be47def61de9707089ebaacb6bc272f"
     },
     {
       "path": "skills/frontier-tuning-preview/GUIDE.md",
-      "sha256": "0a3e3500e1a01caeeb191576b1171bb52b47b2831c03b608349a4cab2287349b"
+      "sha256": "21acde97cb8be854e75ff1c9090c6befafa83ea63336790367195bafb6b0ca22"
     },
     {
       "path": "skills/frontier-tuning-preview/SKILL.md",
-      "sha256": "d110309775787788d0b8f8856cbfd05ad924a678bde8b38285a0ea392ffd58e6"
+      "sha256": "439a2bf8c457a7813d30332c1d4f598b7eca40d791ebfa31b59efde9529d321e"
     },
     {
       "path": "skills/frontier-tuning-preview/playbooks/creation.md",
@@ -33,11 +33,11 @@
     },
     {
       "path": "skills/frontier-tuning-preview/playbooks/evaluate.md",
-      "sha256": "f137411292cb3105feaab6f88feeb54f5fb3783f7149b5521f7313eeaf1b4e2f"
+      "sha256": "eabda572699c7de5dca5506c5dcf63d0b51cc2842ede5cdd2474c60f9e031a1c"
     },
     {
       "path": "skills/frontier-tuning-preview/playbooks/evaluation.md",
-      "sha256": "3f38c6a588139e04d2b97357dec0d8aa1400f47feaaf78b0fb412d3e619ced09"
+      "sha256": "dd55b0ced9c6ae69d8a5a5f0b7ee492ff24cd677dd9ce0843059294274fd1530"
     },
     {
       "path": "skills/frontier-tuning-preview/playbooks/harness-tuning.md",
@@ -53,7 +53,7 @@
     },
     {
       "path": "skills/frontier-tuning-preview/playbooks/onboarding.md",
-      "sha256": "6973cd1fd146163e558b6ed85e448f96d288d2121ff7b5a1f85c8c26187612e2"
+      "sha256": "4454ef66f5497c36345636fbc9de69df0bd7373edf8865af69e1915a5f4bc3cc"
     },
     {
       "path": "skills/frontier-tuning-preview/playbooks/preparation.md",
@@ -64,28 +64,36 @@
       "sha256": "0bb213d13c451fe424f51105ae45b92229bd830041f63ea92ab6ee224a9e7f52"
     },
     {
+      "path": "skills/frontier-tuning-preview/playbooks/setup.md",
+      "sha256": "046ef157bce569f5a2f85ccfcc88ba0fb36bc26059ec7dc64230befa0fee5a6e"
+    },
+    {
       "path": "skills/frontier-tuning-preview/playbooks/skill-tuning.md",
       "sha256": "b19e6ca1f2a63b0599f896977debeac3ff938ae724ca934fa5f3c9666ac7451b"
     },
     {
       "path": "skills/frontier-tuning-preview/playbooks/troubleshooting.md",
-      "sha256": "73d378b1480c736b71d47f56644e6b92020e07a4bf7f94d6a1c6c46c89dd9bf2"
+      "sha256": "2108bc9393573b8d38f7541b966aa9b5d446f882e54b46f046f45180f7dbbf30"
     },
     {
       "path": "skills/frontier-tuning-preview/playbooks/tuning-flows.md",
-      "sha256": "91a10275de5018034458e243d6ad117d7222c1002accbbc7336adf7b5dacdf47"
+      "sha256": "652bc77c4f3d7ad478e0fb648d5239550b316f79eb6edeab2a0f70d4b8265a9d"
     },
     {
       "path": "skills/frontier-tuning-preview/references/authoring.md",
       "sha256": "102d1ad1aa4ea87554fba2b3c8241c5e129d2bb3e3afaae1a19c44ddd1d0fec2"
     },
     {
+      "path": "skills/frontier-tuning-preview/references/baseline-review.md",
+      "sha256": "0e928d0b5dc1685b054a8f2fb4a91d613854650aed0937ccf4adec5ed7c98d1c"
+    },
+    {
       "path": "skills/frontier-tuning-preview/references/cli.md",
-      "sha256": "279b1ece02f91b8be8b9b3909d511e48e21992e9151916623730853ca31e0713"
+      "sha256": "09460d0a35e1a24719ee2b85f842debe3fb32f760a3da1c5fbda9e4c090b83f0"
     },
     {
       "path": "skills/frontier-tuning-preview/references/conversation.md",
-      "sha256": "4e23f76c477f36098e396c6e98dfc332c8e89a2c5f9295770b12e30c61406e7e"
+      "sha256": "7f10ba3d52087d00d6d02cf6aabda898a2289df130c4cc3531d341c2b814a502"
     },
     {
       "path": "skills/frontier-tuning-preview/references/eval-design.md",
@@ -105,11 +113,11 @@
     },
     {
       "path": "skills/frontier-tuning-preview/references/preview-scope.md",
-      "sha256": "12dc2ed890cd78118f787f102947f3ccbe6e331068bb8ff9412de4f34487307d"
+      "sha256": "81f0a616533d4ac1a42c2077419d751ec0d09137d091966134a1db52e7d55ba6"
     },
     {
       "path": "skills/frontier-tuning-preview/references/resume.md",
-      "sha256": "650ae2da8184e728d36c64a66a390b433c77a5316ac2cca2b44db3bc07b6bdeb"
+      "sha256": "6946b06e0349e052a3e87b70f0ed9149e16047e04ff84939fed08fa23a1e286c"
     },
     {
       "path": "skills/frontier-tuning-preview/references/workiq-authoring.md",

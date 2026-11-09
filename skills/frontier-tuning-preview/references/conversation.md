@@ -70,8 +70,10 @@ Retain the exact CLI identities/settings internally.
 **Cost is not available.** Say that the operation may incur charges.
 This is acceptance of unknown cost, not a budget, estimate or guarantee.
 Do not invent amounts, price ranges, free work, savings or an ETA.
-Case/repetition counts describe scope. Observed token usage or duration may
-be reported afterwards, but are not a monetary cost.
+Case/repetition counts describe scope. After a completed Baseline evaluation,
+report its measured usage as [What this run used](baseline-review.md#what-this-run-used).
+Those counters are not a monetary cost. Report no usage figures for other
+operations.
 
 Call `ask_user` with the plan-specific question and these choice labels:
 Include **Cost is not available. This may incur charges.** in the question
@@ -142,8 +144,15 @@ Keep exact IDs and commands in supporting detail when requested or useful.
 Show a few actual before/after answers rather than an unexplained score dump.
 Keep failures, unanswered questions and missing grades explicit in plain words.
 
-During long work, read the existing job at a bounded cadence. Show actual
-status and, when useful, elapsed time derived from its timestamp; never invent
-a progress percentage or completion time. Pausing the conversation does not
-cancel a job already running. Cancellation needs an explicit request and
-verification through its supported route.
+After `evaluate start`, start one background waiter per job, as
+[the CLI contract](cli.md#wait-for-an-evaluation) describes, and end the
+turn. The host reports when a waiter exits; read results only then, and
+make no status reads of your own while it runs. The host may hold a progress
+request until the waiter exits. Whenever it arrives, answer it with one status
+read that shows the stage, the actual status and the elapsed time from the
+job's `createdAt`. A host without background commands has no waiter: report
+the status that the start returned, say that you will check the job when the
+person asks, and read it only then. Never invent a progress percentage or
+completion time. Pausing the conversation does not cancel a job already
+running. Cancellation needs an explicit request and verification through its
+supported route.
