@@ -6,7 +6,8 @@
 # auto-merge unless GitHub reports that review as still required.
 #
 # It needs no permission to create pull requests: enabling auto-merge only needs
-# contents and pull-requests write. gecko's
+# contents and pull-requests write. It never checks out the pull request's code.
+# The repository has no required status checks, so an approval alone merges. gecko's
 # docs/development/plugin-release-and-distribution.md describes the flow.
 name: Enable release auto-merge
 
@@ -43,12 +44,24 @@ jobs:
           NUMBER: ${{ github.event.pull_request.number }}
           BRANCH: ${{ github.head_ref }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          # gecko's release pipeline writes every release commit as this identity. Anyone
-          # who can push could write it too, so it only keeps the workflow off other
-          # pull requests. The review of the latest push is the control.
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          # The account gecko's GitHub service connection authenticates as, which opens
+          # every release pull request. Change it when the connection changes.
+          RELEASE_AUTHOR: MathiasMThejsen
+          # gecko's release pipeline writes every release commit as this identity.
           RELEASE_EMAIL: release-pipeline@frontier-tuning.invalid
         run: |
           set -euo pipefail
+          # These checks only keep the workflow off other pull requests. Anyone who can
+          # push could fake them; the review of the latest push is the control.
+          if ! [[ "$BRANCH" =~ ^release/v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$ ]]; then
+            echo "::notice::$BRANCH isn't a release branch, so auto-merge stays off."
+            exit 0
+          fi
+          if [ "$AUTHOR" != "$RELEASE_AUTHOR" ]; then
+            echo "::notice::$AUTHOR opened this pull request, not the release pipeline's $RELEASE_AUTHOR, so auto-merge stays off."
+            exit 0
+          fi
           commit="$(gh api "repos/$REPOSITORY/commits/$HEAD_SHA")"
           author="$(jq -r '.commit.author.email' <<<"$commit")"
           committer="$(jq -r '.commit.committer.email' <<<"$commit")"
