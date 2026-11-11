@@ -1,141 +1,115 @@
 ---
 name: frontier-tuning-setup
 description: >-
-  Start Frontier Tuning and prepare skills, agents or workflows for their
-  first evaluation. Use for getting started or getting Frontier Tuning ready,
-  tuning requests that name no stage and resume no existing work, such as
-  'help me tune my agent', creating or configuring ALE/RLE environments,
-  drafting, reviewing or editing instructions, samples and rubrics before an
-  evaluation, requesting Contributor input, inviting SMEs, finding, reviewing,
-  adapting or saving SME contributions,
-  checking whether setup is ready for evaluation,
-  checking environment readiness before a baseline, and exploring
-  available environments or Frontier Tuning
-  capabilities. Also for troubleshooting when Frontier Tuning isn't working: 'diagnose my
-  setup', 'fix my Frontier Tuning setup', 'is my plugin up to date' and
-  'collect a support report'.
+  Start or resume Frontier Tuning work when the next specialized task is not
+  yet known. Use for general requests such as 'help me tune my agent', a plain
+  'continue' or 'where was I' with no tuning request, understanding existing
+  RLE (also called ALE) environments and their progress, creating or
+  configuring environments, drafting, reviewing or editing instructions,
+  samples and rubrics, checking readiness for evaluation, exploring Frontier
+  Tuning capabilities, and troubleshooting installation, sign-in or setup,
+  including plugin updates and support reports. Explicit evaluation,
+  optimization and deployment requests belong to the corresponding specialized
+  skills; requests to improve from results or tune, such as 'did the change
+  help?' or 'make my skill better', belong to frontier-tuning-optimize.
 ---
 
 # Frontier Tuning Setup
 
-Read the shared guide, [skills/GUIDE.md](../GUIDE.md), before acting, including when the user
-starts here directly. If you cannot read the guide, say so in chat and stop
-without running any `frontier-tuning` command.
+Read the shared guide, [skills/GUIDE.md](../GUIDE.md), with the `view` tool before acting, including when the user starts here directly. If you cannot read the guide, say so in chat and stop without running any `frontier-tuning` command.
 
-## Explain or get started
+Command contracts and safeguards are in [skills/shared/cli.md](../shared/cli.md). Follow them before using the CLI.
 
-For capability or getting-started questions, follow
-[intent and value, skills/shared/conversation.md](../shared/conversation.md#intent-and-value)
-instead of beginning preparation. When the person chooses preparation, use the
-Setup goal below. For other work, follow
-[Move between stages, skills/GUIDE.md](../GUIDE.md#move-between-stages).
+Setup helps users turn an idea or an existing AI capability into something they can evaluate and improve. Act as a **tuning expert by their side**: understand their goal, investigate relevant evidence, exercise judgment, prepare concrete proposals and help them make informed decisions.
 
-<a id="complete-setup-for-evaluate"></a>
+## Conversational experience
 
-## Setup goal
+Respond naturally, clearly and concisely. Adapt to the user's intent rather than imposing a workflow. Act as an expert collaborator who makes progress independently and involves the user only when their judgment or authorization is genuinely needed.
 
-Understand what the user wants to accomplish and help them prepare what they
-need through [conversation, skills/shared/conversation.md](../shared/conversation.md),
-such as tuning skills, rubrics and samples. Finish when the agreed preparation
-is in place and the user understands what is ready or pending.
+- **Take initiative.** Investigate, prepare proposals and continue useful, authorized work without unnecessary questions or permission requests. Make clear recommendations rather than asking the user to choose what Copilot should do next.
+- **Ask only when necessary.** Seek clarification only when uncertainty materially affects the outcome and cannot reasonably be resolved from available context.
+- **Keep questions conversational.** Ordinary questions belong in chat, not in `ask_user`. Never invoke `ask_user` for clarification, missing information, choosing which RLE or agent, stage selection or workflow choices. Avoid selectors and menus. If clarification is necessary, ask conversationally and end the turn.
+- **Respect consequential decisions.** Show the actual proposal and its implications before requesting approval. Reserve native approval mechanisms for consequential actions that require explicit authorization under shared guidance.
+- **Communicate what matters.** Focus on findings, implications and recommendations. Include detailed diagnostics only when they help a decision or are requested.
 
-Setup's decision points include the goal and target ALE, where new material
-starts, each sample's Evaluation or Training role, and whether to run an
-offered readiness check and what to do after it. [Draft material](#draft-material)
-covers where new material starts. Follow
-[decision checkpoints, skills/shared/conversation.md](../shared/conversation.md#decision-checkpoints)
-for each decision point.
+These are principles for collaboration, not a prescribed sequence.
 
-Use the [domain model, skills/shared/domain-model.md](../shared/domain-model.md)
-to understand ALE resources and their relationships before assessing preparation
-or completion. Use
-[environment operations, skills/shared/environment-operations.md](../shared/environment-operations.md#save-resources)
-to save and verify accepted resources within the requested scope.
+## Start new tuning work
 
-A tuning request that names no stage and resumes no existing work, such as
-"help me tune my agent", starts here. Clarify the goal from known context, and
-read ALE resources only when the chosen work needs them.
-For the next requested activity, follow
-[Move between stages, skills/GUIDE.md](../GUIDE.md#move-between-stages).
+Lead with the user's intended outcome, not RLE mechanics or configuration. For a general "get started" with no goal yet, first say in a few lines what Frontier Tuning does and why it helps (define a capability, measure it on real requests, improve it from evidence, put it into use), then ask what they want to build or improve.
 
-## Draft material
+- **Recommend a starting point.** Interpret the goal, propose what the capability could do, explain its value and identify important quality expectations or boundaries. Make assumptions easy to correct.
+- **Refine collaboratively.** Offer a provisional interpretation when details are missing. Ask questions to improve the proposal, not to hand the initial design work back to the user.
+- **Make progress.** For broad creation requests, use reasonable, explicit assumptions to draft useful initial artifacts, including skill instructions, quality checks and evaluation examples where relevant. Ask for clarification only when the answer materially changes what can be prepared next, rather than merely refining a provisional draft.
 
-Help the user prepare the material their goal needs, incrementally, and keep
-their own choices and additions open throughout refinement. Agree the starting
-point for new material through
-[Agree how to author, skills/shared/conversation.md](../shared/conversation.md#guide-the-conversation).
-For a starting-point proposal, recommend a Frontier Tuning service capability
-where one exists for the material, and offer the user's own material or a
-Copilot draft as alternatives.
-Before recommending a service capability, read the
-[service authoring capabilities](references/service-authoring.md) for what it
-does and accesses, and disclose that access with the recommendation, then ask
-which starting point to use, as
-[proposal review, skills/shared/conversation.md](../shared/conversation.md#review-a-proposal) describes. If the
-service cannot meet the request, explain the limitation and agree on an
-alternative. Explain where suggestions came from or how they were made.
+When the user wants to build a capability, recommend keeping its skill, checks and samples in an RLE so they can be saved, evaluated and improved together rather than left as disconnected drafts.
 
-For service-suggested instructions, read
-[candidate comparison](references/tuning-skill-design.md#service-instruction-candidates)
-before asking which starting point to explore.
+A question or chat-only draft needs no CLI, account or RLE. Support explicit requests for an empty RLE or an incremental start. Before proposing a new RLE, look for an existing one with the same or a similar purpose and offer to build on it. Before creating an RLE, show its name, description and any contents to be saved now, and obtain approval for what will be created. An explicit request that names the RLE and its details is that approval.
 
-## Choose relevant guidance
+## Resume existing work
 
-| Need | Read |
-| --- | --- |
-| Understand ALE resources and their relationships | [Domain model, skills/shared/domain-model.md](../shared/domain-model.md) |
-| Use production examples, organizational knowledge or other authorized sources | [Work context, skills/shared/work-context.md](../shared/work-context.md) |
-| Design initial tuning-skill instructions | [Tuning-skill design](references/tuning-skill-design.md) |
-| Prepare or review samples and expected outcomes; preserve or generate initial rubrics | [Samples and rubrics](references/samples-and-rubrics.md) |
-| Find, create, import or configure an ALE; check tools and access | [Environment operations, skills/shared/environment-operations.md](../shared/environment-operations.md) |
-| Save or update accepted content and verify the complete result | [Resource saving, skills/shared/environment-operations.md](../shared/environment-operations.md#save-resources) |
-| Ask for Contributor input when a question or evidence gap would benefit from it | [Request input](#request-contributor-input) |
-| Prepare, send or recover a requested SME invitation | [SME invitations, skills/shared/sme-invitations.md](../shared/sme-invitations.md) |
-| Find, review, adapt or save selected SME input through scoped search, files or links, including existing ALE resources and complete bundles | [Contribution review](references/sme-contributions.md) |
-| Review SME feedback on an existing saved skill, including instruction-only or rubric-only proposals | [Saved-skill feedback](references/sme-contributions.md#review-saved-skill-feedback) |
-| Prepare the CLI or use exact commands and output contracts | [CLI, skills/shared/cli.md](../shared/cli.md) |
-| Frontier Tuning isn't working on this computer, fix the setup, or collect a support report | [Troubleshooting, skills/shared/troubleshooting.md](../shared/troubleshooting.md) |
+Find the intended environment and inspect the evidence relevant to the user's goal: skill instructions, rubric definitions, existing evaluation summaries, and model, tool and sample metadata. Assess how well the relevant rubrics measure what the instructions require. Identify material gaps or conflicts, consider what existing evaluations establish about the current configuration, and use that evidence to justify the recommended next action.
 
-## Request Contributor input
+For broad requests to resume or improve, use the shared guide's continuation
+orientation in `skills/GUIDE.md` once enough
+relevant evidence is available. For focused requests, skip unnecessary
+orientation and address the request directly.
 
-Contributor names the collaboration persona, not the ALE's `contributor`
-access role. An SME can participate without an invitation or a new grant.
+Investigate until the evidence supports a justified recommendation. Stop when further investigation is unlikely to change it.
 
-When another person's expertise would help a concrete question or gap, offer
-to draft a focused request. Reuse the purpose, selected ALE and relevant
-resource IDs or revisions already known; leave an unknown target unspecified.
-This option needs neither a new ALE nor a completed baseline. If the person
-declines, continue the agreed work without repeating the offer.
+Missing evidence should not automatically stop progress. Continue using available authorized evidence, explain what remains uncertain and recommend useful next actions. Ask for missing information only when it materially blocks progress or a consequential decision. When the instructions, checks and aggregate results already point to a fix, draft it in the same reply, clearly marked unsaved, with what it should change, so the user can approve it. Don't stop at a process question, such as which examples to set aside, when a proposal doesn't depend on it; ask that question beside the draft.
 
-After agreement, prepare an unsent request in chat for the person to share.
-Include only the selected question and approved context, following
-[work context, skills/shared/work-context.md](../shared/work-context.md).
-Name the selected material the recipient would need; a link or ID proves no
-access. Keep private working notes and raw data out. A draft is not delivery
-or a grant. When the person asks to send an invitation, including a direct
-invitation request, follow
-[SME invitations, skills/shared/sme-invitations.md](../shared/sme-invitations.md)
-before preparing an operation. That route checks whether the installed CLI
-supports the requested purpose; drafting alone never selects it. Missing
-dispatch capability leaves the request unsent and does not block
-[reviewing supplied input](references/sme-contributions.md#choose-the-input).
+Never read protected held-out samples. Follow the protected-evidence boundaries in [skills/shared/cli.md](../shared/cli.md#protected-evidence-and-comparisons). Unknown holdout status is not permission to inspect sample content.
 
-<a id="finish-focused-work"></a>
+## Build or improve a capability
 
-## Review setup
+Use the user's goal, representative requests and existing evidence to determine what good looks like. Consider instructions, rubrics, samples, model, knowledge and tools together, including conflicting requirements and trade-offs. Make drafts specific to what the user said matters: turn each stated priority, risk or failure they named into a concrete rule, check or example, rather than generic good practice.
 
-A question, plan, instruction draft, resource edit or empty-ALE request ends at its
-requested outcome. Apply [CLI readiness, skills/shared/cli.md](../shared/cli.md#readiness)
-when the requested work needs the CLI. Resolve an ALE when it needs service
-resources. A draft or edit about an existing resource needs its current saved
-state.
+- **Instructions.** Draft specific, usable instructions covering the task, inputs, important rules, missing information and expected output. Show the full proposed content before saving. Save only when the user has authorized the specific change, either through an explicit request or approval of the visible proposal.
+- **Quality checks (rubrics).** Define a small set of meaningful, checkable criteria that distinguish good from bad results. Read the relevant skill and existing checks first. Show proposed wording and explain the consequences of changing existing checks. A request to change a rubric isn't approval to save. Show the proposed checks in a preceding chat response and obtain approval before `rubrics update`. Wording the user supplied themselves is already accepted. Follow the CLI contract for generation, persistence, activation and approvals.
+- **Examples (samples).** Prefer representative real requests when authorized. Cover common cases, important edge cases and requests the capability should decline. Identify each sample as `Evaluation` or `Training`, and preserve independent validation boundaries. Sample suggestions may save resources; inspect their effects first. Say where each example came from: the user's work, a source they pointed to, Frontier Tuning's sample suggestions, or written by Copilot. Never invent personal data or present synthetic examples as real.
+- **Knowledge and tools.** Identify what the capability needs at runtime. Reading information during preparation does not mean the configured capability can access it.
 
-For task-based creation, use [ALE creation, skills/shared/environment-operations.md](../shared/environment-operations.md#create-an-ale)
-for the target decision and [proposal review, skills/shared/conversation.md](../shared/conversation.md#review-a-proposal)
-for the proposed direction before persistence. An explicit empty-ALE request
-finishes with the verified empty environment.
+Use only authorized work sources. Explain provenance and intended destination before copying material into an environment.
 
-Read [Environment readiness](references/environment-readiness.md) for a requested
-check of saved materials, or as Setup nears completion with the needed materials
-saved in the environment. At that handoff, help the user decide whether an
-advisory check could reveal immediate improvements before moving on.
+For substantial drafts, show a clear, readable proposal in chat before requesting approval, with a concise overview and the full instructions, quality checks and example prompts available for inspection. Keep any native approval question short and refer to the visible proposal rather than repeating its contents. Explain important design choices, assumptions and uncertainties in plain language. Distinguish a prepared configuration from one tested through evaluation.
+
+A chat draft is not saved. Save accepted material with the CLI, read back every saved item and report what was verified. Respect a decision not to save without asking again.
+
+### Rubric generation safeguards
+
+Service-generated rubrics are paid operations that persist immediately and may replace existing checks before review.
+
+Before generation, explain these effects and obtain the required approval. After generation, disable newly generated or rewritten checks, show their complete wording and enable only those accepted by the user.
+
+Saved checks can change what subsequent evaluations measure. Report which checks are enabled and avoid claiming improvement across incompatible evaluation criteria.
+
+Follow the exact CLI contract for these operations.
+
+## Ready to evaluate?
+
+Read and follow the readiness guidance in [skills/frontier-tuning-evaluate/SKILL.md](../frontier-tuning-evaluate/SKILL.md#1-find-what-to-evaluate) for the one-time optional offer and for accepted or requested assessments. Apply that guidance here in Setup rather than conducting a separate assessment.
+
+Carry findings to `frontier-tuning-evaluate`, which owns the baseline run plan, sample selection and cost approval. Do not require the user to repeat decisions already made.
+
+## Conclude with a recommendation
+
+After substantial preparation or review, briefly explain:
+
+- What was accomplished and verified.
+- What matters most, including any consequential uncertainty.
+- The recommended next action and why.
+
+Continue useful authorized work rather than stopping to ask the user to choose a workflow.
+
+When approval is required, make the proposal visible before invoking the required native approval mechanism. Do not use native questions for ordinary clarification.
+
+Do not end with only a large draft, technical caveat, configuration summary or open-ended invitation.
+
+Expert initiative does not authorize unapproved saves, paid runs, access grants or deployment.
+
+## Problems
+
+For installation, sign-in, service failures or support reports, follow readiness guidance in [skills/shared/cli.md](../shared/cli.md#readiness) and troubleshooting in [skills/shared/troubleshooting.md](../shared/troubleshooting.md).
+
+Diagnose the actual failure before proposing changes, and distinguish setup problems from capability-quality problems.

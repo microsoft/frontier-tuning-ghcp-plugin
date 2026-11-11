@@ -4,142 +4,189 @@ description: >-
   Run, inspect and explain evaluations of skills, agents and workflows. Use
   for running or reviewing baselines, checking evaluation progress, inspecting
   answers and scores, understanding evaluation results and how scores vary
-  across runs, reviewing grading with the person, investigating questionable
+  across runs, reviewing grading with the user, investigating questionable
   grades and correcting the checks behind them, generating evaluation reports,
-  and resuming an existing environment where the person left off, without
-  searching Copilot chat or session history.
+  and resuming an identified evaluation to inspect its progress or results,
+  without searching Copilot chat or session history.
 ---
 
 # Frontier Tuning Evaluate
 
-Read the shared guide, [skills/GUIDE.md](../GUIDE.md), before acting, including when the person
+Read the shared guide, [skills/GUIDE.md](../GUIDE.md), with the `view` tool before acting, including when the user
 starts here directly. If you cannot read the guide, say so in chat and stop
 without running any `frontier-tuning` command.
 
-This skill owns the **Evaluate** stage. It checks whether the agent answers
-correctly and whether the quality checks judge it fairly. It ends with
-results the person understands and their next-step choice; reviewing answers
-is offered, not required. Status lines use the
-**Evaluate** stage name with no step: each is exactly
-`**Evaluate · <actual status>**`.
+The goal: the user knows how well their agent does on real requests, whether
+the checks grade it fairly, and what to do next. Use the CLI for every fact; the
+[CLI reference, skills/shared/cli.md](../shared/cli.md) has the commands.
+Status lines read `**Evaluate · <status>**`.
 
-## Evaluate
+These rules exist because the model gets them wrong without them. Everything
+else, use judgment.
 
-Recommend a small useful evaluation, normally with Simple. Recommend three repeats unless another count is agreed.
-Three is the smallest count that gives a usable noise band with some margin.
-Describe examples and repetitions as the work to run, not a price.
-Before evaluation, native inference (including a fresh example re-run), rubric generation or provider refinement, read and follow
-[cost disclosure and human approval, skills/shared/cost-acceptance.md](../shared/cost-acceptance.md).
-Read-only result inspection does not need that contract.
+## 1. Find what to evaluate
 
-Read actual answers, grades, coverage and tool outcomes. A single run can
-reveal a case-level problem; variation needs the
-[noise band, skills/shared/evidence.md](../shared/evidence.md#noise-band-and-headroom).
+Resolve the environment, skill, samples and checks from the CLI. If the user
+has no environment yet, say so, ask which agent they want to evaluate and what
+a good answer from it looks like, explain that a baseline needs a few of its
+real requests with the expected behavior, and offer to prepare them with the
+`frontier-tuning-setup` skill
+([skills/frontier-tuning-setup/SKILL.md](../frontier-tuning-setup/SKILL.md)).
+Read existing evaluations first; a usable recent baseline may already answer
+the question.
 
-Recommend one next action from the observed problem. A good result may need
-no change, and stopping without a change is a valid outcome. Correct incorrect
-checks with [Rubric tuning](references/rubric-tuning.md), then run a new
-baseline. Examples that miss the task still go back to Setup. The person
-chooses at the native Evaluate checkpoint in
-[Next step](references/review-checkpoint.md#next-step) before the stage ends.
-Its choices continue with the `frontier-tuning-optimize`,
-`frontier-tuning-setup` or `frontier-tuning-deploy` skill, or pause, as
-[readiness](references/readiness.md#where-each-choice-leads) says, carrying
-the context the guide lists under
-[Move between stages, skills/GUIDE.md](../GUIDE.md#move-between-stages).
+**Readiness.** Before the skill's first baseline, while the user is still
+deciding what to do, offer an optional RLE readiness assessment. When the user
+asks what to do next, recommend it as the standalone next step before
+recommending a baseline. When the user explicitly asks to run the evaluation,
+don't offer it first: go straight to the run plan and cost question, and note
+in one line that a readiness check is available any time. Briefly explain in everyday
+language that it helps find configuration gaps or conflicts before spending
+time and money on evaluation. Explain that it covers the whole RLE and disclose
+any known cost implications or uncertainty, then ask whether the user wants one.
+Offer only once, honoring any earlier offer or assessment in Setup or Evaluate,
+whether accepted or declined. Assess readiness whenever the user requests it,
+including after configuration changes or before later evaluations.
 
-## Working with the person
+If accepted or requested, use the backend `health quality check` for the
+intended environment rather than independently duplicating its checks. Before
+starting, establish that its environment-wide scope respects protected-sample
+boundaries and obtain any required cost approval. Accepting the assessment
+does not waive these safeguards.
 
-Honor the [latest request's scope, skills/shared/conversation.md](../shared/conversation.md#guide-the-conversation).
-A report request on a running evaluation is not a progress request;
-[full report](references/full-report.md) owns that reply.
-For progress on an identified evaluation, make exactly one foreground
-`frontier-tuning -o json -e "<ALE_ID>" evaluate status "<JOB_ID>"` call with
-no waiter command or async mode, even if an earlier waiter exited. The job ID
-is its only positional argument; `-e` names the environment. Report its status
-and elapsed time in minutes from `createdAt` to the snapshot observation time if
-supplied, otherwise current UTC. Missing timestamps mean elapsed time is unknown.
-If the status read shows the job failed, follow the
-[exit 1 row, skills/shared/cli.md](../shared/cli.md#wait-for-an-evaluation) in the same turn;
-otherwise make no further guidance reads.
-The [CLI contract, skills/shared/cli.md](../shared/cli.md#wait-for-an-evaluation) owns monitoring.
+Reuse approval that covers the same assessment and disclosed effects.
+Request additional authorization only when an applicable requirement calls
+for it, not because LLM use is assumed to incur a separate charge. If required
+authorization is missing, explain what is needed and keep the backend
+assessment pending rather than substituting an independent review.
 
-To resume or check an existing environment, read its current state through
-[environment inspection, skills/shared/environment-operations.md](../shared/environment-operations.md#find-and-inspect-the-target) before anything else, and never resubmit a
-run whose outcome is unknown. Resuming establishes context and does not by
-itself start Evaluate work. Orient the person from that state and, unless they
-asked for a concrete operation, clarify their intent before stage-specific
-work.
+Interpret the report against the user's goal. Lead with the most important
+finding, explain material gaps, conflicts, risks and their implications in
+everyday language, and usually recommend a concrete next step rather than a
+lengthy checklist. Distinguish configuration readiness from demonstrated
+answer quality, verified runtime access or production readiness. State
+coverage limits, including any unassessed model or tool requirements, and treat
+skipped or errored checks as unknown. Keep the assessment advisory. After the
+assessment or a decline, recommend a baseline when appropriate. Users can
+proceed despite non-blocking concerns; protected-sample safeguards, cost
+approvals and other required authorization still apply.
 
-When the environment list is empty, by the
-[directory reading rules, skills/shared/environment-operations.md](../shared/environment-operations.md#report-only-the-returned-page),
-say no environment exists yet. Ask in one plain question which
-agent they want to evaluate and what a good answer from it looks like, and say
-a baseline needs a few of its real requests with the expected behavior. Offer
-to prepare them with the `frontier-tuning-setup` skill
-([Setup, skills/frontier-tuning-setup/SKILL.md](../frontier-tuning-setup/SKILL.md#complete-setup-for-evaluate)).
-Don't ask for an ALE name or ID, since there is none to give. When the list
-has environments, the person picks from it.
+## 2. Plan, hold-back and cost
 
-In the results turn, read [results review](references/results-review.md),
-[review checkpoint](references/review-checkpoint.md),
-[full report](references/full-report.md),
-[failure modes](references/failure-modes.md) with
-[failure notes, skills/shared/failure-notes.md](../shared/failure-notes.md), and
-[report saving, skills/shared/report-saving.md](../shared/report-saving.md): picking and announcing the report
-file needs report saving's commands, and the failure modes are found with the
-results, before the report and record are saved. Read report saving again in the turn
-that writes or skips the report, for the git recheck. Read
-[readiness](references/readiness.md) too, before any question: the checkpoint
-question carries its recommendation.
+Once the user chooses to run a baseline, discuss its configuration, any
+outstanding hold-back decision and cost approval. Recommend a small useful run
+using the skill's development samples, one model and `Simple`. Choose the repeat
+count for the user's goal. A single initial run can give a first view of
+performance; recommend three repeats when the goal includes checking whether
+scores vary. State the plan as examples × repeats and jobs, and what it does
+and doesn't test.
 
-Read [report format](references/report-format.md) in a turn whose reply
-announces a full report path, because the turn that later writes the report
-reuses what is already loaded. Read it before any other report write too.
-Explaining results without announcing or writing a report does not need it.
-Read [report layout, skills/shared/report-layout.md](../shared/report-layout.md)
-with it, since report format follows its file rules, escaping and stylesheet.
+**Hold-back.** When preparing a skill's first baseline without an earlier
+decision, ask as its own question whether to hold any samples back for
+a final check after tuning. Ask even when you'd recommend none, such as with
+very few samples; the user decides. Ask it in plain words and say why, for
+example: "Should we set a few examples aside that we never use to improve the
+agent? At the end we test on them, to see if the improvement holds on requests
+it hasn't seen." Avoid terms like held-out, validation split or development
+samples in the question. Their answer classifies the samples:
+held-back ones are validation, every other sample in the run is development.
+Never read, report or tune on validation samples' requests or answers. In
+the same question, offer to save the answer in the record
+([records, skills/shared/cli.md](../shared/cli.md#records-and-reports)), so a
+later session keeps the split.
 
-After a reply that announced a full report path, the
-[full report](references/full-report.md) governs the next turn: the report is
-saved or safely skipped first, whatever the person asks, unless they decline it
-or name another place, and then their request continues. Review does not need
-to finish first, except an independent review. Then save after its review
-questions. Follow the rules already loaded from
-`references/full-report.md` for rechecking the announced target and for
-writing or declining the report, and `references/report-format.md` for its
-contents.
+For existing work with a missing or uncertain split, follow
+[protected evidence, skills/shared/cli.md](../shared/cli.md#protected-evidence-and-comparisons).
+The hold-back question is not a prerequisite for non-sample analysis.
 
-Open plugin Markdown only with `view` or `view_range`; never call `grep`, `rg`
-or another search tool on it. To find a section, view the file.
+**Cost.** Follow [cost and authorization, skills/shared/cli.md](../shared/cli.md#cost-and-authorization)
+before any paid run: put the plan and "Cost is not available. This may incur
+charges." in the question, and wait for an explicit **Accept cost and run**. A "yes" to
+something else, silence or autopilot is not approval. Material changes need new
+approval.
 
-When the person asks why a run failed, answer with a note on that run as
-[failure modes](references/failure-modes.md#a-question-about-one-run) says,
-with [failure notes, skills/shared/failure-notes.md](../shared/failure-notes.md).
+## 3. Start, then stop
 
-When the person says in any turn, outside a review, that a grade is too high
-or too low, follow [review questions](references/review-checkpoint.md#review-questions).
+Start each repeat as
+[start an evaluation, skills/shared/cli.md](../shared/cli.md#start-an-evaluation)
+shows, always with `--skill-id`. One accepted plan covers all repeats. Show
+every returned job ID. Nothing watches the jobs after this turn. Tell the user
+plainly that the results aren't ready, how long a similar earlier job took if
+known, and that they can ask you for progress at any time, since you won't
+check on your own. Never sleep, loop or poll. Never resubmit a job whose outcome
+is unknown.
 
-## What each file holds
+## 4. Progress
 
-| File | Holds |
-| --- | --- |
-| [Run an evaluation](references/run-evaluation.md) | Planning and submitting a run, repeats, the waiter's timing, progress and the usage estimate |
-| [Read results](references/read-results.md) | Interpreting scores and grading, recorded tool outcomes such as access denials, provider quirks and comparisons by link |
-| [Results review](references/results-review.md) | The results turn, the results table, usage, cost, run health, noise and headroom, and failure groups |
-| [Review checkpoint](references/review-checkpoint.md) | The optional review of the answers, review labels, the recommendation and the next-step checkpoint |
-| [Readiness](references/readiness.md) | Ready or not ready, the ceiling signals, where each checkpoint choice leads, the only hard stops, and recording the choice |
-| [Failure modes](references/failure-modes.md) | Notes on what went wrong in each run, grouped into failure modes the person confirms and ranks |
-| [Full report](references/full-report.md) | When the HTML report is written, saved or skipped, report-only requests and the turn after it is announced |
-| [Report format](references/report-format.md) | What the HTML report holds: sections, stylesheet class usage, readable answers and original evidence |
-| [Inspect an example](references/inspect-example.md) | A paid re-run of one example to show its steps |
-| [Rubric tuning](references/rubric-tuning.md) | Correcting a check that misjudged answers, check generation and refinement, and the new baseline after a change |
-| [Eval design](references/eval-design.md) | Building or improving samples and checks and the coverage check |
-| [Hold-back, skills/shared/hold-back.md](../shared/hold-back.md) | The final-validation hold-back, shared with Optimize |
-| [Report layout, skills/shared/report-layout.md](../shared/report-layout.md) | The report's file rules, escaping and stylesheet, shared with Optimize |
-| [Start an evaluation, skills/shared/evaluation-start.md](../shared/evaluation-start.md) | The exact start command, repeats and per-model jobs, shared with Optimize |
-| [Evaluation failures, skills/shared/evaluation-failures.md](../shared/evaluation-failures.md) | Diagnosing failed or stalled runs, shared with Optimize |
-| [Failure notes, skills/shared/failure-notes.md](../shared/failure-notes.md) | How to write a note on a failing run, shared with Optimize |
-| [Native trials, skills/shared/native-trial.md](../shared/native-trial.md) | A requested native run of one request and its recovery, shared with Optimize |
-| [Directory data, skills/shared/directory-data.md](../shared/directory-data.md) | Reporting identity-tool calls, shared with Optimize |
-| [Evaluate record, skills/shared/evaluate-record.md](../shared/evaluate-record.md) | The baseline's IDs, noise, rubric version, review labels and the person's decision, saved beside the report for Optimize |
+For a progress question, make one `evaluate status` call per job and give
+status and minutes since `createdAt`. If a job failed, read
+`evaluate diagnostics` once and explain; don't start a new run.
+
+## 5. Read the results
+
+Once every job is terminal:
+
+- Read each development sample's answers and grades, as
+  [protected evidence, skills/shared/cli.md](../shared/cli.md#protected-evidence-and-comparisons)
+  and [start an evaluation, skills/shared/cli.md](../shared/cli.md#start-an-evaluation) say. When any
+  sample is held back, read per sample with `evaluate sample-results`, never
+  unscoped `evaluate results`.
+- Show one row per example: a short name, each repeat's score with its scale,
+  graded or not, tokens, and one sentence on what the answer did.
+- **Unscored runs** are not zeros. Refused (the skill wasn't invoked,
+  `AllRubricsNotApplicable`), failed (`SkillFailed` or `Failed`) or ungraded
+  (other `Excluded`, null scores, grading crashed). Explain them before the
+  scores, keep them out of every mean. A sample unscored in every repeat is likely
+  broken, not a skill failure: name it, say so in those words with the reason,
+  and recommend fixing or replacing it with **Improve the evaluation**.
+- **Variation.** Say whether scores differed across repeats. With identical
+  scores, say variation wasn't observed rather than inventing a margin. A mean
+  at or above 0.95 on a 0 to 1 scale leaves little room to show a gain.
+- **Cost.** Write "Cost: not available, because the service returns no price"
+  and the work covered, such as 3 examples × 3 repeats, 9 runs in 3 jobs. Never
+  write zero, free or an estimate.
+- **Run health.** When the user asks how a run went, its steps or its tool
+  calls, read `evaluate diagnostics` once per job and report what it shows,
+  such as tool-call success counts and average latency. An error such as HTTP
+  404 means diagnostics are unavailable, not that the run failed: say the full
+  steps aren't available.
+- **Reports.** Give results in chat. Write a file only when the user asks,
+  where they choose, and never include held-back samples.
+- A score is a mean grade, not a success rate. A finished job isn't proof of
+  quality.
+
+## 6. Check the grading
+
+Test each check's reasoning against the actual answer. Flag a pass that
+accepted something the policy or task doesn't support, or a fail the answer
+doesn't deserve. That's your observation, not the user's verdict. Offer the
+user a review of the answers when their judgment would help; it's never
+required.
+
+## 7. Recommend the next action
+
+Group what went wrong: tool or source failure, not graded, check may be unfair,
+answer wrong. Explain the most useful next action and its evidence. Continue
+authorized investigation or prepare a concrete proposal, following the shared
+guide's decision and approval rules.
+
+Carry the baseline job IDs, any known development and validation split, the
+failures found and the user's decisions into the relevant skill. Keep unknown
+decisions explicit.
+
+## 8. Fix a check
+
+When a check misjudged answers, propose one concrete edit, show it, and apply it
+only after the user agrees, using the
+[rubric commands, skills/shared/cli.md](../shared/cli.md#rubrics). Read it back.
+Earlier scores aren't comparable after a check changes, so recommend a new
+baseline (with cost approval).
+
+## 9. Keep the split for later sessions
+
+If the hold-back decision isn't saved yet, offer again to save it in the
+[record, skills/shared/cli.md](../shared/cli.md#records-and-reports). Save only
+with approval.
+
+When something fails or state is uncertain, use
+[troubleshooting, skills/shared/troubleshooting.md](../shared/troubleshooting.md).

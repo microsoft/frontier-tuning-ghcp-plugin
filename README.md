@@ -1,82 +1,89 @@
-# Frontier Tuning Preview
+# Frontier Tuning Plugin [Preview]
 
-Version `1.1.4-preview` is a development candidate. It helps you define good
-agent behavior, draft instructions, examples and quality checks, understand
-performance and assess whether changes help. Bring an idea to develop or an
-agent you already use. You can draft in chat before creating an environment.
+The Frontier Tuning Plugin helps you **build, evaluate, improve and deploy AI
+agents and skills** using GitHub Copilot and the
+[Frontier Tuning environment](https://aka.ms/frontiertuning). You can start
+with an idea for a new AI workflow or keep improving an agent or skill you've
+already created. With this plugin, Copilot acts as an expert tuning partner. It
+helps you define the behavior you want, understand evaluation results,
+identify improvements and decide what to do next.
 
-Ask Copilot:
+> [!WARNING]
+> This is a preview release. The plugin is under active development, its
+> features and behavior may change, and it is not intended for production
+> workloads.
 
-- "Help me build an agent for this workflow."
-- "Improve the skill in my existing ALE."
-- "Explain my last evaluation."
-- "Continue where we left off."
+## What can you do?
 
-Copilot drafts resources, runs agreed evaluations, presents actual answers
-and grading, and guides your next decision. Optional recipes cover
-instruction and rubric refinement, inference strategies and model fine-tuning.
-Questions prefer the host's native choices. Before paid work, follow
-[cost acceptance](skills/shared/cost-acceptance.md), including
-the typed human approval route when native choices are unavailable.
-Publishing has a separate choice. Chat updates show the stage, actual status
-and next step.
-Setup helps you prepare what your task needs and recommends useful next
-activities. You decide what to do. Required reviews and paid-work acceptance
-still apply when you auto-approve CLI commands.
+- **Build:** create agent instructions or skills, evaluation examples and quality checks.
+- **Evaluate:** measure your AI solution's performance, understand results and identify problems.
+- **Improve:** refine instructions or evaluation criteria, or fine-tune models, then check whether the changes help.
+- **Deploy:** put a validated agent or skill into use.
 
-## Requirements
+You can start anywhere. Copilot adapts to your goal and asks for approval
+before consequential actions, including paid evaluations and deployment.
+
+After installing the plugin, try asking Copilot:
+
+- "Help me get started with Frontier Tuning."
+- "Help me capture and create an agent for a new workflow."
+- "Create a tuning environment for [your workflow]", for example "Create a
+  tuning environment for triaging support tickets."
+- "Explain my latest evaluation results."
+- "Help me improve my existing agent."
+
+## Get started
+
+### Requirements
 
 - GitHub Copilot CLI or the GitHub Copilot app.
-- For service operations, the Frontier Tuning CLI 1.x, installed and signed in
-  by you, with access to the target Frontier Tuning environment.
-  Explanations and chat-only drafts need no Frontier Tuning account, CLI or
-  environment. See the [CLI documentation](https://aka.ms/ft-cli/start).
+- For service operations, the
+  [Frontier Tuning CLI 1.x](https://aka.ms/ft-cli/start), signed in with
+  access to Frontier Tuning. You can explore Frontier Tuning and draft
+  instructions in chat without connecting to the service.
 
-## Install
+### Install
 
-| To | Run |
-| --- | --- |
-| Install from the awesome-copilot marketplace | `copilot plugin install frontier-tuning-preview@awesome-copilot` |
-| Install from this repository | `copilot plugin install microsoft/frontier-tuning-ghcp-plugin` |
-| Update | `copilot plugin update frontier-tuning-preview` |
-| Remove | `copilot plugin uninstall frontier-tuning-preview` |
+From the awesome-copilot marketplace:
 
-In the GitHub Copilot app, open **Customize**, then **Plugins**. Start a new session
-after installing or updating, then ask Copilot to start tuning a workflow.
+```sh
+copilot plugin install frontier-tuning-preview@awesome-copilot
+```
 
-From `1.1.3-preview`, the plugin no longer includes the Frontier Tuning canvas
-that earlier versions offered in the GitHub Copilot app. Ask Copilot in chat
-for your ALE's setup and latest results.
+Or install directly from this repository:
 
-## If something isn't working
+```sh
+copilot plugin install microsoft/frontier-tuning-ghcp-plugin
+```
 
-Ask Copilot to "diagnose my Frontier Tuning setup". It checks what fits your
-problem among the plugin, Copilot and the CLI, and offers each fix for your
-approval. If it can't fix the problem, or you ask for one, it saves a support
-report you can share with the team. If an evaluation or another operation failed or stopped,
-ask Copilot what went wrong. It reads the operation's actual state before it
-retries anything, and never repeats paid work without asking.
+To update:
 
-If Copilot doesn't recognise Frontier Tuning at all, troubleshooting can't run:
+```sh
+copilot plugin update frontier-tuning-preview
+```
 
-1. Run `copilot plugin list` and check that `frontier-tuning-preview` is listed
-   and enabled. In the app, look under **Customize**, then **Plugins**.
-2. Enable it with `copilot plugin enable frontier-tuning-preview`, or install it
-   again with the command in the table above.
-3. Start a new session.
+In the GitHub Copilot app, you can also manage plugins under **Customize**,
+then **Plugins**. Search for "frontier-tuning" to find the plugin in the
+marketplace.
 
-## Learn more
+Start a new Copilot session after installing or updating, then describe what
+you'd like to build or improve.
 
-Four skills cover the stages: `frontier-tuning-setup`, `frontier-tuning-evaluate`
-(Evaluate), `frontier-tuning-optimize` and `frontier-tuning-deploy`. Copilot picks the
-one that fits your request, so you can start at any stage. When something goes
-wrong, any of them can run troubleshooting. All four follow the shared
-[guide](skills/GUIDE.md).
-For service work, Copilot checks the CLI first. With your approval at each step, it can install
-the CLI and guide you through signing in, which you finish in your own terminal.
+## Troubleshooting
 
-This repository holds the released plugin; each release replaces it.
-For help, see [support](https://github.com/microsoft/frontier-tuning-ghcp-plugin/blob/main/SUPPORT.md);
-report security issues as described in
-[security](https://github.com/microsoft/frontier-tuning-ghcp-plugin/blob/main/SECURITY.md).
-Licensed under the [MIT License](https://github.com/microsoft/frontier-tuning-ghcp-plugin/blob/main/LICENSE).
+If something isn't working, ask Copilot to "diagnose my Frontier Tuning
+setup". Copilot can investigate configuration and service issues and
+recommend fixes. If it can't fix the problem, it summarizes what failed,
+without credentials or private content, so you can share it with the team.
+
+If Copilot doesn't recognize the plugin, run `copilot plugin list`, check that
+`frontier-tuning-preview` is enabled, and start a new session.
+
+For more help, see
+[Support](https://github.com/microsoft/frontier-tuning-ghcp-plugin/blob/main/SUPPORT.md).
+
+## More information
+
+- [Frontier Tuning CLI documentation](https://aka.ms/ft-cli/start)
+- [Security](https://github.com/microsoft/frontier-tuning-ghcp-plugin/blob/main/SECURITY.md)
+- [MIT License](https://github.com/microsoft/frontier-tuning-ghcp-plugin/blob/main/LICENSE)
