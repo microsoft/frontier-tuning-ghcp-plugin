@@ -1,7 +1,7 @@
 {
   "name": "frontier-tuning-preview",
-  "version": "1.1.4-preview",
-  "buildId": "2fe66954e0820e8fc2f3d432fb99078a03c04766629cd99b63c22700948e884b",
+  "version": "1.1.5-preview",
+  "buildId": "263a600ae8e444fcef45797debceba3adef76d26f8e8c89dd6a203d9879bf697",
   "aleBackend": "cli",
   "target": {
     "runtime": "node",
@@ -10,215 +10,39 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "37f8b70122d5ea95d7041c2e372d60de55377a385d6fdde879298f0cc9c14ca8"
+      "sha256": "b82ac270629a4c7945c2ec02d4358124826fba753218e55a5f0c8fdf5078646d"
     },
     {
       "path": "plugin.json",
-      "sha256": "7a794caeedc122c11266c6e2ef5c02ae09d23dd6681a8918c3cfb1b2a60673b6"
+      "sha256": "3948677479a0f7d7b7dcda33c4d3dafb2a4f979cd28b12ba095cf4b0e86aff7c"
     },
     {
       "path": "skills/GUIDE.md",
-      "sha256": "b832f7f850d8eaf84df6cab05e9ca77ce89f00e763bf02aed30240844393547f"
+      "sha256": "3f593ebc30408e4438241aa8cb55a487afd64581db610af3d9e4969fdc101b5c"
     },
     {
       "path": "skills/frontier-tuning-deploy/SKILL.md",
-      "sha256": "9e5f05377954eff6e46b30dd3af0eb137e626bbe42ad9192d116c9dffe89d653"
-    },
-    {
-      "path": "skills/frontier-tuning-deploy/references/deploy.md",
-      "sha256": "c998c5fd42bc6957e541a33bdde597d266f4dbdc6cae69822b4f0c48ae0942b4"
+      "sha256": "2f43dd8e9173fe732eefe96330adae20334dcc83e62e9080fdd1450aee9f8d76"
     },
     {
       "path": "skills/frontier-tuning-evaluate/SKILL.md",
-      "sha256": "582284e61c141fbed130305959ff7b8b2f1b5ef253e536b3add0bc6a7346ee79"
-    },
-    {
-      "path": "skills/frontier-tuning-evaluate/references/eval-design.md",
-      "sha256": "da9df0388a3747442f92a5cb99760f3ff12534a7fb168a0135dc4564e727e13c"
-    },
-    {
-      "path": "skills/frontier-tuning-evaluate/references/failure-modes.md",
-      "sha256": "b4353acde903ba4ce670f662abd5892e487bd3aca6ae253d4b8ad672fb1b1c26"
-    },
-    {
-      "path": "skills/frontier-tuning-evaluate/references/full-report.md",
-      "sha256": "31a1727e4ac9c5a320c838692de411006ae69feb04d4f552eb2d23743a761b23"
-    },
-    {
-      "path": "skills/frontier-tuning-evaluate/references/inspect-example.md",
-      "sha256": "b6ef839a86d2b8f02ab78e4f19c73f60ef1792dd2661f76e151fc4826b7867ee"
-    },
-    {
-      "path": "skills/frontier-tuning-evaluate/references/read-results.md",
-      "sha256": "0d108d4e5b38aeb2dfe91c21000c763e24139b356e57184b2975845be4c82f08"
-    },
-    {
-      "path": "skills/frontier-tuning-evaluate/references/readiness.md",
-      "sha256": "c0c781c9a9ef60df22e796ad7491cbf51e8e7399b5e97929a0b5d6bd97278ae7"
-    },
-    {
-      "path": "skills/frontier-tuning-evaluate/references/report-format.md",
-      "sha256": "ebb6265d6a4e03f459114dd14e33987214a0b5cfdf3abd0d08153f30c8b425a5"
-    },
-    {
-      "path": "skills/frontier-tuning-evaluate/references/results-review.md",
-      "sha256": "0f6096ccc766dc8d5a63af3b064a03ea66400d28dc224615ad9434ad35bc3e65"
-    },
-    {
-      "path": "skills/frontier-tuning-evaluate/references/review-checkpoint.md",
-      "sha256": "787d77e853cdfa37abaff728037f006e33b1dd7174c70e5ab592a40c8c631930"
-    },
-    {
-      "path": "skills/frontier-tuning-evaluate/references/rubric-tuning.md",
-      "sha256": "85e8f121d528784c624e06a6d4ef1a548fade5035601658ea7c15eb0843a8db5"
-    },
-    {
-      "path": "skills/frontier-tuning-evaluate/references/run-evaluation.md",
-      "sha256": "5c581bdfc50362fc797adef97c910fa66ef0cf59187d381bab90e9bb217be83b"
+      "sha256": "85d679db0b0cb2a840adb0a829c694d84276c02bfe51c6cca80c9ac544cb4dc0"
     },
     {
       "path": "skills/frontier-tuning-optimize/SKILL.md",
-      "sha256": "de2179be1c5925c01ebe1b4ae59c3469013c9afe39ef3e01fa8b4ada85add058"
-    },
-    {
-      "path": "skills/frontier-tuning-optimize/references/inference.md",
-      "sha256": "d55e13cea36036be1b00d0adae3146fd48b194d17dc48fd1c989ff153aaa25d2"
-    },
-    {
-      "path": "skills/frontier-tuning-optimize/references/model-tuning.md",
-      "sha256": "715c12e88883cbb8dfd90868d38ba7145e4c3bd38d004635604100d63259c177"
-    },
-    {
-      "path": "skills/frontier-tuning-optimize/references/optimization.md",
-      "sha256": "ad73d777fcc8f1fe5a4b5e6fb894d2d3e9e2e9070bd6b6b7d8ee4c086ba42120"
-    },
-    {
-      "path": "skills/frontier-tuning-optimize/references/optimize-report.md",
-      "sha256": "cfb1135d5ad0e754b470354fd2c09932c434f984171745569ca6350af41b157c"
-    },
-    {
-      "path": "skills/frontier-tuning-optimize/references/skill-tuning.md",
-      "sha256": "ffee8d5e260f00f312b2300d0bf3e5f86fb564500727558c04e8e9fb64ac3ccb"
+      "sha256": "386cfe18dcbb362ceb61e3dcc5e79e76c2a1f7c2cd2556dde30f5d41aaed4bdb"
     },
     {
       "path": "skills/frontier-tuning-setup/SKILL.md",
-      "sha256": "0bb11ff54becb7f20b177772cda48b578cab8996452c33e3435016742f91d846"
-    },
-    {
-      "path": "skills/frontier-tuning-setup/references/environment-readiness.md",
-      "sha256": "86c2e00246c2489d3d46c56168e848af992210d5678e22a67562628d91e7f3c6"
-    },
-    {
-      "path": "skills/frontier-tuning-setup/references/samples-and-rubrics.md",
-      "sha256": "2e0cf30b2713ef0cfa427fc348b66c41c6629aa8ca9e752f3f759dcd0d5b888f"
-    },
-    {
-      "path": "skills/frontier-tuning-setup/references/service-authoring.md",
-      "sha256": "2286c24fe239d3da4de1c0bbe0b864969f0e05f872aa618318b35406fbe42ea4"
-    },
-    {
-      "path": "skills/frontier-tuning-setup/references/sme-contributions.md",
-      "sha256": "526bcc2dd4597e0e9bb09afa542f5af60319bb7db8a2f0b47431d0e1d28cb0ff"
-    },
-    {
-      "path": "skills/frontier-tuning-setup/references/tuning-skill-design.md",
-      "sha256": "ee73c7dadb2f4983d275612423b2183d567a82de3e70889522a16ac4d506a1b9"
-    },
-    {
-      "path": "skills/shared/cli-install.md",
-      "sha256": "7e28a3d407ac395526d95afaf0260ae8ce851ee15f0c515957a79429baba200a"
+      "sha256": "22c49bf3c4447b4740a59e1a44fa82d7a7f7bc19695edad464521098189baac7"
     },
     {
       "path": "skills/shared/cli.md",
-      "sha256": "6283a31393e1bf43708708acf481a76548b30fd1aac0261caa84a19f162c846d"
-    },
-    {
-      "path": "skills/shared/conversation.md",
-      "sha256": "446e0fee56d7efbc8aed1f88f34b5c980106e98f94586fac6047a2117d2884bc"
-    },
-    {
-      "path": "skills/shared/cost-acceptance.md",
-      "sha256": "f711e3565b89a344744f81d475455bd23333f7fa5c2789eac8743fe5c78359b0"
-    },
-    {
-      "path": "skills/shared/directory-data.md",
-      "sha256": "f84e1fcff17831d6d49c54268e1ecfbeb8bbc243b610dd0bd6f238b71c49201b"
-    },
-    {
-      "path": "skills/shared/domain-model.md",
-      "sha256": "dd836658c67413425721916bdc58a6fd6b7c0e61eaa71b1f5fa1e89143faa5d3"
-    },
-    {
-      "path": "skills/shared/environment-operations.md",
-      "sha256": "2d67cab2de9b4d5e620e1fc3d216f5d72834745b2369fe251c5963e30a762b30"
-    },
-    {
-      "path": "skills/shared/evaluate-record-reading.md",
-      "sha256": "27f78b21fd8062c66622fbe500170657882d6a34762e18aee341a3e00cd2ad37"
-    },
-    {
-      "path": "skills/shared/evaluate-record.md",
-      "sha256": "794d6fc57cf13d449ea4755c9a8349e83221f2b7bfa13fc35ea95139460feb57"
-    },
-    {
-      "path": "skills/shared/evaluation-failures.md",
-      "sha256": "d9a60a816a3c2ff1eed1ce1728d198eae96d76a6e4617ba8ddfced0519d2fae8"
-    },
-    {
-      "path": "skills/shared/evaluation-start.md",
-      "sha256": "f787355db1f9f55d4c42d1db13dec1115e0443e4b4098a88fccedf1bd21fd915"
-    },
-    {
-      "path": "skills/shared/evidence.md",
-      "sha256": "80bde343ed0657afc36053c1e7a86e62dc4017ee58099b7378e53383ef726554"
-    },
-    {
-      "path": "skills/shared/failure-notes.md",
-      "sha256": "a2fa4f55e5f04ce63c9d491def2e382764dc726ab2f9b04e44c5ec1f75a5c1e1"
-    },
-    {
-      "path": "skills/shared/hold-back.md",
-      "sha256": "2a7e140bb531e20e74e10a1e347f5ebd091e6bff29ce303f6e6d98101c146300"
-    },
-    {
-      "path": "skills/shared/native-trial.md",
-      "sha256": "e91cee7f9054460342f4ec0b377bbd008af91511415873735b5c330e9ef8384e"
-    },
-    {
-      "path": "skills/shared/recovery.md",
-      "sha256": "0af3894bc565f5b6ca07243635f756d4dc57ff35f0b97bd484ad661fd909499d"
-    },
-    {
-      "path": "skills/shared/report-layout.md",
-      "sha256": "b1a6dfb9888812b130ab9adc954b37292c2e85bf0b13f44bfc4700a039f3c9c8"
-    },
-    {
-      "path": "skills/shared/report-saving.md",
-      "sha256": "faf2908245b2ecf35a5ec37ae0e2c1f3f5d94a3ef6f21f4f5ae6bf95bdc75e0f"
-    },
-    {
-      "path": "skills/shared/skill-save.md",
-      "sha256": "b745e3b9461c1855c3d9a4baec791f8fe619b49fae5152a9c4f12a2164240ee7"
-    },
-    {
-      "path": "skills/shared/sme-invitations.md",
-      "sha256": "a00287929173c355773b23b6ecacaf7188eb186efde2f672295a909d52015063"
-    },
-    {
-      "path": "skills/shared/support-report.md",
-      "sha256": "82e50a19551c2d3136be4abc3f0cb0a20c864d9429e223e05c7421a71be7fac8"
-    },
-    {
-      "path": "skills/shared/troubleshooting-commands.md",
-      "sha256": "8eb10906757d09ac3717264f0b64578010004a30ec1ae5b78b54f67bce3ba397"
+      "sha256": "cffb413d445fa88dd35a3f43409b12fac254a1aa96cd43aa3549b4bbcfe0edf0"
     },
     {
       "path": "skills/shared/troubleshooting.md",
-      "sha256": "74393b73e6b5d1afd5a99d3685b81581d9212893d56e2e7598be38e05857a065"
-    },
-    {
-      "path": "skills/shared/work-context.md",
-      "sha256": "c99c5ca2419c44a07648cf93db399fffcaeba89c34457e3f56a21adf591b5204"
+      "sha256": "724495ff572f7444cf499b4960071a63c30698fde31c075a78053ce21b95d332"
     }
   ]
 }

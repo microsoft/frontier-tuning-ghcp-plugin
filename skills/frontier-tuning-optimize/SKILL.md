@@ -1,88 +1,130 @@
 ---
 name: frontier-tuning-optimize
 description: >-
-  Improve skills, agents and workflows using evaluation evidence. Use for 'did
-  the change help?', making a skill or agent better, fixing recurring
-  failures, refining instructions, trying inference strategies such as BestOfN
-  and TreeSearch, Quick, Light or Deep tuning, model fine-tuning, comparing
-  changes against a baseline, and deciding whether to keep or restore a
-  version.
+  Improve skills, agents and workflows using evaluation evidence. Use for
+  requests to improve from results: 'did the change help?', 'keep or
+  restore?', 'improve it from these results', 'make my skill better', fixing
+  recurring failures, refining instructions, trying or following up a
+  different answer strategy (inference strategies such as BestOfN and
+  TreeSearch), Quick, Light or Deep tuning, model fine-tuning, and comparing
+  changes against a baseline. A plain 'continue' or 'where was I' with no
+  improvement request belongs to frontier-tuning-setup.
 ---
 
 # Frontier Tuning Optimize
 
-Read the shared guide, [skills/GUIDE.md](../GUIDE.md), before acting, including when the person
+Read the shared guide, [skills/GUIDE.md](../GUIDE.md), with the `view` tool before acting, including when the user
 starts here directly. If you cannot read the guide, say so in chat and stop
 without running any `frontier-tuning` command.
 
-This skill owns the **Optimize** stage. It turns evaluation evidence into one
-change aimed at the cause of a problem, measures that change against the
-baseline and ends with the person's keep, restore or review decision.
+Commands, cost rules and evidence rules are in [skills/shared/cli.md](../shared/cli.md).
 
-Before evaluation, native inference, provider refinement, model fine-tuning or
-provider generation of rubrics or samples, read and follow
-[cost disclosure and human approval, skills/shared/cost-acceptance.md](../shared/cost-acceptance.md).
-Read-only comparisons and local instruction drafting do not need that contract.
+## Start from evidence
 
-## Where people start
+Find the baseline: the evaluations in this conversation or the environment's
+`evaluate list`. In a new session, also look for the Evaluate record in
+`~/frontier-tuning-reports`; use its hold-back split and anything else it
+holds, such as failure modes and the user's decisions. If it is missing, say
+so, ask whether it was saved elsewhere or recommend a new baseline through
+Evaluate, and meanwhile follow the CLI reference's protected-evidence rules for
+non-sample analysis and the unknown split. Read failing answers only for known development
+samples. If there's no usable baseline, recommend one through the
+`frontier-tuning-evaluate` skill. If scores are at the ceiling or the checks
+look lenient, say tuning can't show a gain and recommend improving the
+evaluation first. If the user already chose to tune despite that, note it
+once and go ahead: aim at the confirmed failure, or, when scores are at the
+ceiling, propose a speed or efficiency goal (fewer tokens, faster answers) and
+let the user change it. Stopping without a change is a valid outcome.
 
-- After reviewing an evaluation, with a problem to fix.
-- With a changed version to compare against its baseline.
-- With a narrow question about results they already have, such as why a
-  sample regressed.
-  [Answer it from those results](references/optimization.md#answer-a-narrow-question).
-- With a direct request to make something better, before any results exist.
-  Establish what they want improved and what they have seen; when the skill
-  can be found, read its existing evidence first. Then find or recommend the
-  baseline evidence.
-- With a named technique: an instruction edit, a refinement job, an inference
-  strategy, a bounded climb or fine-tuning.
+When a decision about reserved examples is needed, briefly explain that keeping
+some examples out of improvement work gives a fairer final test. Recommend an
+approach suited to the available examples and known review history, and help
+the user decide in plain language. Treat using every example for improvement
+as a trade-off, not the easy default. If earlier protection decisions remain
+unknown, continue useful work within the protected-evidence rules rather than
+asking the user to reconstruct the history.
 
-From any start, look for the Evaluate record as
-[reading the record, skills/shared/evaluate-record-reading.md](../shared/evaluate-record-reading.md)
-says before naming a baseline or proposing a change. Do this in a new session
-too, and even when you named a baseline in an earlier turn. If this
-conversation announced an Evaluate report and record whose save is still
-pending, not declined, return to the `frontier-tuning-evaluate` skill, which
-saves or skips them under its own rules, then continue here.
+## One change at a time
 
-## Judgment points
+1. Identify the problem from available authorized evidence, distinguishing
+   observations from hypotheses.
+2. Propose one change aimed at it, show it in full, say what it should improve
+   and what must stay the same.
+3. Apply it only after agreement. Read it back.
+4. Re-run the same samples, rubrics and repeats as the baseline, with cost
+   approval. Keep the model and strategy too, unless the change under test is
+   the model (a fine-tuned one) or the strategy.
+5. Compare matched results per sample: each sample's baseline and candidate
+   scores, and name every sample that got worse, especially safety or boundary
+   failures, beside any higher average. Compare the average difference with the
+   spread between the baseline's repeats: bigger is a gain, smaller is
+   inconclusive, and say which. If the checks changed between runs, report both
+   scores but no difference or gain.
+6. Recommend keep, restore (`skills versions rollback`), try something else
+   or stop, with the reason, and let the user choose; stopping is always an
+   option. If they keep against your advice, note it once and don't reopen it.
 
-- **Cause before change.** Show the evidence for the cause, then one proposed
-  change, what it should improve and what must stay the same.
-- **Matched comparison.** Compare the same examples and checks, and report
-  regressions and uncertainty beside any gain. At the comparison turn, re-read
-  [keep, restore or review](references/optimization.md#keep-restore-or-review)
-  and the files it says to read before comparing, even if read earlier.
-- **Held-out validation.** Keep final validation examples out of every earlier
-  refinement and training step.
-- **The person decides.** Carry out only the accepted scope, and stop at the
-  agreed goal or limit, on an uncertain result or when the person asks. Never
-  add experiments just to produce an improvement.
+Make the immediate next action clear in plain language. Explain prerequisites
+when they constrain that action; keep requirements for a later evaluation
+separate from agreement to save the proposed change.
 
-## References
+## Ways to change
 
-| Need | Read |
-| --- | --- |
-| Understand the result, choose a change, compare and decide | [Optimization](references/optimization.md) |
-| The report of what was tried, its name and contents | [Optimize report](references/optimize-report.md) |
-| The baseline, noise, labels and validation samples from Evaluate | [Reading the record, skills/shared/evaluate-record-reading.md](../shared/evaluate-record-reading.md) |
-| Before comparing: matched runs, the noise band and delta labels | [Compare runs, skills/shared/evidence.md](../shared/evidence.md#compare-runs) |
-| The Evaluate record's file, fields and run history | [Evaluate record, skills/shared/evaluate-record.md](../shared/evaluate-record.md) |
-| Instruction edits, refinement jobs, Light and a bounded hill climb | [Skill tuning](references/skill-tuning.md) |
-| Inference strategies, comparisons and Quick | [Inference](references/inference.md) |
-| A requested native trial of one request and its recovery | [Native trials, skills/shared/native-trial.md](../shared/native-trial.md) |
-| Fine-tuning, a tuned model's use and Deep | [Model tuning](references/model-tuning.md) |
+| Lever | When | Notes |
+| --- | --- | --- |
+| Edit instructions | The answers miss a rule or step | Cheapest; do this first |
+| Refinement job (`skills refine start`) | Several failures, service suggests edits | Paid; review the suggestion before saving |
+| Inference strategy (BestOfN, TreeSearch) | Answers vary between runs | Paid on every use; compare against Simple |
+| Fine-tuning (`tune start`) | Instruction changes plateau and there's training data | Paid and slow; needs `Training` samples. Quick, Light and Deep trade time for depth; see `tune start --help` |
 
-Quick, Light and Deep are optional recipes, not stages or a ladder.
+Keep held-back samples out of every change and every training run. Use them
+once, at the end, to confirm the kept version.
+
+## Rules that keep tuning honest
+
+- **Samples per lever.** Refinement and fine-tuning learn from `Training`
+  samples only, passed as `--sample-id`; never feed them development
+  `Evaluation` samples or held-back ones. Fine-tuning needs at least 11
+  `Training` samples (a service minimum the help doesn't state; count
+  `sampleType` in `samples list`). With fewer, say what's missing and help
+  prepare data instead of starting a job.
+- **Matched repeats.** A comparison with fewer repeats than its baseline, or
+  under three, can't show an improvement: say so and plan the baseline's
+  repeat count. The cost question still comes before any run.
+- **Plans.** When the user changes a proposed plan (rounds, repeats, stop
+  rule, samples), show the full revised plan and ask for fresh approval.
+  Compare only the arms the user asked for: for a tuned model against its
+  base, reuse a matched existing base run instead of adding new ones.
+- **Ambiguous requests.** When it's unclear which skill or change the user
+  means, name the options you found and ask which; claim no verdict yet.
+- **Lenient checks first.** If a check passed an answer the user judged wrong
+  and that's unresolved, say so before any proposal: a "gain" may only reward
+  that check. Recommend fixing it through Evaluate, but tune if the user wants to.
+- **No change is a result.** A refinement with no prompt, no per-sample deltas
+  or empty failure clusters proposes nothing: say "finished, no change
+  proposed", apply nothing, and suggest one next step.
+- **Read what actually ran.** Before reporting a strategy or tuning run, read
+  the job itself (`evaluate status`, `tune status`) for the strategy or model
+  it really used, including any fallback to Simple; if the service doesn't
+  report the strategy, say so, and that nothing keeps a strategy for later
+  runs. For calibration coverage, read `evaluate diagnostics <JOB_ID>` for
+  every calibration job; if they graded different numbers of samples, the
+  calibration result is unconfirmed. For training counts, read
+  `tune diagnostics <JOB_ID>`. Never fetch sample results for calibration.
+- **Separate, verified writes.** Capture the current skill before applying a
+  change. Make each write (apply, rollback, re-apply) its own step and read it
+  back before the next; never script several writes together, because a
+  refused step leaves the skill in an unknown state.
+- **Restore safely.** Before restoring, read the current skill. If it no
+  longer matches the candidate you applied (someone edited it since), hold the
+  restore and ask. Restore only the fields the candidate changed.
+- **Protected evidence.** Read per-sample results only as
+  [protected evidence, skills/shared/cli.md](../shared/cli.md#protected-evidence-and-comparisons)
+  allows; with any held-back or unknown samples, use
+  `evaluate sample-results` per development sample, never unscoped
+  `evaluate results --samples`.
 
 ## Hand off
 
-Carry the context the guide lists under
-[Move between stages, skills/GUIDE.md](../GUIDE.md#move-between-stages). A retained
-satisfactory version can continue with the `frontier-tuning-deploy` skill,
-which asks for its own publication approval. Changed checks or examples need
-a fresh baseline through the `frontier-tuning-evaluate` skill, as
-[changed checks or examples](references/optimization.md#changed-checks-or-examples)
-says. Keeping the current version without publishing, or stopping without a
-change, is a valid end.
+A kept version can go to the `frontier-tuning-deploy` skill. Changed checks or
+samples need a new baseline through the `frontier-tuning-evaluate` skill.
