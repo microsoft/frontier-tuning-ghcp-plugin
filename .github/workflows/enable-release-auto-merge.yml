@@ -1,0 +1,85 @@
+# Enables auto-merge on a release pull request, so a reviewer's approval of the
+# latest push releases it. gecko's release pipeline pushes release/v<version> and
+# opens the pull request through its GitHub service connection; this workflow
+# opens nothing, never approves and never merges. The release-approval ruleset
+# needs one approval of the latest push, and the workflow refuses to enable
+# auto-merge unless GitHub reports that review as still required.
+#
+# It needs no permission to create pull requests: enabling auto-merge only needs
+# contents and pull-requests write. It never checks out the pull request's code.
+# The repository has no required status checks, so an approval alone merges. gecko's
+# docs/development/plugin-release-and-distribution.md describes the flow.
+name: Enable release auto-merge
+
+on:
+  pull_request:
+    types: [opened, reopened, ready_for_review]
+    branches:
+      - main
+
+# Auto-merge needs a token that could merge, so contents: write. The rulesets on
+# main still stop this token from merging without an approval.
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: enable-release-auto-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  enable:
+    # Only release branches in this repository, never a fork.
+    if: >-
+      startsWith(github.head_ref, 'release/v') &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Enable auto-merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          BRANCH: ${{ github.head_ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          # The account gecko's GitHub service connection authenticates as, which opens
+          # every release pull request. Change it when the connection changes.
+          RELEASE_AUTHOR: MathiasMThejsen
+          # gecko's release pipeline writes every release commit as this identity.
+          RELEASE_EMAIL: release-pipeline@frontier-tuning.invalid
+        run: |
+          set -euo pipefail
+          # These checks only keep the workflow off other pull requests. Anyone who can
+          # push could fake them; the review of the latest push is the control.
+          if ! [[ "$BRANCH" =~ ^release/v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$ ]]; then
+            echo "::notice::$BRANCH isn't a release branch, so auto-merge stays off."
+            exit 0
+          fi
+          if [ "$AUTHOR" != "$RELEASE_AUTHOR" ]; then
+            echo "::notice::$AUTHOR opened this pull request, not the release pipeline's $RELEASE_AUTHOR, so auto-merge stays off."
+            exit 0
+          fi
+          commit="$(gh api "repos/$REPOSITORY/commits/$HEAD_SHA")"
+          author="$(jq -r '.commit.author.email' <<<"$commit")"
+          committer="$(jq -r '.commit.committer.email' <<<"$commit")"
+          if [ "$author" != "$RELEASE_EMAIL" ] || [ "$committer" != "$RELEASE_EMAIL" ]; then
+            echo "::notice::$BRANCH at $HEAD_SHA isn't a release pipeline commit, so auto-merge stays off."
+            exit 0
+          fi
+          subject="$(jq -r '.commit.message' <<<"$commit" | head -n 1)"
+          version="${BRANCH#release/v}"
+          if [ "$subject" != "Release frontier-tuning-preview $version" ]; then
+            echo "::error::$BRANCH holds '$subject', not a release of $version."
+            exit 1
+          fi
+          # Auto-merge on a pull request that already meets every rule merges it at once.
+          # Enable it only while the release-approval ruleset still waits for a review.
+          decision="$(gh pr view "$NUMBER" --repo "$REPOSITORY" --json reviewDecision --jq '.reviewDecision')"
+          if [ "$decision" != "REVIEW_REQUIRED" ]; then
+            echo "::error::Pull request #$NUMBER has review decision '$decision', not REVIEW_REQUIRED. Check the release-approval ruleset before enabling auto-merge."
+            exit 1
+          fi
+          gh pr merge "$NUMBER" --repo "$REPOSITORY" --auto --merge --match-head-commit "$HEAD_SHA"
