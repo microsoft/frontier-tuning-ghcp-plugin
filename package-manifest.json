@@ -1,7 +1,7 @@
 {
-  "name": "frontier-tuning-preview",
-  "version": "1.1.5-preview",
-  "buildId": "263a600ae8e444fcef45797debceba3adef76d26f8e8c89dd6a203d9879bf697",
+  "name": "frontier-tuning",
+  "version": "1.2.0",
+  "buildId": "b29e3f5cd0d85ace4de8110705bdb7ec091b5f8f98718d071d63cc0f6618d755",
   "aleBackend": "cli",
   "target": {
     "runtime": "node",
@@ -10,11 +10,11 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "b82ac270629a4c7945c2ec02d4358124826fba753218e55a5f0c8fdf5078646d"
+      "sha256": "ca73ddf0a36ce585032898230b63f52473a32de19ee6c71b58874cf5929a26e8"
     },
     {
       "path": "plugin.json",
-      "sha256": "3948677479a0f7d7b7dcda33c4d3dafb2a4f979cd28b12ba095cf4b0e86aff7c"
+      "sha256": "4c7522dc5f0716cd489a24bd2437c4afa4d99c2749999982d2648c30d91e2f00"
     },
     {
       "path": "skills/GUIDE.md",
