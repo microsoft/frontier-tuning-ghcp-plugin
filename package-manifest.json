@@ -1,7 +1,7 @@
 {
   "name": "frontier-tuning",
-  "version": "1.2.0",
-  "buildId": "b29e3f5cd0d85ace4de8110705bdb7ec091b5f8f98718d071d63cc0f6618d755",
+  "version": "1.2.1",
+  "buildId": "22a04130c1f7782593dde860cf652d071f72927c7023efd770afb90e8169994e",
   "aleBackend": "cli",
   "target": {
     "runtime": "node",
@@ -14,11 +14,11 @@
     },
     {
       "path": "plugin.json",
-      "sha256": "4c7522dc5f0716cd489a24bd2437c4afa4d99c2749999982d2648c30d91e2f00"
+      "sha256": "c33c9447c80c489234d0504fa990bc20a85d8c01ac84e54a8447572b3284d71d"
     },
     {
       "path": "skills/GUIDE.md",
-      "sha256": "3f593ebc30408e4438241aa8cb55a487afd64581db610af3d9e4969fdc101b5c"
+      "sha256": "f74d98be4377989ea4c5c683353dd2785c0d69a47236d1b26706a963d938a45e"
     },
     {
       "path": "skills/frontier-tuning-deploy/SKILL.md",
@@ -26,19 +26,19 @@
     },
     {
       "path": "skills/frontier-tuning-evaluate/SKILL.md",
-      "sha256": "85d679db0b0cb2a840adb0a829c694d84276c02bfe51c6cca80c9ac544cb4dc0"
+      "sha256": "0de1d9c727d0862ff4f3daa7ec9a6714a75412fd29b926838f4cabcfd832e0ee"
     },
     {
       "path": "skills/frontier-tuning-optimize/SKILL.md",
-      "sha256": "386cfe18dcbb362ceb61e3dcc5e79e76c2a1f7c2cd2556dde30f5d41aaed4bdb"
+      "sha256": "e66c81b820ed096ad8046f7f0c7698edba127b3efa71ff29f9064a13840f9cfc"
     },
     {
       "path": "skills/frontier-tuning-setup/SKILL.md",
-      "sha256": "22c49bf3c4447b4740a59e1a44fa82d7a7f7bc19695edad464521098189baac7"
+      "sha256": "4daad83aa107918843884a3de4d3518d3fc6461e6f013445cd1e628e7c36bb6d"
     },
     {
       "path": "skills/shared/cli.md",
-      "sha256": "cffb413d445fa88dd35a3f43409b12fac254a1aa96cd43aa3549b4bbcfe0edf0"
+      "sha256": "173e4a4e90d84337a7834d0cd107172e761ae3226cbbeca1b7e27a84cfffc1ea"
     },
     {
       "path": "skills/shared/troubleshooting.md",

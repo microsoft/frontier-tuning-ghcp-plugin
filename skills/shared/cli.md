@@ -38,8 +38,10 @@ could fit, ask which one and name the ones you found. Check for an existing matc
 isn't saved as the user's default environment:
 `frontier-tuning -c "<NEW_TOML_PATH_IN_TASK_FOLDER>" -o json environments create --name "<NAME>" --description "<DESCRIPTION>"`.
 The file need not exist; keep passing the same `-c` for that environment. Read
-it back with `-e "<RLE_ID>" environments get "<RLE_ID>"`, and report its name and
-ID, and that it's empty until skills, checks and samples are added.
+it back with `-e "<RLE_ID>" environments get "<RLE_ID>"`. Verify the returned
+identity and resource state, and qualify fields the read-back does not expose.
+A new RLE is empty: unless the user asked for that, continue in the same reply
+by proposing its skill, checks and examples, as Setup describes.
 To give someone Contributor access, check `environments access list` first, then grant with
 `environments access grant "<UPN_OR_OBJECT_ID>" --role contributor` only after the
 user approves that exact person and role, and read the access list back.
@@ -105,8 +107,42 @@ plan once; anything materially different needs new approval. The service
 reports usage (tokens), never a price: don't invent one, and don't call usage
 a cost.
 
-After starting any job (evaluation, refinement, fine-tuning), report every job
-ID and stop. Never sleep, loop or poll; check status only when asked.
+After starting an evaluation, follow [wait for an evaluation](#wait-for-an-evaluation).
+After starting any other job (refinement, fine-tuning), report every job ID and
+stop; check its status only when asked. Never sleep or loop in the foreground.
+
+## Wait for an evaluation
+
+Submit every `evaluate start` in the accepted plan first. Then start one waiter
+per returned job, using the shell tool's asynchronous mode, attached to the
+session and not detached. Copy the form for the host's shell exactly, replacing
+only `<RLE_ID>` and `<JOB_ID>`. It reads `evaluate status` every 60 seconds
+and prints the last status it read.
+
+```sh
+job='<JOB_ID>'; ale='<RLE_ID>'; interval=60; limit=14400; start=$(date +%s); out=''; py=''; for p in python3.14 python3.13 python3.12 python3.11 python3.10 python3 python; do command -v "$p" >/dev/null 2>&1 && { py=$p; break; }; done; while :; do reply=$(command frontier-tuning -o json -e "$ale" evaluate status "$job") || { printf '%s\n' "$out"; exit 2; }; out=$reply; state=$(printf '%s' "$out" | "$py" -c 'import json,sys;s=json.load(sys.stdin);t=s.get("isTerminal") if isinstance(s,dict) else None;print("succeeded" if t is True and s.get("normalizedStatus")=="succeeded" else "terminal" if t is True else "running" if t is False else "unknown")' 2>/dev/null) || state=unknown; case $state in succeeded) printf '%s\n' "$out"; exit 0;; terminal) printf '%s\n' "$out"; exit 1;; running) ;; *) printf '%s\n' "$out"; exit 2;; esac; [ $(($(date +%s) - start)) -lt "$limit" ] || { printf '%s\n' "$out"; exit 124; }; sleep "$interval"; done
+```
+
+```powershell
+$job = '<JOB_ID>'; $ale = '<RLE_ID>'; $interval = 60; $limit = 14400; $start = Get-Date; $out = ''; while ($true) { $reply = frontier-tuning -o json -e $ale evaluate status $job | Out-String; if ($LASTEXITCODE -ne 0) { $out; exit 2 }; $out = $reply; $status = try { $out | ConvertFrom-Json } catch { $null }; if ($status.isTerminal -eq $true) { $out; if ($status.normalizedStatus -eq 'succeeded') { exit 0 }; exit 1 }; if ($status.isTerminal -ne $false) { $out; exit 2 }; if (((Get-Date) - $start).TotalSeconds -ge $limit) { $out; exit 124 }; Start-Sleep -Seconds $interval }
+```
+
+| Exit | Meaning | Next |
+| --- | --- | --- |
+| 0 | Succeeded | Read and report the results as the owning stage says |
+| 1 | Another terminal status, such as failed or cancelled | Read `evaluate diagnostics "<JOB_ID>"` once and report it; read no results; start no new run |
+| 2 | Unknown status, or the status read failed | Report the printed status and job ID; read no results; claim no completion |
+| 124 | Still running after 4 hours | Report that the job continues on the service; never resubmit; read it when asked |
+
+After starting the waiters, tell the user the results will follow when the jobs
+finish and end the turn. Never read or wait on a waiter's output yourself; the
+host delivers it when the waiter exits. Answer a progress question with one
+`evaluate status` read, and never start a second waiter for the same job.
+
+A host without background commands has no waiter: report every job ID, tell the
+user to ask for progress, and read status only when asked. After a resumed
+session, or a waiter that stopped without a report, read the existing job;
+never start another evaluation.
 
 ## Protected evidence and comparisons
 
@@ -123,7 +159,10 @@ An absent record does not establish that no samples were held back. When the
 split is unknown, keep sample requests, answers and per-sample grades unread.
 Continue with instructions, rubrics, aggregate job metadata, model and tool
 configuration, and prepare proposals supported by that evidence. State the
-limits without requiring the user to reconstruct historical decisions.
+limits without requiring the user to reconstruct historical decisions: never
+ask them to recall or identify which samples were set aside. When the split
+must be resolved, ask it in chat as a decision about what to do now, with your
+recommendation, beside your proposal.
 Resolve the split before sample-dependent analysis or instruction changes,
 changes to checks, or any evaluation or tuning run. Approved instruction
 changes based entirely on authorized, non-sample evidence may be saved while

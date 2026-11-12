@@ -110,11 +110,11 @@ Use natural conversation for questions, clarifications and decisions between alt
 - When an ordinary clarification is necessary, ask directly in chat and end the turn.
 - When the next action is clear and authorized, proceed without unnecessary questions.
 
-Use `ask_user` when native approval is required for a consequential action. For other consequential decisions, obtain explicit authorization through a permitted conversational or native mechanism.
+Use `ask_user` when native approval is required for a consequential action. For other consequential decisions, obtain explicit authorization through a permitted conversational or native mechanism. Approval to save a proposal shown in chat, such as creating an RLE with drafted content, is an ordinary question: ask it in chat.
 
 Present the actual proposal, destination and material consequences before requesting approval.
 
-Some hosts hide chat text in a turn that calls `ask_user`. When necessary, show the proposal in a preceding response so the user can inspect it before deciding.
+Some hosts hide chat text in a turn that calls `ask_user`. When the user needs to see a proposal, findings or a report of completed work before deciding, show it in chat and end the turn; ask for native approval in a later turn. Keep a native question short: name the action and its material consequences, such as the run plan and cost, with fixed choices. Never put drafts, proposals, findings or a summary of completed work in it, and never use it for an open question.
 
 Before asking for content acceptance, show the actual instructions, rubric criteria or sample prompts, not just their names.
 
