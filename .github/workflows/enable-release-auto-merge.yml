@@ -71,7 +71,7 @@ jobs:
           fi
           subject="$(jq -r '.commit.message' <<<"$commit" | head -n 1)"
           version="${BRANCH#release/v}"
-          if [ "$subject" != "Release frontier-tuning-preview $version" ]; then
+          if [ "$subject" != "Release frontier-tuning $version" ]; then
             echo "::error::$BRANCH holds '$subject', not a release of $version."
             exit 1
           fi
