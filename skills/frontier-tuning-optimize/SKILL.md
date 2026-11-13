@@ -50,6 +50,9 @@ as a trade-off, not the easy default. If earlier protection decisions remain
 unknown, continue useful work within the protected-evidence rules rather than
 asking the user to reconstruct the history.
 
+Before starting a tuning or evaluation run, follow
+[unreviewed checks, skills/shared/cli.md](../shared/cli.md#unreviewed-checks).
+
 ## One change at a time
 
 1. Identify the problem from available authorized evidence, distinguishing

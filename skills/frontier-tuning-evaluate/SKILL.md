@@ -35,26 +35,37 @@ real requests with the expected behavior, and offer to prepare them with the
 Read existing evaluations first; a usable recent baseline may already answer
 the question.
 
-**Readiness.** Before the skill's first baseline, while the user is still
-deciding what to do, offer an optional RLE readiness assessment. After Setup
-saves a new configuration, or when the user asks what to do next, recommend it
-as the standalone next step before recommending a baseline, without waiting to
-be asked. When the user explicitly asks to run the evaluation,
+**Readiness.** For a prepared RLE approaching its first baseline, use
+Setup's [configuration review, skills/frontier-tuning-setup/SKILL.md](../frontier-tuning-setup/SKILL.md#assess-readiness-and-recommend-the-next-action),
+reusing an unchanged current review. When readiness is not yet decided,
+recommend the optional backend assessment before proposing the baseline plan,
+not as an aside afterward. Ground its value in the goal, inspected configuration
+and remaining uncertainty. Recommend useful corrections to known problems
+without making an assessment or those corrections prerequisites for evaluation.
+
+For later work, offer readiness when its findings would help the user decide
+what to address. Keep it discoverable even when another action is more useful.
+When the user explicitly asks to run the evaluation,
 don't offer it first: go straight to the run plan and cost question, and note
-in one line that a readiness check is available any time. Briefly explain in everyday
-language that it helps find configuration gaps or conflicts before spending
+in one line that a readiness check is available any time.
+
+When offering it,
+briefly explain in everyday language that it helps find configuration gaps or conflicts before spending
 time and money on evaluation, that it's optional and they can go straight to a
-baseline. Explain that it covers the whole RLE and disclose
-any known cost implications or uncertainty, then ask whether the user wants one.
-Offer only once, honoring any earlier offer or assessment in Setup or Evaluate,
-whether accepted or declined. Assess readiness whenever the user requests it,
+baseline. Before requesting execution, establish that its whole-RLE scope
+respects protected-sample boundaries and include the CLI's cost disclosure
+in one explicit assessment approval.
+Offer only once, honoring any earlier assessment or decision in Setup or Evaluate,
+including a decline. Assess readiness whenever the user requests it,
 including after configuration changes or before later evaluations.
 
 If accepted or requested, use the backend `health quality check` for the
 intended environment rather than independently duplicating its checks. Before
-starting, establish that its environment-wide scope respects protected-sample
-boundaries and obtain any required cost approval. Accepting the assessment
-does not waive these safeguards.
+starting, verify that its environment-wide scope respects protected-sample
+boundaries and that approval covers its disclosed costs and effects. Accepting the assessment
+does not waive these safeguards. When you ask with a native choice, use
+**Run readiness check / Not now**, not the evaluation's **Accept cost and
+run**, and keep the cost disclosure in the question.
 
 Reuse approval that covers the same assessment and disclosed effects.
 Request additional authorization only when an applicable requirement calls
@@ -62,10 +73,11 @@ for it, not because LLM use is assumed to incur a separate charge. If required
 authorization is missing, explain what is needed and keep the backend
 assessment pending rather than substituting an independent review.
 
-Interpret the report against the user's goal. Lead with the most important
-finding, explain material gaps, conflicts, risks and their implications in
-everyday language, and usually recommend a concrete next step rather than a
-lengthy checklist. Distinguish configuration readiness from demonstrated
+Interpret the report against the user's goal. Lead with the overall result and
+the most important finding, then give enough context to act on: which checks
+fell short, why, and what the report recommends, in everyday language, with a
+concrete next step rather than a lengthy checklist. Offer to show the full
+report. Distinguish configuration readiness from demonstrated
 answer quality, verified runtime access or production readiness. State
 coverage limits, including any unassessed model or tool requirements, and treat
 skipped or errored checks as unknown. Keep the assessment advisory. After the
@@ -82,6 +94,9 @@ count for the user's goal. A single initial run can give a first view of
 performance; recommend three repeats when the goal includes checking whether
 scores vary. State the plan as examples × repeats and jobs, and what it does
 and doesn't test.
+
+**Checks.** Before starting a run, follow
+[unreviewed checks, skills/shared/cli.md](../shared/cli.md#unreviewed-checks).
 
 **Hold-back.** When preparing a skill's first baseline without an earlier
 decision, ask as its own question whether to hold any samples back for
@@ -102,7 +117,7 @@ For existing work with a missing or uncertain split, follow
 The hold-back question is not a prerequisite for non-sample analysis.
 
 **Cost.** Follow [cost and authorization, skills/shared/cli.md](../shared/cli.md#cost-and-authorization)
-before any paid run: put the plan and "Cost is not available. This may incur
+before any evaluation run: put the plan and "Cost is not available. This may incur
 charges." in the question, and wait for an explicit **Accept cost and run**. A "yes" to
 something else, silence or autopilot is not approval. Material changes need new
 approval.

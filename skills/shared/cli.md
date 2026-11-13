@@ -33,15 +33,17 @@ People may call an RLE an ALE. List environments with
 `environments list --page-size 20 --count`. It returns the newest first, a page
 at a time, under `value`, with the name in `displayName`. Names aren't unique.
 To check whether a name exists before creating, you can stop at the first exact
-match. To find which environment the user means, read every page; when several
-could fit, ask which one and name the ones you found. Check for an existing match before `environments create`. Create with a task-local config file, so the new ID
+match. To find which environment the user means, read every page; ask which one only
+when the supplied name or identity is ambiguous, naming the matches.
+Goal-led reuse follows Setup's capability-fit guidance, not a choice based on
+similar names. Check for an existing match before `environments create`. Create with a task-local config file, so the new ID
 isn't saved as the user's default environment:
 `frontier-tuning -c "<NEW_TOML_PATH_IN_TASK_FOLDER>" -o json environments create --name "<NAME>" --description "<DESCRIPTION>"`.
 The file need not exist; keep passing the same `-c` for that environment. Read
 it back with `-e "<RLE_ID>" environments get "<RLE_ID>"`. Verify the returned
 identity and resource state, and qualify fields the read-back does not expose.
-A new RLE is empty: unless the user asked for that, continue in the same reply
-by proposing its skill, checks and examples, as Setup describes.
+A new RLE is empty; continue capability development within the user's scope,
+as Setup describes.
 To give someone Contributor access, check `environments access list` first, then grant with
 `environments access grant "<UPN_OR_OBJECT_ID>" --role contributor` only after the
 user approves that exact person and role, and read the access list back.
@@ -52,9 +54,21 @@ change someone's role by accident.
 
 - `skills create` is upsert by name: check for an existing skill with that name
   first. Pass the full instructions with `--prompt`, and read them back after
-  saving. On Windows the shell can expand `%VAR%`, wildcards and special
-  characters even in quotes; if the read-back differs, report it rather than
-  saving altered text.
+  saving.
+- On Windows the shell can expand `%VAR%`, wildcards and special characters
+  even in quotes, and apostrophes or quotes inside text passed as an option,
+  such as `--prompt`, can make the command save nothing or cut text without an
+  error. In PowerShell, put such text in a single-quoted here-string variable
+  and pass the variable; PowerShell also treats curly quotes such as `’` as
+  quote marks, so never put text in plain single quotes. In PowerShell before
+  7.3, or when
+  `$PSNativeCommandArgumentPassing` is `Legacy`, also double any
+  backslashes right before a `"` and then write each `"` as `\"`, or the text
+  is cut at the first one. If the read-back
+  differs or is missing, report it. Retry only with the exact accepted text,
+  and before retrying `samples create`, list the skill's samples: it adds a new
+  sample each time, so a save that seemed to fail may already exist, cut off or
+  whole. Delete a cut-off sample only with the user's approval.
 - `samples list` returns samples for every skill in the environment; filter by
   `skillId`. Use the intended `--type Evaluation` or `Training`.
 - An empty rubric set clears existing rubrics. Read rubrics before editing and
@@ -73,6 +87,59 @@ scores aren't comparable afterwards. Show the proposed checks and get the user's
 acceptance of that wording before any `rubrics update` or `rubrics upsert`,
 even when they asked for the change. Checks the user wrote themselves are
 already accepted.
+
+## Service generation
+
+These commands return material for review, not evidence of configuration
+quality. Consult their help for current options and service limits.
+
+- `rubrics generate --skill-id "<SKILL_ID>" --yes` generates checks from the
+  saved skill, saves immediately without preview and rewrites every existing
+  check while retaining its ID. `--yes` skips the CLI prompt, not the user's
+  approval. Read back with `rubrics list --skill-id`. Prefer targeted edits
+  when useful checks already exist.
+- `samples suggest --skill-id "<SKILL_ID>" --count <N>` proposes prompts from
+  the user's Microsoft 365 work patterns and replaces earlier suggestions for
+  that skill. The service caps the count and may return fewer or none. Its
+  response does not identify the source material; disclose that limit and
+  the work-source scope before requesting suggestions. With `-o json`,
+  `--create` saves every suggestion, so omit it and save only accepted
+  candidates with `samples create` and the agreed `--type`.
+- `skills suggest` discovers capabilities from Microsoft 365 activity,
+  including documents the account can reach outside the RLE. It takes no
+  task description. Disclose that scope before requesting it and inspect
+  returned knowledge sources. A `Refreshing` status can include cached
+  candidates. With `-o json`, `--create` saves every candidate.
+- Sample-generation jobs expand existing samples; they cannot seed a skill
+  that has none. This differs from work-source sample suggestions above.
+- Remove a rejected check only after approval with
+  `rubrics delete "<RUBRIC_ID>" --skill-id "<SKILL_ID>" --yes`.
+  Keep a check inactive without deleting it with
+  `rubrics update "<RUBRIC_ID>" --skill-id "<SKILL_ID>" --disable`.
+
+### Generation approval
+
+Propose the specific generation actions, destination, authorized sources and
+saving or replacement effects together, including that costs may be unknown.
+Rubric generation and sample suggestions use normal action approval under
+[cost and authorization](#cost-and-authorization), not an additional cost
+acceptance. Saying the user has no material is not approval to generate.
+Reuse an explicit approval covering the same actions and effects; review of
+generated wording and approval of its consequential use remain separate.
+For rubric generation, follow
+[Setup's generation safeguards, skills/frontier-tuning-setup/SKILL.md](../frontier-tuning-setup/SKILL.md#rubric-generation-safeguards)
+before requesting approval or running it.
+
+### Unreviewed checks
+
+Before any evaluation or tuning run, establish that the user has accepted the
+skill's current enabled checks. Saved or enabled state alone is not evidence
+of review; changed wording invalidates earlier acceptance. Reuse known
+acceptance of unchanged wording. If acceptance is unknown, show the complete
+checks in the visible proposal and include agreement to use them in the run's
+scoped approval rather than adding another confirmation. Keep read-only
+analysis available. Preserve existing checks unless the user approves their
+change, disabling or removal.
 
 ## Start an evaluation
 
@@ -97,13 +164,28 @@ instructions and checks with `skills get "<SKILL_ID>" --show-rubrics`.
 
 ## Cost and authorization
 
-Before any paid run, ask with **Accept cost and run / Not now**, and put in the
-question the target, samples, model, repeats, number of jobs, what will
-happen, and: **Cost is not available. This may incur charges.** When an earlier job of the
-same skill measured every sample, put a usage estimate before that sentence:
+Explicit cost acceptance is required for readiness assessments,
+baseline/evaluation runs and Optimize's refinement and fine-tuning jobs.
+Disclose the target, scope and material effects with
+**Cost is not available. This may incur charges.** in the same approval question,
+rather than collecting permission to proceed and cost acceptance separately.
+For evaluations, use **Accept cost and run / Not now** and include the samples,
+model, repeats and number of jobs; refinement and fine-tuning use the same
+choice with their target, mode and samples. Readiness uses Evaluate's assessment choice.
+
+Other consequential actions in capability development use normal action approval, including creating an
+RLE, saving or enriching skills and generating checks or examples. Disclose
+their effects, including immediate saving or replacement, without an additional
+cost-acceptance question. Unknown costs do not mean an operation is free.
+If a verified CLI or service billing requirement demands cost acceptance for
+one of these actions, flag the conflict with this policy and keep the action
+pending until resolved; do not bypass that requirement.
+
+For an evaluation, when an earlier job of the same skill measured every sample,
+put a usage estimate before the cost disclosure:
 its token counts scaled to the planned samples and jobs, labelled "estimate
 from run <JOB_ID>". Without one, say there's no usage estimate and why. Run the accepted
-plan once; anything materially different needs new approval. The service
+operation once; anything materially different needs new approval. The service
 reports usage (tokens), never a price: don't invent one, and don't call usage
 a cost.
 
