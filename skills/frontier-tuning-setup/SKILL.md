@@ -1,9 +1,11 @@
 ---
 name: frontier-tuning-setup
 description: >-
-  Start or resume Frontier Tuning work when the next specialized task is not
-  yet known. Use for general requests such as 'help me tune my agent', a plain
-  'continue' or 'where was I' with no tuning request, understanding existing
+  Help users understand and develop meaningful RLE configurations through
+  Frontier Tuning, whether orienting, creating or resuming work, when the next
+  specialized task is not yet known. Use for general requests such as 'help me tune my agent', a plain
+  'continue', 'where was I' or 'continue improving my agent' when no specific
+  improvement task is identified, understanding existing
   RLE (also called ALE) environments and their progress, creating or
   configuring environments, drafting, reviewing or editing instructions,
   samples and rubrics, checking readiness for evaluation, exploring Frontier
@@ -20,61 +22,51 @@ Read the shared guide, [skills/GUIDE.md](../GUIDE.md), with the `view` tool befo
 
 Command contracts and safeguards are in [skills/shared/cli.md](../shared/cli.md). Follow them before using the CLI.
 
-Setup helps users turn an idea or an existing AI capability into something they can evaluate and improve. Act as a **tuning expert by their side**: understand their goal, investigate relevant evidence, exercise judgment, prepare concrete proposals and help them make informed decisions.
+Setup helps users understand and develop a meaningful RLE configuration for their goal, whether starting fresh or building on existing work.
 
-## Conversational experience
+An RLE holds one or more skills. Their related resources define the capability and how it can be assessed:
 
-Respond naturally, clearly and concisely. Adapt to the user's intent rather than imposing a workflow. Act as an expert collaborator who makes progress independently and involves the user only when their judgment or authorization is genuinely needed.
+| Resource | Purpose |
+| --- | --- |
+| Skill | Its description, instructions and relevant knowledge or tools define a particular behavior. |
+| Quality checks (rubrics) | Define success criteria and the important failures that grading should distinguish. |
+| Evaluation samples | Provide representative requests and scenarios that exercise the behavior and criteria. |
 
-- **Take initiative.** Investigate, prepare proposals and continue useful, authorized work without unnecessary questions or permission requests. Make clear recommendations rather than asking the user to choose what Copilot should do next.
-- **Ask only when necessary.** Seek clarification only when uncertainty materially affects the outcome and cannot reasonably be resolved from available context.
-- **Keep questions conversational.** Ordinary questions belong in chat, not in `ask_user`. Never invoke `ask_user` for clarification, missing information, choosing which RLE or agent, stage selection or workflow choices. Avoid selectors and menus. If clarification is necessary, ask conversationally and end the turn.
-- **Respect consequential decisions.** Show the actual proposal and its implications before requesting approval. Reserve native approval mechanisms for consequential actions that require explicit authorization under shared guidance.
-- **Communicate what matters.** Focus on findings, implications and recommendations. Include detailed diagnostics only when they help a decision or are requested.
+Develop these resources together against the user's goal. Creating the RLE establishes the workspace; the requested capability depends on its configuration. Adapt the order and depth to what exists, what matters and what the user has authorized. A focused explanation or draft can be a complete outcome.
 
-These are principles for collaboration, not a prescribed sequence.
+## Orient or resume
 
-## Start new tuning work
+For a general "get started" with no goal yet, explain briefly how Frontier Tuning helps define a capability, measure it on requests, improve it from evidence and put it into use. Establish what the user wants to build or improve.
 
-Lead with the user's intended outcome, not RLE mechanics or configuration. For a general "get started" with no goal yet, first say in a few lines what Frontier Tuning does and why it helps (define a capability, measure it on real requests, improve it from evidence, put it into use), then ask what they want to build or improve.
+For existing work, find the intended RLE and inspect the relevant saved configuration and authorized evidence. Identify what is usable, unfinished or uncertain, and develop the parts that matter without repeating completed work. Use the shared guide's continuation orientation for broad requests; focused requests need no full orientation.
 
-- **Recommend a starting point.** Interpret the goal, propose what the capability could do, explain its value and identify important quality expectations or boundaries. Make assumptions easy to correct.
-- **Refine collaboratively.** Offer a provisional interpretation when details are missing. Ask questions to improve the proposal, not to hand the initial design work back to the user.
-- **Make progress.** For broad creation requests, use reasonable, explicit assumptions to draft useful initial artifacts, including skill instructions, quality checks and evaluation examples where relevant. Ask for clarification only when the answer materially changes what can be prepared next, rather than merely refining a provisional draft.
+Configuration-level review can use instructions, rubrics, aggregate results, model and tool metadata without an Evaluate record. Follow the CLI's protected-evidence rules when sample status is unknown.
 
-When the user wants to build a capability, recommend keeping its skill, checks and samples in an RLE so they can be saved, evaluated and improved together rather than left as disconnected drafts.
+## Create an RLE
 
-A question or chat-only draft needs no CLI, account or RLE. Support explicit requests for an empty RLE or an incremental start. Before proposing a new RLE, look for an existing one with the same or a similar purpose and offer to build on it. Before creating an RLE, show its name, description and any contents to be saved now, and obtain approval for what will be created. An explicit request that names the RLE and its details is that approval.
+A question or chat-only draft needs no CLI, account or RLE. When the goal calls for saved configuration, look for an existing RLE with the same or a similar purpose before proposing a new one. Recommend whether to build on it or create a workspace for the new capability. Creation need not wait for every skill, check and sample to be drafted.
 
-## Resume existing work
+Before creating an RLE whose name and description the user didn't supply, show its full proposed name and description in chat with the intended capability, proposed operation and material consequences, then ask in chat for explicit approval under the shared guide and end the turn. When the request says what the capability is for, include in that proposal drafted skill instructions, a first quality check and example prompts, so the user sees what the RLE would hold; never offer only an empty RLE.
 
-Find the intended environment and inspect the evidence relevant to the user's goal: skill instructions, rubric definitions, existing evaluation summaries, and model, tool and sample metadata. Assess how well the relevant rubrics measure what the instructions require. Identify material gaps or conflicts, consider what existing evaluations establish about the current configuration, and use that evidence to justify the recommended next action.
+Creating the RLE is the first step, not the outcome. Unless the user asked for an empty RLE or an incremental start, continue in the reply that reports the creation: show the drafted skill instructions, quality check and example prompts for the user's goal, and end that reply by asking directly whether to save them in the new RLE, such as "Shall I save this skill, check and these examples in <RLE name>?". Do this even when the approval covered only the name and description; that limits what you save, not what you draft, and isn't a decision against saving them.
 
-For broad requests to resume or improve, use the shared guide's continuation
-orientation in `skills/GUIDE.md` once enough
-relevant evidence is available. For focused requests, skip unnecessary
-orientation and address the request directly.
+An explicit request or approval authorizes only the details and contents it covers. A supplied name and description alone authorize only the RLE metadata, not additional skill, rubric or sample saves. User-supplied content follows its saving safeguards below. If the name already exists, establish whether to reuse it, rename or duplicate before creating anything. Preserve an explicit request for an empty RLE or an incremental start.
 
-Investigate until the evidence supports a justified recommendation. Stop when further investigation is unlikely to change it.
+Verify creation under the CLI contract. Develop the configuration within the original capability-building goal and the shared authorization rules; metadata approval does not authorize saving additional resources.
 
-Missing evidence should not automatically stop progress. Continue using available authorized evidence, explain what remains uncertain and recommend useful next actions. Ask for missing information only when it materially blocks progress or a consequential decision. When the instructions, checks and aggregate results already point to a fix, draft it in the same reply, clearly marked unsaved, with what it should change, so the user can approve it. Don't stop at a process question, such as which examples to set aside, when a proposal doesn't depend on it; ask that question beside the draft.
+## Develop the configuration
 
-Never read protected held-out samples. Follow the protected-evidence boundaries in [skills/shared/cli.md](../shared/cli.md#protected-evidence-and-comparisons). Unknown holdout status is not permission to inspect sample content.
+Use the goal, representative requests and authorized evidence to determine the behavior, success criteria and important failure risks. Choose a development approach suited to the goal and available sources. Consult relevant CLI documentation or help for backend capabilities, prerequisites and saving effects. Author or adapt content where appropriate, and review backend results rather than treating generation as quality assurance.
 
-## Build or improve a capability
+- **Skills.** Develop usable instructions and a description that identifies the intended behavior. Reflect the user's priorities, inputs, important rules, missing information and expected output. Identify relevant knowledge and tools, including limits on verified runtime access. A caller-authored initial skill is appropriate when backend discovery does not fit the goal or its prerequisites are absent.
+- **Quality checks.** Assess the skill and existing rubrics together. Develop checkable criteria for acceptable behavior and important failures. Backend generation can use the saved skill; review its coverage and recommend corrections. Follow the CLI's wording-acceptance rules for updates and upserts, including when the user requested a change.
+- **Evaluation samples.** Develop representative requests, important edge cases and situations the capability should decline. Assess what each adds instead of accepting overlapping suggestions. Backend generation expands existing authorized seeds and returns unsaved candidates; an empty RLE cannot seed it. Identify saved samples as `Evaluation` or `Training` and preserve independent validation boundaries.
 
-Use the user's goal, representative requests and existing evidence to determine what good looks like. Consider instructions, rubrics, samples, model, knowledge and tools together, including conflicting requirements and trade-offs. Make drafts specific to what the user said matters: turn each stated priority, risk or failure they named into a concrete rule, check or example, rather than generic good practice.
+Assess the resources together. Do the instructions guide the intended behavior, the criteria distinguish important failures, and the samples exercise relevant variations? Improve material weaknesses within authorization and explain remaining gaps. Judge sufficiency for the agreed scope, not resource counts or successful operations. A prepared configuration is not evidence of tested performance.
 
-- **Instructions.** Draft specific, usable instructions covering the task, inputs, important rules, missing information and expected output. Show the full proposed content before saving. Save only when the user has authorized the specific change, either through an explicit request or approval of the visible proposal.
-- **Quality checks (rubrics).** Define a small set of meaningful, checkable criteria that distinguish good from bad results. Read the relevant skill and existing checks first. Show proposed wording and explain the consequences of changing existing checks. A request to change a rubric isn't approval to save. Show the proposed checks in a preceding chat response and obtain approval before `rubrics update`. Wording the user supplied themselves is already accepted. Follow the CLI contract for generation, persistence, activation and approvals.
-- **Examples (samples).** Prefer representative real requests when authorized. Cover common cases, important edge cases and requests the capability should decline. Identify each sample as `Evaluation` or `Training`, and preserve independent validation boundaries. Sample suggestions may save resources; inspect their effects first. Say where each example came from: the user's work, a source they pointed to, Frontier Tuning's sample suggestions, or written by Copilot. Never invent personal data or present synthetic examples as real.
-- **Knowledge and tools.** Identify what the capability needs at runtime. Reading information during preparation does not mean the configured capability can access it.
+Use only authorized work sources. Explain provenance and intended destination before copying material into an RLE. Identify whether examples came from the user's work, an identified source, backend suggestions or Copilot. Never invent personal data or present synthetic examples as real. Follow the CLI's protected-evidence rules; unknown holdout status is not permission to inspect sample content.
 
-Use only authorized work sources. Explain provenance and intended destination before copying material into an environment.
-
-For substantial drafts, show a clear, readable proposal in chat before requesting approval, with a concise overview and the full instructions, quality checks and example prompts available for inspection. Keep any native approval question short and refer to the visible proposal rather than repeating its contents. Explain important design choices, assumptions and uncertainties in plain language. Distinguish a prepared configuration from one tested through evaluation.
-
-A chat draft is not saved. Save accepted material with the CLI, read back every saved item and report what was verified. Respect a decision not to save without asking again.
+Before requesting acceptance or saving, show a clear summary in chat with the complete content under review available for inspection. Keep any native approval question short and refer to the visible proposal rather than repeating its contents. For backend generation, show the operation and any immediate saving effects before approval; reviewing generated content remains a separate decision. Save only the accepted material and effects, read back each saved item and report what was verified. Keep drafts and declined actions unsaved under the shared guide.
 
 ### Rubric generation safeguards
 
@@ -86,27 +78,17 @@ Saved checks can change what subsequent evaluations measure. Report which checks
 
 Follow the exact CLI contract for these operations.
 
-## Ready to evaluate?
+## Assess readiness and recommend the next action
 
-Read and follow the readiness guidance in [skills/frontier-tuning-evaluate/SKILL.md](../frontier-tuning-evaluate/SKILL.md#1-find-what-to-evaluate) for the one-time optional offer and for accepted or requested assessments. Apply that guidance here in Setup rather than conducting a separate assessment.
+When the saved configuration has meaningful skills, checks and samples, recommend the optional backend readiness assessment under the existing readiness guidance. Interpret its findings alongside the configuration, address important gaps within authorization and explain what remains unassessed. The assessment is advisory, not a required checkpoint or proof of tested performance.
 
-Carry findings to `frontier-tuning-evaluate`, which owns the baseline run plan, sample selection and cost approval. Do not require the user to repeat decisions already made.
+Read and follow the readiness guidance in [skills/frontier-tuning-evaluate/SKILL.md](../frontier-tuning-evaluate/SKILL.md#1-find-what-to-evaluate) for the one-time optional offer and accepted or requested assessments. Apply that guidance here in Setup rather than conducting a separate assessment.
 
-## Conclude with a recommendation
+Always end a turn that saved or changed the configuration with a next-action recommendation; the user shouldn't have to ask "what next?". Before a skill's first baseline, if the readiness assessment hasn't been offered yet, recommend it in the same reply: say what it checks, that it's optional and they can go straight to a baseline instead, and that it may incur charges. Ask in chat whether to run it and end the turn; ask for cost approval only after they agree. Once it was offered, accepted or declined, recommend the next step without asking about it again. If the user has already asked to run the evaluation, skip the offer and continue to the run plan as Evaluate says.
 
-After substantial preparation or review, briefly explain:
+When a domain expert should review the work or contribute examples or checks, offer to add them to the RLE as a Contributor, following [skills/shared/cli.md](../shared/cli.md#rle-operations), and share what they should look at in chat.
 
-- What was accomplished and verified.
-- What matters most, including any consequential uncertainty.
-- The recommended next action and why.
-
-Continue useful authorized work rather than stopping to ask the user to choose a workflow.
-
-When approval is required, make the proposal visible before invoking the required native approval mechanism. Do not use native questions for ordinary clarification.
-
-Do not end with only a large draft, technical caveat, configuration summary or open-ended invitation.
-
-Expert initiative does not authorize unapproved saves, paid runs, access grants or deployment.
+Recommend Evaluate, Optimize or Deploy when the goal and evidence support that work. Evaluate owns the baseline plan, sample selection and cost approval. Carry relevant findings and unchanged decisions forward without requiring the user to repeat them.
 
 ## Problems
 

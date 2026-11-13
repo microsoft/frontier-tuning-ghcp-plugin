@@ -7,8 +7,9 @@ description: >-
   recurring failures, refining instructions, trying or following up a
   different answer strategy (inference strategies such as BestOfN and
   TreeSearch), Quick, Light or Deep tuning, model fine-tuning, and comparing
-  changes against a baseline. A plain 'continue' or 'where was I' with no
-  improvement request belongs to frontier-tuning-setup.
+  changes against a baseline. General continuation, including 'continue
+  improving my agent' when no specific improvement task is identified,
+  belongs to frontier-tuning-setup.
 ---
 
 # Frontier Tuning Optimize
@@ -24,12 +25,17 @@ Commands, cost rules and evidence rules are in [skills/shared/cli.md](../shared/
 Find the baseline: the evaluations in this conversation or the environment's
 `evaluate list`. In a new session, also look for the Evaluate record in
 `~/frontier-tuning-reports`; use its hold-back split and anything else it
-holds, such as failure modes and the user's decisions. If it is missing, say
-so, ask whether it was saved elsewhere or recommend a new baseline through
-Evaluate, and meanwhile follow the CLI reference's protected-evidence rules for
-non-sample analysis and the unknown split. Read failing answers only for known development
-samples. If there's no usable baseline, recommend one through the
-`frontier-tuning-evaluate` skill. If scores are at the ceiling or the checks
+holds, such as failure modes and the user's decisions. If it is missing,
+note that and continue investigating the saved instructions, checks and
+aggregate evaluation evidence under the CLI reference's protected-evidence
+rules.
+When that evidence supports a concrete fix, show the full unsaved proposal
+in the same reply and explain what it should change. Ask for the missing
+record only when it blocks the next action, not as a prerequisite to this
+preparation. Read failing answers only for known development samples.
+If there's no usable baseline, recommend one through
+`frontier-tuning-evaluate` for measuring the candidate, without holding back
+configuration-level preparation. If scores are at the ceiling or the checks
 look lenient, say tuning can't show a gain and recommend improving the
 evaluation first. If the user already chose to tune despite that, note it
 once and go ahead: aim at the confirmed failure, or, when scores are at the

@@ -36,13 +36,15 @@ Read existing evaluations first; a usable recent baseline may already answer
 the question.
 
 **Readiness.** Before the skill's first baseline, while the user is still
-deciding what to do, offer an optional RLE readiness assessment. When the user
-asks what to do next, recommend it as the standalone next step before
-recommending a baseline. When the user explicitly asks to run the evaluation,
+deciding what to do, offer an optional RLE readiness assessment. After Setup
+saves a new configuration, or when the user asks what to do next, recommend it
+as the standalone next step before recommending a baseline, without waiting to
+be asked. When the user explicitly asks to run the evaluation,
 don't offer it first: go straight to the run plan and cost question, and note
 in one line that a readiness check is available any time. Briefly explain in everyday
 language that it helps find configuration gaps or conflicts before spending
-time and money on evaluation. Explain that it covers the whole RLE and disclose
+time and money on evaluation, that it's optional and they can go straight to a
+baseline. Explain that it covers the whole RLE and disclose
 any known cost implications or uncertainty, then ask whether the user wants one.
 Offer only once, honoring any earlier offer or assessment in Setup or Evaluate,
 whether accepted or declined. Assess readiness whenever the user requests it,
@@ -105,22 +107,27 @@ charges." in the question, and wait for an explicit **Accept cost and run**. A "
 something else, silence or autopilot is not approval. Material changes need new
 approval.
 
-## 3. Start, then stop
+## 3. Start, then wait
 
 Start each repeat as
 [start an evaluation, skills/shared/cli.md](../shared/cli.md#start-an-evaluation)
 shows, always with `--skill-id`. One accepted plan covers all repeats. Show
-every returned job ID. Nothing watches the jobs after this turn. Tell the user
-plainly that the results aren't ready, how long a similar earlier job took if
-known, and that they can ask you for progress at any time, since you won't
-check on your own. Never sleep, loop or poll. Never resubmit a job whose outcome
-is unknown.
+every returned job ID, then start the waiters as
+[wait for an evaluation, skills/shared/cli.md](../shared/cli.md#wait-for-an-evaluation)
+says. Tell the user plainly that the results aren't ready and how long a similar
+earlier job took if known. With waiters running, say you'll report the results
+when the jobs finish and that they can ask for progress meanwhile; without
+background commands, ask them to check back for progress. Never resubmit a job whose outcome is
+unknown.
 
 ## 4. Progress
 
 For a progress question, make one `evaluate status` call per job and give
 status and minutes since `createdAt`. If a job failed, read
-`evaluate diagnostics` once and explain; don't start a new run.
+`evaluate diagnostics` once and explain; don't start a new run. When the host
+reports that a waiter finished, act on its exit as the CLI guide says. Once
+every job is terminal, read the results of the succeeded jobs only, and report
+any failed or cancelled job from its diagnostics.
 
 ## 5. Read the results
 
