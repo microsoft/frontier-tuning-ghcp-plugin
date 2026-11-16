@@ -5,7 +5,7 @@ description: >-
   for running or reviewing baselines, checking evaluation progress, inspecting
   answers and scores, understanding evaluation results and how scores vary
   across runs, reviewing grading with the user, investigating questionable
-  grades and correcting the checks behind them, generating evaluation reports,
+  grades and correcting the criteria behind them, generating evaluation reports,
   and resuming an identified evaluation to inspect its progress or results,
   without searching Copilot chat or session history.
 ---
@@ -17,7 +17,7 @@ starts here directly. If you cannot read the guide, say so in chat and stop
 without running any `frontier-tuning` command.
 
 The goal: the user knows how well their agent does on real requests, whether
-the checks grade it fairly, and what to do next. Use the CLI for every fact; the
+the criteria grade it fairly, and what to do next. Use the CLI for every fact; the
 [CLI reference, skills/shared/cli.md](../shared/cli.md) has the commands.
 Status lines read `**Evaluate · <status>**`.
 
@@ -26,7 +26,7 @@ else, use judgment.
 
 ## 1. Find what to evaluate
 
-Resolve the environment, skill, samples and checks from the CLI. If the user
+Resolve the environment, skill, samples and criteria from the CLI. If the user
 has no environment yet, say so, ask which agent they want to evaluate and what
 a good answer from it looks like, explain that a baseline needs a few of its
 real requests with the expected behavior, and offer to prepare them with the
@@ -35,7 +35,7 @@ real requests with the expected behavior, and offer to prepare them with the
 Read existing evaluations first; a usable recent baseline may already answer
 the question.
 
-**Readiness.** For a prepared RLE approaching its first baseline, use
+**Readiness.** For a prepared tuning environment approaching its first baseline, use
 Setup's [configuration review, skills/frontier-tuning-setup/SKILL.md](../frontier-tuning-setup/SKILL.md#assess-readiness-and-recommend-the-next-action),
 reusing an unchanged current review. When readiness is not yet decided,
 recommend the optional backend assessment before proposing the baseline plan,
@@ -52,7 +52,7 @@ in one line that a readiness check is available any time.
 When offering it,
 briefly explain in everyday language that it helps find configuration gaps or conflicts before spending
 time and money on evaluation, that it's optional and they can go straight to a
-baseline. Before requesting execution, establish that its whole-RLE scope
+baseline. Before requesting execution, establish that its whole tuning-environment scope
 respects protected-sample boundaries and include the CLI's cost disclosure
 in one explicit assessment approval.
 Offer only once, honoring any earlier assessment or decision in Setup or Evaluate,
@@ -74,7 +74,7 @@ authorization is missing, explain what is needed and keep the backend
 assessment pending rather than substituting an independent review.
 
 Interpret the report against the user's goal. Lead with the overall result and
-the most important finding, then give enough context to act on: which checks
+the most important finding, then give enough context to act on: which readiness checks
 fell short, why, and what the report recommends, in everyday language, with a
 concrete next step rather than a lengthy checklist. Offer to show the full
 report. Distinguish configuration readiness from demonstrated
@@ -95,8 +95,8 @@ performance; recommend three repeats when the goal includes checking whether
 scores vary. State the plan as examples × repeats and jobs, and what it does
 and doesn't test.
 
-**Checks.** Before starting a run, follow
-[unreviewed checks, skills/shared/cli.md](../shared/cli.md#unreviewed-checks).
+**Criteria.** Before starting a run, follow
+[unreviewed criteria, skills/shared/cli.md](../shared/cli.md#unreviewed-criteria).
 
 **Hold-back.** When preparing a skill's first baseline without an earlier
 decision, ask as its own question whether to hold any samples back for
@@ -179,7 +179,7 @@ Once every job is terminal:
 
 ## 6. Check the grading
 
-Test each check's reasoning against the actual answer. Flag a pass that
+Test each criterion's reasoning against the actual answer. Flag a pass that
 accepted something the policy or task doesn't support, or a fail the answer
 doesn't deserve. That's your observation, not the user's verdict. Offer the
 user a review of the answers when their judgment would help; it's never
@@ -187,7 +187,7 @@ required.
 
 ## 7. Recommend the next action
 
-Group what went wrong: tool or source failure, not graded, check may be unfair,
+Group what went wrong: tool or source failure, not graded, criterion may be unfair,
 answer wrong. Explain the most useful next action and its evidence. Continue
 authorized investigation or prepare a concrete proposal, following the shared
 guide's decision and approval rules.
@@ -196,12 +196,12 @@ Carry the baseline job IDs, any known development and validation split, the
 failures found and the user's decisions into the relevant skill. Keep unknown
 decisions explicit.
 
-## 8. Fix a check
+## 8. Fix a criterion
 
-When a check misjudged answers, propose one concrete edit, show it, and apply it
+When a criterion misjudged answers, propose one concrete edit, show it, and apply it
 only after the user agrees, using the
-[rubric commands, skills/shared/cli.md](../shared/cli.md#rubrics). Read it back.
-Earlier scores aren't comparable after a check changes, so recommend a new
+[evaluation criteria commands, skills/shared/cli.md](../shared/cli.md#evaluation-criteria). Read it back.
+Earlier scores aren't comparable after a criterion changes, so recommend a new
 baseline (with cost approval).
 
 ## 9. Keep the split for later sessions

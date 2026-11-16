@@ -27,9 +27,9 @@ interactive login yourself, never pass `--accept-preview-terms` and never set
 Use `frontier-tuning -o json -e "<RLE_ID>" <command>`. Don't switch accounts or
 environments silently, and never print credentials.
 
-## RLE operations
+## Tuning environment operations
 
-People may call an RLE an ALE. List environments with
+People may also call a tuning environment an RLE or ALE. List environments with
 `environments list --page-size 20 --count`. It returns the newest first, a page
 at a time, under `value`, with the name in `displayName`. Names aren't unique.
 To check whether a name exists before creating, you can stop at the first exact
@@ -42,7 +42,7 @@ isn't saved as the user's default environment:
 The file need not exist; keep passing the same `-c` for that environment. Read
 it back with `-e "<RLE_ID>" environments get "<RLE_ID>"`. Verify the returned
 identity and resource state, and qualify fields the read-back does not expose.
-A new RLE is empty; continue capability development within the user's scope,
+A new tuning environment is empty; continue capability development within the user's scope,
 as Setup describes.
 To give someone Contributor access, check `environments access list` first, then grant with
 `environments access grant "<UPN_OR_OBJECT_ID>" --role contributor` only after the
@@ -71,7 +71,7 @@ change someone's role by accident.
   whole. Delete a cut-off sample only with the user's approval.
 - `samples list` returns samples for every skill in the environment; filter by
   `skillId`. Use the intended `--type Evaluation` or `Training`.
-- An empty rubric set clears existing rubrics. Read rubrics before editing and
+- An empty criteria set clears existing criteria. Read criteria before editing and
   keep unrelated ones.
 - Writes aren't atomic. Read back whatever you saved, and report its ID, what
   the read-back confirmed and what it couldn't, such as fields it doesn't
@@ -79,13 +79,13 @@ change someone's role by accident.
 - A Copilot-side source isn't proof the agent can reach it at runtime; don't
   substitute pasted facts for a required tool without saying so.
 
-## Rubrics
+## Evaluation criteria
 
 Read with `rubrics list --skill-id`, edit one with `rubrics update`, or several
-with `rubrics upsert`. Changing a rubric changes the measurement: earlier
-scores aren't comparable afterwards. Show the proposed checks and get the user's
+with `rubrics upsert`. Changing an evaluation criterion changes the measurement: earlier
+scores aren't comparable afterwards. Show the proposed criteria and get the user's
 acceptance of that wording before any `rubrics update` or `rubrics upsert`,
-even when they asked for the change. Checks the user wrote themselves are
+even when they asked for the change. Criteria the user wrote themselves are
 already accepted.
 
 ## Service generation
@@ -93,11 +93,11 @@ already accepted.
 These commands return material for review, not evidence of configuration
 quality. Consult their help for current options and service limits.
 
-- `rubrics generate --skill-id "<SKILL_ID>" --yes` generates checks from the
+- `rubrics generate --skill-id "<SKILL_ID>" --yes` generates criteria from the
   saved skill, saves immediately without preview and rewrites every existing
-  check while retaining its ID. `--yes` skips the CLI prompt, not the user's
+  criterion while retaining its ID. `--yes` skips the CLI prompt, not the user's
   approval. Read back with `rubrics list --skill-id`. Prefer targeted edits
-  when useful checks already exist.
+  when useful criteria already exist.
 - `samples suggest --skill-id "<SKILL_ID>" --count <N>` proposes prompts from
   the user's Microsoft 365 work patterns and replaces earlier suggestions for
   that skill. The service caps the count and may return fewer or none. Its
@@ -106,39 +106,39 @@ quality. Consult their help for current options and service limits.
   `--create` saves every suggestion, so omit it and save only accepted
   candidates with `samples create` and the agreed `--type`.
 - `skills suggest` discovers capabilities from Microsoft 365 activity,
-  including documents the account can reach outside the RLE. It takes no
+  including documents the account can reach outside the tuning environment. It takes no
   task description. Disclose that scope before requesting it and inspect
   returned knowledge sources. A `Refreshing` status can include cached
   candidates. With `-o json`, `--create` saves every candidate.
 - Sample-generation jobs expand existing samples; they cannot seed a skill
   that has none. This differs from work-source sample suggestions above.
-- Remove a rejected check only after approval with
+- Remove a rejected criterion only after approval with
   `rubrics delete "<RUBRIC_ID>" --skill-id "<SKILL_ID>" --yes`.
-  Keep a check inactive without deleting it with
+  Keep a criterion inactive without deleting it with
   `rubrics update "<RUBRIC_ID>" --skill-id "<SKILL_ID>" --disable`.
 
 ### Generation approval
 
 Propose the specific generation actions, destination, authorized sources and
 saving or replacement effects together, including that costs may be unknown.
-Rubric generation and sample suggestions use normal action approval under
+Criteria generation and sample suggestions use normal action approval under
 [cost and authorization](#cost-and-authorization), not an additional cost
 acceptance. Saying the user has no material is not approval to generate.
 Reuse an explicit approval covering the same actions and effects; review of
 generated wording and approval of its consequential use remain separate.
-For rubric generation, follow
-[Setup's generation safeguards, skills/frontier-tuning-setup/SKILL.md](../frontier-tuning-setup/SKILL.md#rubric-generation-safeguards)
+For criteria generation, follow
+[Setup's generation safeguards, skills/frontier-tuning-setup/SKILL.md](../frontier-tuning-setup/SKILL.md#criteria-generation-safeguards)
 before requesting approval or running it.
 
-### Unreviewed checks
+### Unreviewed criteria
 
 Before any evaluation or tuning run, establish that the user has accepted the
-skill's current enabled checks. Saved or enabled state alone is not evidence
+skill's current enabled criteria. Saved or enabled state alone is not evidence
 of review; changed wording invalidates earlier acceptance. Reuse known
 acceptance of unchanged wording. If acceptance is unknown, show the complete
-checks in the visible proposal and include agreement to use them in the run's
+criteria in the visible proposal and include agreement to use them in the run's
 scoped approval rather than adding another confirmation. Keep read-only
-analysis available. Preserve existing checks unless the user approves their
+analysis available. Preserve existing criteria unless the user approves their
 change, disabling or removal.
 
 ## Start an evaluation
@@ -160,7 +160,7 @@ Read a finished job's answers and grades with
 held back, never use that unscoped read: it fetches every sample, held-back
 ones included. Read one development sample instead with
 `evaluate sample-results "<JOB_ID>" --sample-id "<SAMPLE_ID>"`. Read a skill's
-instructions and checks with `skills get "<SKILL_ID>" --show-rubrics`.
+instructions and criteria with `skills get "<SKILL_ID>" --show-rubrics`.
 
 ## Cost and authorization
 
@@ -174,7 +174,7 @@ model, repeats and number of jobs; refinement and fine-tuning use the same
 choice with their target, mode and samples. Readiness uses Evaluate's assessment choice.
 
 Other consequential actions in capability development use normal action approval, including creating an
-RLE, saving or enriching skills and generating checks or examples. Disclose
+tuning environment, saving or enriching skills and generating criteria or examples. Disclose
 their effects, including immediate saving or replacement, without an additional
 cost-acceptance question. Unknown costs do not mean an operation is free.
 If a verified CLI or service billing requirement demands cost acceptance for
@@ -235,25 +235,25 @@ until the final check, which reports only their aggregate score and grading
 counts. A baseline known to have run before any hold-back decision ran on
 development samples:
 read its results, and ask the hold-back question before sample-dependent
-instruction changes, changes to checks, or another evaluation or tuning run.
+instruction changes, changes to criteria, or another evaluation or tuning run.
 
 An absent record does not establish that no samples were held back. When the
 split is unknown, keep sample requests, answers and per-sample grades unread.
-Continue with instructions, rubrics, aggregate job metadata, model and tool
+Continue with instructions, evaluation criteria, aggregate job metadata, model and tool
 configuration, and prepare proposals supported by that evidence. State the
 limits without requiring the user to reconstruct historical decisions: never
 ask them to recall or identify which samples were set aside. When the split
 must be resolved, ask it in chat as a decision about what to do now, with your
 recommendation, beside your proposal.
 Resolve the split before sample-dependent analysis or instruction changes,
-changes to checks, or any evaluation or tuning run. Approved instruction
+changes to criteria, or any evaluation or tuning run. Approved instruction
 changes based entirely on authorized, non-sample evidence may be saved while
 the split remains unknown. Keep sample contents protected.
 
 Every evaluation and tuning run submits only development sample IDs. A
 held-back sample runs once, in the final check.
 
-Only compare runs with the same samples, rubrics, repeats and settings, apart
+Only compare runs with the same samples, evaluation criteria, repeats and settings, apart
 from the one model or strategy under test. A higher score on a different
 measurement isn't an improvement.
 
