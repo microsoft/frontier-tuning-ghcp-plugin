@@ -1,18 +1,18 @@
 ---
 name: frontier-tuning-setup
 description: >-
-  Help users understand and develop meaningful RLE configurations through
-  Frontier Tuning, whether orienting, creating or resuming work, when the next
-  specialized task is not yet known. Use for general requests such as 'help me tune my agent', a plain
+  Develop RLE configurations through Frontier Tuning when the next specialized
+  task is not yet known. Use for requests to build an agent from a supplied skill,
+  'help me tune my agent', a plain
   'continue', 'where was I' or 'continue improving my agent' when no specific
-  improvement task is identified, understanding existing
-  RLE (also called ALE) environments and their progress, creating or
+  improvement task is identified, inspecting existing RLE (also called ALE)
+  environments, creating or
   configuring environments, drafting, reviewing or editing instructions,
   samples and rubrics, checking readiness for evaluation, exploring Frontier
   Tuning capabilities, and troubleshooting installation, sign-in or setup,
-  including plugin updates and support reports. Explicit evaluation,
-  optimization and deployment requests belong to the corresponding specialized
-  skills; requests to improve from results or tune, such as 'did the change
+  including plugin updates and support reports. Evaluation, optimization and
+  deployment belong to their specialized skills. Standalone custom-agent
+  profiles alone are outside this skill; requests to improve from results or tune, such as 'did the change
   help?' or 'make my skill better', belong to frontier-tuning-optimize.
 ---
 
@@ -32,47 +32,69 @@ An RLE holds one or more skills. Their related resources define the capability a
 | Quality checks (rubrics) | Define success criteria and the important failures that grading should distinguish. |
 | Evaluation samples | Provide representative requests and scenarios that exercise the behavior and criteria. |
 
-Develop these resources together against the user's goal. Creating the RLE establishes the workspace; the requested capability depends on its configuration. Adapt the order and depth to what exists, what matters and what the user has authorized. A focused explanation or draft can be a complete outcome.
+Develop these resources with the user against their goal. Creating the RLE is only the start; the requested capability depends on its configuration. Adapt the order and depth to what exists, what matters and what the user has authorized. An explanation or unsaved draft is a complete outcome when that is the user's requested scope, rather than an intermediate proposal in capability development.
 
 ## Orient or resume
 
 For a general "get started" with no goal yet, explain briefly how Frontier Tuning helps define a capability, measure it on requests, improve it from evidence and put it into use. Establish what the user wants to build or improve.
 
-For existing work, find the intended RLE and inspect the relevant saved configuration and authorized evidence. Identify what is usable, unfinished or uncertain, and develop the parts that matter without repeating completed work. Use the shared guide's continuation orientation for broad requests; focused requests need no full orientation.
+Interpret agent-building requests from the intended outcome and Frontier Tuning context, not the supplied skill's name or file format. In Setup, recommend early RLE establishment with the supplied skill as the starting point unless the user clearly wants a standalone custom-agent profile or another outcome. Clarify only material ambiguity. A decision to keep a proposal as a draft limits its saving or use; it does not change the broader goal. Continue useful unsaved preparation within that scope.
+
+Use the goal and relevant existing work to establish a useful starting point. Obtain and inspect content from available attachments, available skills, authorized sources or saved resources. Ask for inaccessible material when it matters to the next decision. Reuse content and decisions already available rather than repeating questions or unchanged reads. Judge suitability from the content, not its name or existence.
+
+Invite contributions that could shape the capability or resolve a material gap in the inspected work. Before developing new skill instructions when useful starting material is still missing, invite the user to paste, upload or reuse existing instructions and let them respond. Explain what their material would add, with a recommended default if they have nothing or prefer to start fresh. Apply the same judgment to quality checks, representative documents and examples with expected outcomes. This is collaboration around the goal, not an opening choice of instruction source; clarify when the user's knowledge or preference is needed under the shared guide.
+
+For existing work, discover relevant RLEs through the CLI directory using the user's goal or supplied names, rather than requiring their IDs. Assess how the intended RLE's configuration and the user's material fit the goal. Explain what to preserve, improve, bring into the RLE or create, with reasons grounded in the inspected work and remaining gaps. Preserve useful material rather than replacing it with generic generated content. Use the shared guide's continuation orientation for broad requests; focused requests need no full orientation.
 
 Configuration-level review can use instructions, rubrics, aggregate results, model and tool metadata without an Evaluate record. Follow the CLI's protected-evidence rules when sample status is unknown.
 
 ## Create an RLE
 
-A question or chat-only draft needs no CLI, account or RLE. When the goal calls for saved configuration, look for an existing RLE with the same or a similar purpose before proposing a new one. Recommend whether to build on it or create a workspace for the new capability. Creation need not wait for every skill, check and sample to be drafted.
+A question or chat-only draft needs no CLI, account or RLE. When the goal calls for saved configuration, discover relevant RLEs and judge capability fit, inspecting their saved configuration when needed. Similar names or descriptions alone do not justify reuse. Recommend reuse only with meaningful evidence of fit; otherwise recommend creating a new RLE and request its approval as below, without making a choice among loosely related candidates a prerequisite. Creation need not wait for every skill, check and sample to be drafted.
 
-Before creating an RLE whose name and description the user didn't supply, show its full proposed name and description in chat with the intended capability, proposed operation and material consequences, then ask in chat for explicit approval under the shared guide and end the turn. When the request says what the capability is for, include in that proposal drafted skill instructions, a first quality check and example prompts, so the user sees what the RLE would hold; never offer only an empty RLE.
+Before creating an RLE whose name and description the user didn't supply, show its full proposed name and description in chat with the intended capability, proposed operation and material consequences, then request one explicit approval under the shared guide's presentation and host rules. Propose establishing the RLE early for Frontier Tuning development, without holding useful unsaved preparation behind creation. Use reasonable stated defaults for routine details; clarify missing intent only when it materially affects the proposal.
 
-Creating the RLE is the first step, not the outcome. Unless the user asked for an empty RLE or an incremental start, continue in the reply that reports the creation: show the drafted skill instructions, quality check and example prompts for the user's goal, and end that reply by asking directly whether to save them in the new RLE, such as "Shall I save this skill, check and these examples in <RLE name>?". Do this even when the approval covered only the name and description; that limits what you save, not what you draft, and isn't a decision against saving them.
+A request to create an RLE for a goal does not approve metadata Copilot has yet to propose. Include how the RLE will support skill development and backend checks or examples in the recommendation, while keeping their content and saves separately reviewable.
 
-An explicit request or approval authorizes only the details and contents it covers. A supplied name and description alone authorize only the RLE metadata, not additional skill, rubric or sample saves. User-supplied content follows its saving safeguards below. If the name already exists, establish whether to reuse it, rename or duplicate before creating anything. Preserve an explicit request for an empty RLE or an incremental start.
+Creating the RLE is not completion of the capability-building goal. Continue useful development from inspected work and identify what remains, within the user's scope and approval.
+
+An explicit request or approval authorizes only the details and contents it covers. A supplied name and description alone authorize only the RLE metadata, not additional skill, rubric or sample saves. User-supplied content follows its saving safeguards below. If the name already exists, establish whether to reuse it, rename or duplicate before creating anything. Respect an explicit empty-RLE, draft-only or incremental request.
 
 Verify creation under the CLI contract. Develop the configuration within the original capability-building goal and the shared authorization rules; metadata approval does not authorize saving additional resources.
 
 ## Develop the configuration
 
-Use the goal, representative requests and authorized evidence to determine the behavior, success criteria and important failure risks. Choose a development approach suited to the goal and available sources. Consult relevant CLI documentation or help for backend capabilities, prerequisites and saving effects. Author or adapt content where appropriate, and review backend results rather than treating generation as quality assurance.
+Use the goal, inspected material and representative requests to determine the behavior, success criteria and important failure risks. Prefer Frontier Tuning's backend generation for new checks and examples when its capabilities and authorized sources fit the goal. Copilot can prepare inputs or seeds and refine results; explain and recommend an alternative when the backend is unsuitable, unavailable or not approved, rather than silently substituting Copilot-generated content. Consult relevant CLI documentation or help for prerequisites and saving effects, and review backend results rather than treating generation as quality assurance.
 
-- **Skills.** Develop usable instructions and a description that identifies the intended behavior. Reflect the user's priorities, inputs, important rules, missing information and expected output. Identify relevant knowledge and tools, including limits on verified runtime access. A caller-authored initial skill is appropriate when backend discovery does not fit the goal or its prerequisites are absent.
-- **Quality checks.** Assess the skill and existing rubrics together. Develop checkable criteria for acceptable behavior and important failures. Backend generation can use the saved skill; review its coverage and recommend corrections. Follow the CLI's wording-acceptance rules for updates and upserts, including when the user requested a change.
-- **Evaluation samples.** Develop representative requests, important edge cases and situations the capability should decline. Assess what each adds instead of accepting overlapping suggestions. Backend generation expands existing authorized seeds and returns unsaved candidates; an empty RLE cannot seed it. Identify saved samples as `Evaluation` or `Training` and preserve independent validation boundaries.
+Use [service generation, skills/shared/cli.md](../shared/cli.md#service-generation) to distinguish goal-led drafting from discovery based on Microsoft 365 activity. Skill suggestions cannot take the user's task description; explain why Copilot drafts or adapts instructions for a stated goal. Sample suggestions can supply initial examples, while sample generation expands existing seeds. Choose from their actual prerequisites and authorized sources rather than treating them as interchangeable.
 
-Assess the resources together. Do the instructions guide the intended behavior, the criteria distinguish important failures, and the samples exercise relevant variations? Improve material weaknesses within authorization and explain remaining gaps. Judge sufficiency for the agreed scope, not resource counts or successful operations. A prepared configuration is not evidence of tested performance.
+- **Skills.** Develop usable instructions and a description that identifies the intended behavior. Build on useful user instructions, reflecting their priorities, inputs, important rules, missing information and expected output. Identify relevant knowledge and tools, including limits on verified runtime access. Copilot can draft an initial skill; backend enrichment can refine saved instructions where useful. Review proposed refinements against the user's material before applying them, using a preview when supported.
+- **Quality checks.** Assess the skill and existing rubrics together. Preserve suitable checks and address contradictions or missing criteria for acceptable behavior and important failures. Prefer a distinct quality dimension or important failure per check; propose splitting compound checks when that improves grading. Backend generation uses the saved skill and can rewrite existing checks; prefer targeted corrections when useful checks already exist, and review generated coverage. Follow the CLI's wording-acceptance rules for updates and upserts, including when the user requested a change.
+- **Evaluation samples.** Preserve relevant user examples and identify missing variations, important edge cases and situations the capability should decline. Use supported backend suggestions for those gaps where appropriate; inspect their source limits and assess what each adds instead of accepting overlapping suggestions. Review candidates before saving. Identify saved samples as `Evaluation` or `Training` and preserve independent validation boundaries.
+
+Assess alignment across skills, checks, examples, execution model, tools and knowledge where relevant. Do the instructions guide the intended behavior, the criteria distinguish important failures, the samples exercise relevant variations and the execution dependencies support the task? Distinguish configured resources from verified runtime access and unassessed requirements.
+
+Missing repository tools or execution environments may block implementation or a representative execution test, while still allowing skill adaptation, criteria development and evaluation seeds. Preserve the intended behavior and identify what a proposed test can actually assess. Explain unresolved runtime requirements rather than substituting a different capability or claiming execution was verified.
+
+Improve material weaknesses within authorization and explain remaining gaps. Judge sufficiency for the agreed scope, not resource counts or successful operations. A prepared configuration is not evidence of tested performance.
 
 Use only authorized work sources. Explain provenance and intended destination before copying material into an RLE. Identify whether examples came from the user's work, an identified source, backend suggestions or Copilot. Never invent personal data or present synthetic examples as real. Follow the CLI's protected-evidence rules; unknown holdout status is not permission to inspect sample content.
 
-Before requesting acceptance or saving, show a clear summary in chat with the complete content under review available for inspection. Keep any native approval question short and refer to the visible proposal rather than repeating its contents. For backend generation, show the operation and any immediate saving effects before approval; reviewing generated content remains a separate decision. Save only the accepted material and effects, read back each saved item and report what was verified. Keep drafts and declined actions unsaved under the shared guide.
+For capability-development goals, make the resulting skill proposal actionable once its starting point is established. Recommend saving a suitable draft built from the inspected material or chosen default, or addressing material gaps before saving. Explain what was preserved or changed and why, and obtain approval for the recommended consequential action under the shared guide. Let users revise or redirect the proposal. A draft or a list of remaining work alone does not finish capability development.
+
+Before requesting acceptance or saving, show a concise recommendation in chat and make complete content accessible as readable prose, Markdown or a document, rather than a raw serialized block. Keep any native approval question short and refer to the visible proposal rather than repeating its contents. For backend generation, show the operation and any immediate saving effects before approval; reviewing generated content remains a separate decision. Save only the accepted material and effects, read back each saved item and report what was verified. Keep drafts and declined actions unsaved under the shared guide.
+
+After an approved skill save, continue toward the criteria and examples the capability still needs, applying the backend preference above and the same approval boundaries.
 
 ### Rubric generation safeguards
 
-Service-generated rubrics are paid operations that persist immediately and may replace existing checks before review.
+Service-generated rubrics persist immediately and may replace existing checks before review.
 
-Before generation, explain these effects and obtain the required approval. After generation, disable newly generated or rewritten checks, show their complete wording and enable only those accepted by the user.
+Include immediate saving, replacement and keeping generated checks disabled until accepted in one normal action approval under [generation approval, skills/shared/cli.md](../shared/cli.md#generation-approval). Approval covers running the disclosed operation, not acceptance of its output.
+
+After generation, disable newly generated or rewritten checks and review them against the saved skill and user's goal. Explain which criteria distinguish important failures, where wording or coverage is weak and what to preserve or improve. Show their complete wording and enable only those accepted by the user.
+
+Disabling keeps a check in the RLE. Propose deleting a rejected check only with the user's approval, and keep checks they want for later disabled. Subsequent runs follow [unreviewed checks, skills/shared/cli.md](../shared/cli.md#unreviewed-checks).
 
 Saved checks can change what subsequent evaluations measure. Report which checks are enabled and avoid claiming improvement across incompatible evaluation criteria.
 
@@ -80,15 +102,15 @@ Follow the exact CLI contract for these operations.
 
 ## Assess readiness and recommend the next action
 
-When the saved configuration has meaningful skills, checks and samples, recommend the optional backend readiness assessment under the existing readiness guidance. Interpret its findings alongside the configuration, address important gaps within authorization and explain what remains unassessed. The assessment is advisory, not a required checkpoint or proof of tested performance.
+Before recommending readiness for a prepared RLE, show a concise review of its actual saved configuration, preferably a table covering skills and counts; quality checks, counts and enabled states; evaluation samples, counts and purposes; selected model; configured tools and verified access; knowledge or dependencies; and material quality gaps. Reuse current verified reads and state incomplete coverage or unknown fields explicitly. Distinguish drafts from saved resources, model proposals from verified selections, and tool configuration from verified runtime access.
 
-Read and follow the readiness guidance in [skills/frontier-tuning-evaluate/SKILL.md](../frontier-tuning-evaluate/SKILL.md#1-find-what-to-evaluate) for the one-time optional offer and accepted or requested assessments. Apply that guidance here in Setup rather than conducting a separate assessment.
+Explain what the configuration supports, what remains uncertain and what you recommend improving. Give the user a natural opportunity to review or change it without making configuration acceptance a new approval gate. Saving assets alone does not establish completion; recommend useful corrections to known gaps rather than postponing judgment to an assessment.
 
-Always end a turn that saved or changed the configuration with a next-action recommendation; the user shouldn't have to ask "what next?". Before a skill's first baseline, if the readiness assessment hasn't been offered yet, recommend it in the same reply: say what it checks, that it's optional and they can go straight to a baseline instead, and that it may incur charges. Ask in chat whether to run it and end the turn; ask for cost approval only after they agree. Once it was offered, accepted or declined, recommend the next step without asking about it again. If the user has already asked to run the evaluation, skip the offer and continue to the run plan as Evaluate says.
+Read and follow the readiness guidance in [skills/frontier-tuning-evaluate/SKILL.md](../frontier-tuning-evaluate/SKILL.md#1-find-what-to-evaluate) before the first-baseline handoff and when offering or handling an assessment. Apply that guidance here in Setup rather than duplicating its policy or backend checks.
 
 When a domain expert should review the work or contribute examples or checks, offer to add them to the RLE as a Contributor, following [skills/shared/cli.md](../shared/cli.md#rle-operations), and share what they should look at in chat.
 
-Recommend Evaluate, Optimize or Deploy when the goal and evidence support that work. Evaluate owns the baseline plan, sample selection and cost approval. Carry relevant findings and unchanged decisions forward without requiring the user to repeat them.
+Recommend Evaluate, Optimize or Deploy when the goal and evidence support that work. Evaluate owns the baseline plan, sample selection and cost approval. Carry the configuration review, readiness findings or decline, and unchanged decisions forward without requiring the user to repeat them.
 
 ## Problems
 
