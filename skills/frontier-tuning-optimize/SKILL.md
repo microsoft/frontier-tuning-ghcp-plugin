@@ -26,7 +26,7 @@ Find the baseline: the evaluations in this conversation or the environment's
 `evaluate list`. In a new session, also look for the Evaluate record in
 `~/frontier-tuning-reports`; use its hold-back split and anything else it
 holds, such as failure modes and the user's decisions. If it is missing,
-note that and continue investigating the saved instructions, checks and
+note that and continue investigating the saved instructions, criteria and
 aggregate evaluation evidence under the CLI reference's protected-evidence
 rules.
 When that evidence supports a concrete fix, show the full unsaved proposal
@@ -35,7 +35,7 @@ record only when it blocks the next action, not as a prerequisite to this
 preparation. Read failing answers only for known development samples.
 If there's no usable baseline, recommend one through
 `frontier-tuning-evaluate` for measuring the candidate, without holding back
-configuration-level preparation. If scores are at the ceiling or the checks
+configuration-level preparation. If scores are at the ceiling or the criteria
 look lenient, say tuning can't show a gain and recommend improving the
 evaluation first. If the user already chose to tune despite that, note it
 once and go ahead: aim at the confirmed failure, or, when scores are at the
@@ -51,7 +51,7 @@ unknown, continue useful work within the protected-evidence rules rather than
 asking the user to reconstruct the history.
 
 Before starting a tuning or evaluation run, follow
-[unreviewed checks, skills/shared/cli.md](../shared/cli.md#unreviewed-checks).
+[unreviewed criteria, skills/shared/cli.md](../shared/cli.md#unreviewed-criteria).
 
 ## One change at a time
 
@@ -60,14 +60,14 @@ Before starting a tuning or evaluation run, follow
 2. Propose one change aimed at it, show it in full, say what it should improve
    and what must stay the same.
 3. Apply it only after agreement. Read it back.
-4. Re-run the same samples, rubrics and repeats as the baseline, with cost
+4. Re-run the same samples, evaluation criteria and repeats as the baseline, with cost
    approval. Keep the model and strategy too, unless the change under test is
    the model (a fine-tuned one) or the strategy.
 5. Compare matched results per sample: each sample's baseline and candidate
    scores, and name every sample that got worse, especially safety or boundary
    failures, beside any higher average. Compare the average difference with the
    spread between the baseline's repeats: bigger is a gain, smaller is
-   inconclusive, and say which. If the checks changed between runs, report both
+   inconclusive, and say which. If the criteria changed between runs, report both
    scores but no difference or gain.
 6. Recommend keep, restore (`skills versions rollback`), try something else
    or stop, with the reason, and let the user choose; stopping is always an
@@ -106,9 +106,9 @@ once, at the end, to confirm the kept version.
   base, reuse a matched existing base run instead of adding new ones.
 - **Ambiguous requests.** When it's unclear which skill or change the user
   means, name the options you found and ask which; claim no verdict yet.
-- **Lenient checks first.** If a check passed an answer the user judged wrong
+- **Lenient criteria first.** If a criterion passed an answer the user judged wrong
   and that's unresolved, say so before any proposal: a "gain" may only reward
-  that check. Recommend fixing it through Evaluate, but tune if the user wants to.
+  that criterion. Recommend fixing it through Evaluate, but tune if the user wants to.
 - **No change is a result.** A refinement with no prompt, no per-sample deltas
   or empty failure clusters proposes nothing: say "finished, no change
   proposed", apply nothing, and suggest one next step.
@@ -135,5 +135,5 @@ once, at the end, to confirm the kept version.
 
 ## Hand off
 
-A kept version can go to the `frontier-tuning-deploy` skill. Changed checks or
+A kept version can go to the `frontier-tuning-deploy` skill. Changed criteria or
 samples need a new baseline through the `frontier-tuning-evaluate` skill.
