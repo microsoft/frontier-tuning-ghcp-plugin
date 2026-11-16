@@ -44,11 +44,33 @@ it back with `-e "<RLE_ID>" environments get "<RLE_ID>"`. Verify the returned
 identity and resource state, and qualify fields the read-back does not expose.
 A new tuning environment is empty; continue capability development within the user's scope,
 as Setup describes.
-To give someone Contributor access, check `environments access list` first, then grant with
-`environments access grant "<UPN_OR_OBJECT_ID>" --role contributor` only after the
-user approves that exact person and role, and read the access list back.
-Granting a different role moves an existing member to it, so never use it to
-change someone's role by accident.
+
+An SME invitation requests expertise through chat; it does not grant tuning
+environment membership. Chat-only advice needs no environment access grant.
+Choose access from the intended work, without a routine role-selection interview:
+
+| Intended work | Access |
+| --- | --- |
+| Edit instructions, contribute criteria or examples, evaluate or read per-sample grades | Contributor |
+| Inspect saved instructions, criteria or examples without changing them | User, even when the user has not named the role |
+
+An environment role does not expose another account's private executions.
+Use `environments access list` to reuse an adequate existing role without a grant
+or downgrade. An Owner must grant Contributor; an Owner or Contributor can
+grant User. Changing an existing role requires an Owner. If a grant is needed
+for a delivery, confirm the supported method and destination before granting.
+
+Verify the intended person and object ID in the environment's tenant using
+authorized lookup or reliable task evidence; a name or ID alone is insufficient.
+Never grant access to identify someone. Reuse that verified ID for invitations
+and access changes. Read grants back in the access list with that ID and role.
+Follow the [shared safeguards](../GUIDE.md#safeguards) for approval and recovery.
+
+Discover supported capabilities through `environments invitations --help` for
+invitations and `environments access --help` for membership.
+Help establishes syntax, not backend
+availability or approval. If the intended invitation or access change is unsupported,
+explain the limitation, leave the action pending and continue independent work.
 
 ## Pitfalls
 

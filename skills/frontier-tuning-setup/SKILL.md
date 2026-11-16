@@ -9,7 +9,8 @@ description: >-
   creating or
   configuring environments, drafting, reviewing or editing instructions,
   samples and evaluation criteria (rubrics), checking readiness for evaluation, exploring Frontier
-  Tuning capabilities, and troubleshooting installation, sign-in or setup,
+  Tuning capabilities, including gathering expert input to build or improve a
+  capability, and troubleshooting installation, sign-in or setup,
   including plugin updates and support reports. Evaluation, optimization and
   deployment belong to their specialized skills. Standalone custom-agent
   profiles alone are outside this skill; requests to improve from results or tune, such as 'did the change
@@ -108,7 +109,7 @@ Explain what the configuration supports, what remains uncertain and what you rec
 
 Read and follow the readiness guidance in [skills/frontier-tuning-evaluate/SKILL.md](../frontier-tuning-evaluate/SKILL.md#1-find-what-to-evaluate) before the first-baseline handoff and when offering or handling an assessment. Apply that guidance here in Setup rather than duplicating its policy or backend checks.
 
-When a domain expert should review the work or contribute examples or criteria, offer to add them to the tuning environment as a Contributor, following [skills/shared/cli.md](../shared/cli.md#tuning-environment-operations), and share what they should look at in chat.
+When a domain expert should review the work or contribute examples or criteria, propose the appropriate invitation or environment access under [skills/shared/cli.md](../shared/cli.md#tuning-environment-operations), and share what they should look at in chat.
 
 Recommend Evaluate, Optimize or Deploy when the goal and evidence support that work. Evaluate owns the baseline plan, sample selection and cost approval. Carry the configuration review, readiness findings or decline, and unchanged decisions forward without requiring the user to repeat them.
 

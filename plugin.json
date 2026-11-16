@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "frontier-tuning",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "description": "Tune skills, agents, models and workflows with Frontier Tuning. Prepare an ALE/RLE, evaluate results, improve behavior and guide publication through the Frontier Tuning CLI.",
   "author": {
     "name": "Microsoft",
