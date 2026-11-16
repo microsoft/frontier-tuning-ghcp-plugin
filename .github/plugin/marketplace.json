@@ -1,0 +1,22 @@
+{
+  "name": "frontier-tuning",
+  "owner": {
+    "name": "Frontier Tuning team, Microsoft"
+  },
+  "metadata": {
+    "description": "Marketplace for the Frontier Tuning GitHub Copilot plugin, until it is listed in awesome-copilot."
+  },
+  "plugins": [
+    {
+      "name": "frontier-tuning",
+      "source": "./",
+      "description": "Tune skills, agents, models and workflows with Frontier Tuning. Prepare an ALE/RLE, evaluate results, improve behavior and guide publication through the Frontier Tuning CLI.",
+      "author": {
+        "name": "Microsoft",
+        "url": "https://www.microsoft.com"
+      },
+      "repository": "https://github.com/microsoft/frontier-tuning-ghcp-plugin",
+      "license": "MIT"
+    }
+  ]
+}
