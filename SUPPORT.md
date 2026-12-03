@@ -1,25 +1,26 @@
-# TODO: The maintainer of this repo has not yet edited this file
-
-**REPO OWNER**: Do you want Customer Service & Support (CSS) support for this product/project?
-
-- **No CSS support:** Fill out this template with information about how to file issues and get help.
-- **Yes CSS support:** Fill out an intake form at [aka.ms/onboardsupport](https://aka.ms/onboardsupport). CSS will work with/help you to determine next steps.
-- **Not sure?** Fill out an intake as though the answer were "Yes". CSS will help you decide.
-
-*Then remove this first heading from this SUPPORT.MD file before publishing your repo.*
-
 # Support
 
-## How to file issues and get help  
+## How to file issues and get help
 
-This project uses GitHub Issues to track bugs and feature requests. Please search the existing 
-issues before filing new issues to avoid duplicates.  For new issues, file your bug or 
-feature request as a new Issue.
+This project uses [GitHub Issues](https://github.com/microsoft/frontier-tuning-ghcp-plugin/issues)
+to track bugs and feature requests. Please search the existing issues before
+filing a new one to avoid duplicates. For a new bug or feature request, file a
+new issue.
 
-For help and questions about using this project, please **REPO MAINTAINER: INSERT INSTRUCTIONS HERE 
-FOR HOW TO ENGAGE REPO OWNERS OR COMMUNITY FOR HELP. COULD BE A STACK OVERFLOW TAG OR OTHER
-CHANNEL. WHERE WILL YOU HELP PEOPLE?**.
+For help and questions about using the Frontier Tuning plugin, also open a
+[GitHub Issue](https://github.com/microsoft/frontier-tuning-ghcp-plugin/issues).
+When reporting a problem, include:
 
-## Microsoft Support Policy  
+- The plugin version (from `copilot plugin list`) and your operating system.
+- What you were trying to do, what happened, and what you expected.
+- Any error messages, or the support report Copilot produced.
 
-Support for this **PROJECT or PRODUCT** is limited to the resources listed above.
+Before posting, remove credentials, tenant details, personal identifiers, local
+file paths and any other private content. Issues in this repository are public.
+
+To report a security vulnerability, don't open a public issue. Follow the
+instructions in [SECURITY.md](SECURITY.md).
+
+## Microsoft Support Policy
+
+Support for this project is limited to the resources listed above.
