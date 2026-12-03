@@ -1,7 +1,7 @@
 {
   "name": "frontier-tuning",
-  "version": "1.2.3",
-  "buildId": "14b678f4a9a9ec2a4a3918bf29c7a0488fb50c1b3f79d8bfe8a55e705b02b7b9",
+  "version": "1.2.22",
+  "buildId": "dff7a7d7262386949ea30582f3800143be96c89f4c9ba8d0a56d2c56e8a44d7b",
   "aleBackend": "cli",
   "target": {
     "runtime": "node",
@@ -10,35 +10,35 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "ca73ddf0a36ce585032898230b63f52473a32de19ee6c71b58874cf5929a26e8"
+      "sha256": "cc1ebbb4fff650fddff7705e9b3d88f08cbf66d9d4fc33d05a60b70c31a32f87"
     },
     {
       "path": "plugin.json",
-      "sha256": "18896707484b08ad9741c418f979795390a21c51859ed56ba9b5929a4a507fb3"
+      "sha256": "777d03e3d00d901a5e60bdacda72e5d5fcc45118ce66824c5127c8cd2b43baaf"
     },
     {
       "path": "skills/GUIDE.md",
-      "sha256": "64dc323e8cc6b95f62254dfc8aea0ad9cb3c7315f92f98a556d289706b68ad45"
+      "sha256": "bf6ec737c361323939706f12dcf374647f6dc4497e41f3f9e198d0404e2163b0"
     },
     {
       "path": "skills/frontier-tuning-deploy/SKILL.md",
-      "sha256": "2f43dd8e9173fe732eefe96330adae20334dcc83e62e9080fdd1450aee9f8d76"
+      "sha256": "cd0145ac7e2605adb1e3ad71613f61e34903c58da8b300898707ccdabe9184b4"
     },
     {
       "path": "skills/frontier-tuning-evaluate/SKILL.md",
-      "sha256": "9a9a2785c7ff980e5f1da562c8581f489b5914c9fa80728f498aef71ee2c20b3"
+      "sha256": "70ae484f657f0a2708dee433f38b8dc2b94edabea9af21dcb7792b0dc551ddd3"
     },
     {
       "path": "skills/frontier-tuning-optimize/SKILL.md",
-      "sha256": "de20a66002a2a791c9f452882a894cc5c08276eb47120281daef531626079b95"
+      "sha256": "db6a0955e504d61d50527533638b8d9966b1aab893dad9bdb79e6c836b06cc3c"
     },
     {
       "path": "skills/frontier-tuning-setup/SKILL.md",
-      "sha256": "067d7a60977c501832886ea59c34cf7613d496034ed88f120be6d356faf154a6"
+      "sha256": "b89d1b8d758d5cfc041bac9a4bf954a2b3ae68a59c13dc93126bc46a0e7b7ce4"
     },
     {
       "path": "skills/shared/cli.md",
-      "sha256": "a46af92e69513c8b35f10a7b9da8204a91d1030d5e644171756ca58f9179890b"
+      "sha256": "98ac66dcd62c97e6850268aa8506a39ee3cef0de8756981f09615a6d905d14f6"
     },
     {
       "path": "skills/shared/troubleshooting.md",

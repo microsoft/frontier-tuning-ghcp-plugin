@@ -16,7 +16,7 @@ identify improvements and decide what to do next.
 
 The plugin helps you work directly with the Frontier Tuning environment so that you can:
 
-- **Build:** create agent instructions or skills, evaluation examples and quality checks.
+- **Build:** create agent instructions or skills, evaluation examples and evaluation criteria.
 - **Evaluate:** measure your AI solution's performance, understand results and identify problems.
 - **Improve:** refine instructions or evaluation criteria, or fine-tune models, then check whether the changes help.
 - **Deploy:** put a validated agent or skill into use.
@@ -45,30 +45,44 @@ After installing the plugin, try asking Copilot:
 
 ### Install
 
-If you installed the earlier `frontier-tuning-preview` plugin, remove it first with `copilot plugin uninstall frontier-tuning-preview`, then install `frontier-tuning`.
+Install the plugin from awesome-copilot, the plugin marketplace built into
+GitHub Copilot:
 
-In the GitHub Copilot app, you can manage plugins under **Customize** (found in the left navigation bar). Search for "frontier-tuning" to find and install the plugin from the marketplace.
+- In the GitHub Copilot app, open **Customize** in the left navigation bar,
+  search for "frontier-tuning" and install it.
+- In a terminal, run:
 
-Alternatively you can install via a terminal. To do it from the awesome-copilot marketplace:
+  ```sh
+  copilot plugin install frontier-tuning@awesome-copilot
+  ```
 
-```sh
-copilot plugin install frontier-tuning@awesome-copilot
-```
+If you have the earlier `frontier-tuning-preview` plugin, uninstall it with
+`copilot plugin uninstall frontier-tuning-preview` before you install.
 
-Or directly from this repository:
+Start a new Copilot session after installing, then describe what you'd like to
+build or improve.
 
-```sh
-copilot plugin install microsoft/frontier-tuning-ghcp-plugin
-```
+### Update
 
-To update:
+To update the plugin, open **Customize**, then **Plugins**, in the GitHub
+Copilot app and update `frontier-tuning`, or run this command in a terminal:
 
 ```sh
 copilot plugin update frontier-tuning
 ```
 
-Start a new Copilot session after installing or updating, then describe what
-you'd like to build or improve.
+After an update, start a new session to use the new version.
+
+### Install directly from this repository
+
+To test a release before awesome-copilot lists it, install directly from this
+repository instead, then start a new session:
+
+```sh
+copilot plugin install microsoft/frontier-tuning-ghcp-plugin
+```
+
+Update a direct install as [Update](#update) describes.
 
 ## Troubleshooting
 
