@@ -3,51 +3,35 @@ name: frontier-tuning-deploy
 description: >-
   Put a selected version into use by publishing an agent, or one of its skills,
   to Microsoft 365 Copilot, or by enabling or disabling an agent's inference
-  models. Use for deploying or republishing, configuring enabled inference
-  models, checking deployment status, verifying publication and troubleshooting
-  deployment issues.
+  models. Use for deploying or republishing and configuring enabled inference
+  models.
 ---
 
-# Frontier Tuning Deploy
+# Frontier Tuning — Deploy
 
-Read the shared guide, [skills/GUIDE.md](../GUIDE.md), with the `view` tool before acting, including when the user
-starts here directly. If you cannot read the guide, say so in chat and stop
-without running any `frontier-tuning` command.
+Read the shared guide, [skills/GUIDE.md](../GUIDE.md), with the `view` tool before acting, including when the user starts here directly. If you cannot read the guide, say so in chat and stop without running any `frontier-tuning` command.
 
-Commands are in [skills/shared/cli.md](../shared/cli.md) and `--help`.
+Follow [skills/shared/cli.md](../shared/cli.md) for actual supported operations.
 
-## Confirm the target
+## Goal
 
-Resolve the environment and the skill or model from the conversation and
-current state. Publishing always uses the current saved content, not an earlier
-version. For model questions, read `models list`.
+Help the user **put a chosen version into use safely**: publish an agent or one of its skills to Microsoft 365 Copilot, or change which inference models it uses, and confirm what actually happened.
 
-## Ask, with the facts
+## Typical progression (adapt to the request)
 
-Ask with the native choice (**Publish this version / Not now**, **Use this
-model / Not now** or **Stop using this model / Not now**), even if the request
-already said "go ahead". Put these facts in the question itself:
+1. **Confirm the target.** Resolve the environment and the skill or model from the conversation and current state. Publishing uses the current saved content, not an earlier version. For models, read `models list`.
+2. **Ask, with the facts.** Explain in chat with your recommendation, then ask with the native choice, its labels exactly as shown (**Publish this version / Not now**, **Use this model / Not now** or **Stop using this model / Not now**), even if the request already said "go ahead"; a publish question reads "Publish the <skill or whole agent> <name> to Microsoft 365 Copilot? This can't be undone." Include the facts that matter:
+   - **Scope:** the whole agent or one skill; for a model, every response in this environment, for everyone.
+   - **Can't undo:** there is no unpublish; republishing updates the same title.
+   - **Audience:** who can see it, and whether the tenant allows publishing, isn't known.
+   - **Open concerns:** changes since the evaluated version, known quality concerns.
+   - **Cost:** not available.
 
-- **Scope**: the whole agent and its skills, or one skill; for a model, every
-  skill response in this environment, for everyone.
-- **Can't undo**: there is no unpublish. Republishing updates the same title.
-- **Audience**: who can see it, and whether the tenant allows publishing, isn't
-  known.
-- **Open concerns**: changes since the evaluated version, quality concerns, a
-  version kept against advice.
-- **Cost**: not available.
+   Without a native choice, change nothing; show the exact command for the user to run.
+3. **Run and verify.** Run only the approved command. A publish succeeded only when it exits 0, doesn't return `"published": false` and returns a `titleId`; show the title ID, version and link. `API error (501)` means the tenant doesn't allow publishing. After a model change, read `models list` once and report the enabled set. Switching models is two approved steps: enable the new model, then disable the old one.
 
-Without a native choice, change nothing; show the exact command for the user
-to run.
+## Judgment and completion
 
-## Run and report
-
-Run only the approved command. A publish succeeded only when it exits 0, doesn't
-return `"published": false`, and returns a `titleId`; show the title ID, version
-and link. `API error (501)` means the tenant doesn't allow publishing. After a
-model change, read `models list` once and report the enabled set. Switching
-models is two approved steps: enable the new model, then disable the old one.
-
-Published isn't proof that people can find it: say what's confirmed and
-suggest checking in Microsoft 365 Copilot. Never retry a failed or unknown
-publish or model change by yourself.
+- Never retry a failed or unknown publish or model change by yourself; read the state and report it.
+- Published isn't proof people can find it: say what's confirmed and suggest checking in Microsoft 365 Copilot.
+- Finish with what changed, what's verified, and the recommended next action.
