@@ -9,9 +9,9 @@ description: >-
 
 # Frontier Tuning — Deploy
 
-Read the shared guide, [skills/GUIDE.md](../GUIDE.md), with the `view` tool before acting, including when the user starts here directly. If you cannot read the guide, say so in chat and stop without running any `frontier-tuning` command.
+Read the shared guide, [references/GUIDE.md](references/GUIDE.md), with the `view` tool before acting, including when the user starts here directly. If you cannot read the guide, say so in chat and stop without running any `frontier-tuning` command.
 
-Follow [skills/shared/cli.md](../shared/cli.md) for actual supported operations.
+Follow [references/cli.md](references/cli.md) for actual supported operations.
 
 ## Goal
 
@@ -20,14 +20,14 @@ Help the user **put a chosen version into use safely**: publish an agent or one 
 ## Typical progression (adapt to the request)
 
 1. **Confirm the target.** Resolve the environment and the skill or model from the conversation and current state. Publishing uses the current saved content, not an earlier version. For models, read `models list`.
-2. **Ask, with the facts.** Explain in chat with your recommendation, then ask with the native choice, its labels exactly as shown (**Publish this version / Not now**, **Use this model / Not now** or **Stop using this model / Not now**), even if the request already said "go ahead"; a publish question reads "Publish the <skill or whole agent> <name> to Microsoft 365 Copilot? This can't be undone." Include the facts that matter:
+2. **Ask, with the facts.** Explain in chat with your recommendation, then ask for explicit approval, offering **Publish this version / Not now**, **Use this model / Not now** or **Stop using this model / Not now**, even if the request already said "go ahead"; a publish question reads "Publish the <skill or whole agent> <name> to Microsoft 365 Copilot? This can't be undone." Include the facts that matter:
    - **Scope:** the whole agent or one skill; for a model, every response in this environment, for everyone.
    - **Can't undo:** there is no unpublish; republishing updates the same title.
    - **Audience:** who can see it, and whether the tenant allows publishing, isn't known.
    - **Open concerns:** changes since the evaluated version, known quality concerns.
    - **Cost:** not available.
 
-   Without a native choice, change nothing; show the exact command for the user to run.
+   Only the user's explicit yes to that question, after these facts, approves the change. A skipped, unclear or conditional answer, or a yes given earlier, doesn't, so change nothing.
 3. **Run and verify.** Run only the approved command. A publish succeeded only when it exits 0, doesn't return `"published": false` and returns a `titleId`; show the title ID, version and link. `API error (501)` means the tenant doesn't allow publishing. After a model change, read `models list` once and report the enabled set. Switching models is two approved steps: enable the new model, then disable the old one.
 
 ## Judgment and completion

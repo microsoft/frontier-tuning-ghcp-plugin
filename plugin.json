@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "frontier-tuning",
-  "version": "1.2.22",
-  "description": "Build AI agents that work the way your business does with Frontier Tuning. Define quality with your team's expertise, evaluate and compare versions, and choose what to publish.",
+  "version": "1.2.24",
+  "description": "Create and improve AI agents tailored to your business. Frontier Tuning helps you turn domain expertise into evaluation criteria, measure quality, optimize agent performance, and deploy with confidence.",
   "author": {
     "name": "Microsoft",
     "url": "https://www.microsoft.com"
@@ -14,7 +14,7 @@
     "frontier-tuning",
     "skill-tuning",
     "agent-tuning",
-    "agent-learning-environment",
+    "tuning-environment",
     "evaluation",
     "fine-tuning",
     "microsoft-365-copilot"
