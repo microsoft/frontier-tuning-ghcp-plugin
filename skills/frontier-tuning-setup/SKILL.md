@@ -19,9 +19,9 @@ description: >-
 
 # Frontier Tuning — Setup
 
-Read the shared guide, [skills/GUIDE.md](../GUIDE.md), before acting, including when the user starts here directly. If you cannot read the guide, say so in chat and stop without running any `frontier-tuning` command.
+Read the shared guide, [references/GUIDE.md](references/GUIDE.md), before acting, including when the user starts here directly. If you cannot read the guide, say so in chat and stop without running any `frontier-tuning` command.
 
-Follow [skills/shared/cli.md](../shared/cli.md) for supported operations and technical constraints.
+Follow [references/cli.md](references/cli.md) for supported operations and technical constraints.
 
 ## Goal
 
@@ -29,7 +29,7 @@ Help the user reach a **goal-aligned tuning configuration ready for a meaningful
 
 ## Typical progression (not a mandatory checklist)
 
-1. **Understand the goal and existing work.** Interpret the user’s goal and recommend a sensible starting direction when it is broad, rather than making the user choose from predefined use cases. Explicitly invite the rules the capability must always follow and an existing skill, draft instructions, documentation, examples, or evaluation criteria to build on, and wait for the reply before drafting a new skill. If the user has none, offer to draft a starting skill together. Do not ask again for material already supplied or discovered; inspect relevant authorized assets before replacing them. When resuming substantial work, recover and orient the user to the current configuration, evaluation history, prior decisions, and outstanding gaps before deeper investigation.
+1. **Understand the goal and existing work.** Interpret the user’s goal and recommend a sensible starting direction when it is broad, rather than making the user choose from predefined use cases. Build on what the user already has: explicitly invite the rules the capability must always follow and an existing skill, draft instructions, documentation, examples, or evaluation criteria, and wait for the user's answer before drafting a new skill. If the user has none, offer to draft a starting skill together. Do not ask again for material already supplied or discovered; inspect relevant authorized assets before replacing them. When resuming substantial work, recover and orient the user to the current configuration, evaluation history, prior decisions, and outstanding gaps before deeper investigation.
 2. **Establish an environment.** Discover a suitable existing tuning environment or recommend creating one. Judge fit from actual capabilities and assets, not name similarity. Obtain authorization for creation or consequential changes.
 3. **Build the configuration.** Collaboratively reuse, draft, or improve skills, evaluation criteria, samples, tool configuration, and model selection. Where the service can generate criteria or samples for a saved skill, recommend that first and preserve useful existing criteria through targeted changes; see [service generation](#service-generation) below. Check alignment with the goal and important scenarios; do not invent verified tool access. When the skill needs data its configuration won't give it in real use, recommend a way to get the data that needs no new access, instead of asking where it lives. Prefer the first that works: a knowledge source the user can attach, an available real tool (not a mock), or request text that can carry the data. Only when none works, recommend minimal new access and who grants it, and continue setup. If tuning or evaluation can't use the recommended way, recommend a stand-in you've checked contains the data, saying its results won't prove real-use performance. Give your recommendation, its reason and what it relies on in your reply, not only in the draft.
 4. **Review and refine.** Explain what's configured, what's missing, and what you recommend. Base improvements on the user's goal and observed evidence; explain their expected impact rather than optimizing a score or completing setup for its own sake. Incorporate feedback, preserve useful work, and verify saved changes.
@@ -47,9 +47,9 @@ Help the user reach a **goal-aligned tuning configuration ready for a meaningful
 ## Service generation
 
 - When you save a new skill that has no criteria, recommend generating them rather than writing them yourself. Write them yourself only when you say why, such as when generation returns nothing useful or the user prefers it.
-- Before generating, propose what runs, where its output goes, which sources it uses and what it saves or replaces, and say the cost is unknown. Approval follows the [shared guide, skills/GUIDE.md](../GUIDE.md#authorization-and-integrity).
+- Before generating, propose what runs, where its output goes, which sources it uses and what it saves or replaces, and say the cost is unknown. Approval follows the [shared guide, references/GUIDE.md](references/GUIDE.md#authorization-and-integrity).
 - Inspect the knowledge sources `skills suggest` returns.
-- Criteria generation saves at once and rewrites existing criteria, as [skills/shared/cli.md](../shared/cli.md#pitfalls) says; say so first, then show the result for acceptance and keep it disabled until accepted, as [evaluation criteria, skills/GUIDE.md](../GUIDE.md#evaluation-criteria) says. Delete a rejected criterion only with approval.
+- Criteria generation saves at once and rewrites existing criteria, as [references/cli.md](references/cli.md#pitfalls) says; say so first, then show the result for acceptance and keep it disabled until accepted, as [evaluation criteria, references/GUIDE.md](references/GUIDE.md#evaluation-criteria) says. Delete a rejected criterion only with approval.
 
 ## Access and invitations
 

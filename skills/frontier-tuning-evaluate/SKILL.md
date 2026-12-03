@@ -12,9 +12,9 @@ description: >-
 
 # Frontier Tuning — Evaluate
 
-Read the shared guide, [skills/GUIDE.md](../GUIDE.md), before acting, including when the user starts here directly. If you cannot read the guide, say so in chat and stop without running any `frontier-tuning` command.
+Read the shared guide, [references/GUIDE.md](references/GUIDE.md), before acting, including when the user starts here directly. If you cannot read the guide, say so in chat and stop without running any `frontier-tuning` command.
 
-Follow [skills/shared/cli.md](../shared/cli.md) for supported operations and technical constraints.
+Follow [references/cli.md](references/cli.md) for supported operations and technical constraints.
 
 ## Goal
 
@@ -25,7 +25,7 @@ Help the user obtain **trustworthy evidence about capability quality**, understa
 1. **Understand the decision.** Establish what the user wants to learn and what configuration, prior evaluations, results, and changes already exist. When resuming substantial work, orient the user to the relevant state and explain whether prior results still apply.
 2. **Assess evaluation quality.** Review representative scenarios, samples, evaluation criteria with how they are graded, tool assumptions, and coverage. Identify missing cases, questionable judges, development-versus-held-out evidence, and anything that could make results misleading.
 3. **Review readiness before a first or fresh baseline.** Inspect the saved configuration and prerequisites. Offer the optional backend readiness assessment when supported, unless the user asked for the baseline directly; if unavailable or declined, explain that and perform the checks possible from saved state. Summarize gaps and uncertainty before recommending a paid run. Readiness findings are not performance results.
-4. **Prepare and run responsibly.** Recommend a meaningful evaluation scope and explain expected costs or why a monetary estimate is unavailable. Obtain separate authorization before a paid run. Use supported CLI operations, respect protected or held-out material, and verify run status rather than assuming success. When the user decides which samples to hold back, offer to save that in the [hold-back record, skills/GUIDE.md](../GUIDE.md#protected-evidence-and-comparisons), so later sessions keep the split instead of asking again.
+4. **Prepare and run responsibly.** Recommend a meaningful evaluation scope and explain expected costs or why a monetary estimate is unavailable. Obtain separate authorization before a paid run. Use supported CLI operations, respect protected or held-out material, and verify run status rather than assuming success. When the user decides which samples to hold back, offer to save that in the [hold-back record, references/GUIDE.md](references/GUIDE.md#protected-evidence-and-comparisons), so later sessions keep the split instead of asking again.
 5. **Diagnose and recommend.** Interpret scores using the underlying responses, criteria, and grader reasoning for meaningful failures or surprising results. Distinguish capability defects from grading, evaluation-design, tool, or infrastructure problems. Recommend the change or investigation best supported by the evidence, and explain its expected impact, limitations, and cost or usage where available. When trustworthy evidence shows the capability meets its goal, recommend publishing it with `frontier-tuning-deploy` and ask whether to go ahead, naming what the evidence doesn't cover as open concerns, rather than proposing more testing that wouldn't change the decision. Judge coverage against that goal: gaps outside it are open concerns, not reasons to hold back.
 
 ## Diagnosis and recommendations
