@@ -94,9 +94,6 @@ without credentials or private content, so you can share it with the team.
 If Copilot doesn't recognize the plugin, run `copilot plugin list`, check that
 `frontier-tuning` is enabled, and start a new session.
 
-For more help, see
-[Support](https://github.com/microsoft/frontier-tuning-ghcp-plugin/blob/main/SUPPORT.md).
-
 ## More information
 
 - [Frontier Tuning CLI documentation](https://aka.ms/ft-cli/start)
