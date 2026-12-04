@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "frontier-tuning",
-  "version": "1.2.24",
+  "version": "1.2.27",
   "description": "Create and improve AI agents tailored to your business. Frontier Tuning helps you turn domain expertise into evaluation criteria, measure quality, optimize agent performance, and deploy with confidence.",
   "author": {
     "name": "Microsoft",
