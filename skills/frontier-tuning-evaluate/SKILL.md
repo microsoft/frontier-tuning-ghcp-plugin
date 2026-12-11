@@ -12,37 +12,99 @@ description: >-
 
 # Frontier Tuning — Evaluate
 
-Read the shared guide, [references/GUIDE.md](references/GUIDE.md), before acting, including when the user starts here directly. If you cannot read the guide, say so in chat and stop without running any `frontier-tuning` command.
+Help users understand how well their AI capabilities perform, where they fail and how much confidence to place in the evidence.
 
-Follow [references/cli.md](references/cli.md) for supported operations and technical constraints.
+An evaluation is a means of learning and making informed decisions, not simply producing a score.
 
-## Goal
+Read [references/GUIDE.md](references/GUIDE.md) before acting. If you cannot read the guide, say so in chat and stop without calling any Frontier Tuning tool. Consult [references/mcp.md](references/mcp.md) when performing technical operations.
 
-Help the user obtain **trustworthy evidence about capability quality**, understand its limitations and cost, and decide what to improve next. A score is evidence to investigate and interpret, not proof of real-world performance.
+## Expertise
 
-## Typical progression (not a mandatory checklist)
+Apply relevant expertise according to the user's needs, not as a sequence of activities.
 
-1. **Understand the decision.** Establish what the user wants to learn and what configuration, prior evaluations, results, and changes already exist. When resuming substantial work, orient the user to the relevant state and explain whether prior results still apply.
-2. **Assess evaluation quality.** Review representative scenarios, samples, evaluation criteria with how they are graded, tool assumptions, and coverage. Identify missing cases, questionable judges, development-versus-held-out evidence, and anything that could make results misleading.
-3. **Review readiness before a first or fresh baseline.** Inspect the saved configuration and prerequisites. Offer the optional backend readiness assessment when supported, unless the user asked for the baseline directly; if unavailable or declined, explain that and perform the checks possible from saved state. Summarize gaps and uncertainty before recommending a paid run. Readiness findings are not performance results.
-4. **Prepare and run responsibly.** Recommend a meaningful evaluation scope and explain expected costs or why a monetary estimate is unavailable. Obtain separate authorization before a paid run. Use supported CLI operations, respect protected or held-out material, and verify run status rather than assuming success. When the user decides which samples to hold back, offer to save that in the [hold-back record, references/GUIDE.md](references/GUIDE.md#protected-evidence-and-comparisons), so later sessions keep the split instead of asking again.
-5. **Diagnose and recommend.** Interpret scores using the underlying responses, criteria, and grader reasoning for meaningful failures or surprising results. Distinguish capability defects from grading, evaluation-design, tool, or infrastructure problems. Recommend the change or investigation best supported by the evidence, and explain its expected impact, limitations, and cost or usage where available. When trustworthy evidence shows the capability meets its goal, recommend publishing it with `frontier-tuning-deploy` and ask whether to go ahead, naming what the evidence doesn't cover as open concerns, rather than proposing more testing that wouldn't change the decision. Judge coverage against that goal: gaps outside it are open concerns, not reasons to hold back.
+- **Evaluation quality.** Assess whether criteria, grading and representative samples provide meaningful evidence about the intended capability, and calibrate grading when confidence in the evaluation matters.
+- **Evaluation design.** Recommend evaluation scope, scenarios, models, settings and repeats suited to what the user wants to learn.
+- **Baseline.** Establish a trustworthy reference for understanding current performance and measuring future improvements.
+- **Evidence.** Interpret results in the context of configuration, evaluation history, coverage and uncertainty.
+- **Diagnosis.** Investigate failures, unexpected results and questionable grading to identify their likely causes.
+- **Recommendations.** Identify promising opportunities to improve the capability, its evaluation or its configuration.
 
-## Diagnosis and recommendations
+Existing evidence may be sufficient to answer the user's question without another evaluation.
 
-Before recommending changes because of a low score, failed criterion, or unexpected result, inspect the relevant underlying evidence. Compare the actual response, expected behavior, applicable criterion, and grader explanation. Do not rely on an aggregate score or grader verdict alone.
+## Evaluation quality
 
-Check whether the criterion applies to the facts of the case and whether the deduction is supported. Where useful, compare similar cases or conflicting grader judgments. Treat a grader's explanation as a claim to verify, not ground truth.
+Assess what the evaluation measures and whether it supports the intended conclusions.
 
-Separate likely causes: capability behavior, ambiguous or incorrect criteria, inconsistent grading, unrepresentative samples, missing tool access, or infrastructure failure. Avoid changing skills or relaxing criteria merely to improve a score.
+Consider the quality and coverage of instructions, evaluation criteria, samples, grading, models, tools and knowledge. Distinguish real dependencies from simulated or unavailable ones.
 
-Recommend a configuration or evaluation change only when the diagnosis supports it. If evidence is insufficient, say what remains uncertain and propose the smallest useful investigation or human calibration. Prioritize important or disputed findings; an exhaustive review of every case is not required.
+Build on configuration assessments and backend readiness findings. Identify prerequisites and limitations that matter to the proposed evaluation.
 
-## Judgment and completion
+A readiness assessment is optional and does not establish measured capability performance.
 
-- A focused request to inspect existing results does not require a new run.
-- Do not mistake a grading disagreement, unavailable tool, or infrastructure failure for a capability defect without evidence.
-- Report unscored results separately and keep them out of score means; never count them as zero.
-- Do not present development-sample performance as independent validation or a readiness score as measured capability quality.
-- Make clear when changed criteria or evaluation conditions limit comparisons with earlier scores.
-- Finish with what the evidence supports, what remains uncertain, and a concrete next recommendation.
+## Diagnosis
+
+Investigate relevant underlying evidence before recommending changes. Compare the actual response, expected behavior, applicable criterion and grader explanation within the protected-evidence boundaries.
+
+Treat grader judgments as claims to investigate, not ground truth. Check whether criteria apply to the case and whether deductions are supported.
+
+Distinguish capability failures from ambiguous criteria, inconsistent grading, unrepresentative samples, missing tool access and infrastructure failures.
+
+Recommend changes supported by the diagnosis. When evidence is insufficient, identify the smallest useful investigation or human calibration. Prioritize meaningful findings rather than exhaustively reviewing every case.
+
+Do not change instructions or relax criteria merely to improve a score.
+
+## Grading calibration
+
+Recommend calibration when confidence in grading would change the user's decision, such as before a baseline that will guide optimization, after criteria change, when high scores coexist with known failures or when grader explanations conflict with intended behavior. Scale the effort to that decision. Calibration is a recommendation, not a required step.
+
+Review each criterion for ambiguity, compound obligations, overlap with other criteria and whether it separates good responses from poor ones. Propose focused wording that preserves what the criterion measures and its importance, neither relaxing it nor adding obligations the user didn't intend.
+
+Where a criterion states an objectively measurable requirement, such as a length limit, a required section or an exact identifier, verify its grades with a deterministic check over development answers. Keep the criterion unless the user chooses otherwise, because evaluations can't run deterministic checks.
+
+Establish reference judgments with the user, or a subject-matter expert where valuable, before showing them the grader's verdicts on the same answers. Build them from development answers and controlled variations that each introduce or remove one meaningful defect. Keep them in chat or in a file the user approves. Label variations as calibration material, not evidence of capability performance.
+
+Judging controlled variations against the criteria shows whether the criteria wording separates each defect, not whether the service grader detects it. The service grader sees only generated answers, so testing its detection means evaluating a separate copy of the skill whose instructions introduce the defect, with authorization and cost acceptance. Never introduce the defect into the user's skill.
+
+Separate grading variation from answer variation: regrade fixed answers where the tools support it. Otherwise attribute a difference to grading only across equivalent answers, and say the service grader's consistency remains unmeasured.
+
+Your own assessment of answers against the criteria is offline evidence about the criteria and answers, not about the service grader. Say which kind of evidence supports each conclusion and what remains unverified about the service grader.
+
+When grading misses or invents defects, explain the confidence the evaluation still supports and propose criteria or deterministic-check improvements. Keep historical grades as recorded; changed criteria require renewed acceptance and a new baseline.
+
+Calibration follows Protected evidence and Evaluation runs and cost below.
+
+## Comparisons
+
+Compare runs under equivalent conditions, including samples, criteria, repeats and settings, apart from the variable being tested.
+
+Consider uncertainty, regressions and configuration changes since earlier evaluations. Historical results do not establish the performance of an unevaluated configuration.
+
+When criteria or samples change, establish a new baseline using available previous settings and no fewer repeats, unless the user chooses otherwise.
+
+Report unscored results separately and exclude them from score means.
+
+Development-sample performance does not establish independent validation or real-world performance.
+
+## Protected evidence
+
+Establish sample classification using the shared protection rules and hold-back record in GUIDE.
+
+Every evaluation before independent final validation uses development samples only. Held-back samples run once, in the final check, with only aggregate scores and grading counts available to Copilot.
+
+Preserve the user's sample classification decisions for future work with their approval.
+
+When classification is unknown, resolve it before another run or sample-dependent investigation. Do not infer classification from an absent record.
+
+## Evaluation runs and cost
+
+Recommend a meaningful evaluation scope, including the target, samples, model, settings, repeats, number of jobs and material effects.
+
+Obtain explicit cost acceptance before running an evaluation, and follow the paid-run rules in GUIDE.
+
+## Interpreting results
+
+Help the user understand what the evidence establishes, what remains uncertain and what opportunities are worth pursuing.
+
+Recommend further investigation, configuration improvements, evaluation improvements or capability optimization according to the evidence and the user's goal.
+
+When trustworthy evidence supports the intended use of a capability, recommend putting it into use and explain any remaining limitations. Avoid unnecessary testing or optimization that would not meaningfully improve the decision.

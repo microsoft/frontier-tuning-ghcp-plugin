@@ -1,7 +1,7 @@
 {
   "name": "frontier-tuning",
-  "version": "1.2.24",
-  "buildId": "e35973eb6dec1a3a80029d10c32cbd0cc155b199b90a60fca4fa40598355ec58",
+  "version": "1.3.0",
+  "buildId": "11c4d2459aa9627ed4877dc47da3d0e300cb1e93d4af818ed8ffdb6d34c0338c",
   "aleBackend": "cli",
   "target": {
     "runtime": "node",
@@ -10,75 +10,135 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "cc1ebbb4fff650fddff7705e9b3d88f08cbf66d9d4fc33d05a60b70c31a32f87"
+      "sha256": "6ed0576732e1685847cda877c40eadc50c654afb4a271b4420f6e7dca3ecfa3f"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.txt",
+      "sha256": "e1ae420d052fe5d6f39faa1f7c0957313475c9d518e1c74bafffdfba249f2f91"
+    },
+    {
+      "path": "mcp.json",
+      "sha256": "342cde28b1bdc2fd3932ffc230c64e0a1f924ee50f758cb6aa6e90bc716b2001"
+    },
+    {
+      "path": "mcp/node_modules/@azure/msal-node-runtime/dist/index.cjs",
+      "sha256": "0ef1570ff05e7e852f126d69fbde4d1a7b4be33e19b1ffa05a4ea9785674f5cc"
+    },
+    {
+      "path": "mcp/node_modules/@azure/msal-node-runtime/dist/linux/rhel10/x64/libmsalruntime.so",
+      "sha256": "001f2b72b0b37084c80ec524d3ca73b070ca485863c87572f3c6f06732b93a1e"
+    },
+    {
+      "path": "mcp/node_modules/@azure/msal-node-runtime/dist/linux/rhel10/x64/msal-node-runtime.node",
+      "sha256": "50f661787584dae9a9bcbba025e0043970a16bbc9dff33c96c0460e4c913e99d"
+    },
+    {
+      "path": "mcp/node_modules/@azure/msal-node-runtime/dist/linux/rhel8_9/x64/libmsalruntime.so",
+      "sha256": "957a1e459eef692b70d0044cbd2401f334053a1b4f52bccc2e11d99a7b131d89"
+    },
+    {
+      "path": "mcp/node_modules/@azure/msal-node-runtime/dist/linux/rhel8_9/x64/msal-node-runtime.node",
+      "sha256": "5b06cf746880268ca3fc9216939d165f97a8a9263728699c6ecb87b46f6b4928"
+    },
+    {
+      "path": "mcp/node_modules/@azure/msal-node-runtime/dist/linux/ubuntu/x64/libmsalruntime.so",
+      "sha256": "e046e2342725509df7a2d87b06ffba2241aebd4d92996f027e13ec7efb2d4a8e"
+    },
+    {
+      "path": "mcp/node_modules/@azure/msal-node-runtime/dist/linux/ubuntu/x64/msal-node-runtime.node",
+      "sha256": "1075584cba5ef15a24090a4a92227efb00810d08ede09179f194756b37a8aa3d"
+    },
+    {
+      "path": "mcp/node_modules/@azure/msal-node-runtime/dist/macos/arm64/libmsalruntime_arm64.dylib",
+      "sha256": "24e90a68a669f59430e982e9f628d4fb8878c134da25272468e51daa9f498c19"
+    },
+    {
+      "path": "mcp/node_modules/@azure/msal-node-runtime/dist/macos/arm64/msal-node-runtime.node",
+      "sha256": "0139daad3da5282cb14ae3d78198f59b02cae124cbafd42d64f94ecb4b05fa05"
+    },
+    {
+      "path": "mcp/node_modules/@azure/msal-node-runtime/dist/macos/x64/libmsalruntime_x64.dylib",
+      "sha256": "9b3b7ef1256d85473af26be6f35036a4f9bf8462cea3d0bede1551872e4a264b"
+    },
+    {
+      "path": "mcp/node_modules/@azure/msal-node-runtime/dist/macos/x64/msal-node-runtime.node",
+      "sha256": "79bdb7e562f6c35e3c2664db161d16ef0ee9a991836f7ec1016161997e532689"
+    },
+    {
+      "path": "mcp/node_modules/@azure/msal-node-runtime/dist/windows/arm64/msal-node-runtime.node",
+      "sha256": "28eefd9bdfc1721e648efb5cf71538b6760efbec42347be59b0c4028999b2bd1"
+    },
+    {
+      "path": "mcp/node_modules/@azure/msal-node-runtime/dist/windows/arm64/msalruntime_arm64.dll",
+      "sha256": "c3144caa4e90f3c50070e79c32e1ec14de058767f947a3148cadc63bf7ac1f37"
+    },
+    {
+      "path": "mcp/node_modules/@azure/msal-node-runtime/dist/windows/x64/msal-node-runtime.node",
+      "sha256": "3caeeaf0acda9114f3d0fe56c127eaa4df06197fad306473d6df74ad74cce5d9"
+    },
+    {
+      "path": "mcp/node_modules/@azure/msal-node-runtime/dist/windows/x64/msalruntime.dll",
+      "sha256": "37df91917c1aae8d4f5f2bc6414b7660b81657994309dad1a7282ce6dd0d429a"
+    },
+    {
+      "path": "mcp/node_modules/@azure/msal-node-runtime/package.json",
+      "sha256": "6da7edb31341315c63aab6c45e772c375736e913bc2bf76137cb161307e65793"
+    },
+    {
+      "path": "mcp/server.mjs",
+      "sha256": "7f0f9092264acd212e03ac7a1d22c32a39694569607a7353071d9a42662c22f9"
     },
     {
       "path": "plugin.json",
-      "sha256": "52d2968b0ef369b9fd6907e58d96637fafacbfbe05ad4119a137f14fb7ecf94a"
+      "sha256": "fbbb133a2cd279333fc12010431de8035e876273700760ac4a71ef4a8b81afca"
     },
     {
       "path": "skills/frontier-tuning-deploy/SKILL.md",
-      "sha256": "5ba76e575c02100f632e8498aa37181a7dedcb565090ffbc82b21de6cc1b8288"
+      "sha256": "400b4b1b0c8e60f9da8e56d59d075d4fab5d5d00257d29496d5b34624f1019b2"
     },
     {
       "path": "skills/frontier-tuning-deploy/references/GUIDE.md",
-      "sha256": "12b49330e4d54e5e4e0c24473b9e9a1773072c39ff5ccc686925fdf52942b5e2"
+      "sha256": "6a5b9267dba9a2792e5f8820443058a9d79275c13515fb4d991f9dc028886c3a"
     },
     {
-      "path": "skills/frontier-tuning-deploy/references/cli.md",
-      "sha256": "98ac66dcd62c97e6850268aa8506a39ee3cef0de8756981f09615a6d905d14f6"
-    },
-    {
-      "path": "skills/frontier-tuning-deploy/references/troubleshooting.md",
-      "sha256": "724495ff572f7444cf499b4960071a63c30698fde31c075a78053ce21b95d332"
+      "path": "skills/frontier-tuning-deploy/references/mcp.md",
+      "sha256": "9f3a37543ddfa52de8ce7cb94277982009f1c414306a93721f3e3f1e3beb2ba8"
     },
     {
       "path": "skills/frontier-tuning-evaluate/SKILL.md",
-      "sha256": "77ea7685696e9b88011ae010dcd831e2988cce96f4180449c7418d710091bd39"
+      "sha256": "dbc7e7474a99d80d37ce2467c3b0baa9cc84287fb34ed9b98e25d67e99168d34"
     },
     {
       "path": "skills/frontier-tuning-evaluate/references/GUIDE.md",
-      "sha256": "12b49330e4d54e5e4e0c24473b9e9a1773072c39ff5ccc686925fdf52942b5e2"
+      "sha256": "6a5b9267dba9a2792e5f8820443058a9d79275c13515fb4d991f9dc028886c3a"
     },
     {
-      "path": "skills/frontier-tuning-evaluate/references/cli.md",
-      "sha256": "98ac66dcd62c97e6850268aa8506a39ee3cef0de8756981f09615a6d905d14f6"
-    },
-    {
-      "path": "skills/frontier-tuning-evaluate/references/troubleshooting.md",
-      "sha256": "724495ff572f7444cf499b4960071a63c30698fde31c075a78053ce21b95d332"
+      "path": "skills/frontier-tuning-evaluate/references/mcp.md",
+      "sha256": "9f3a37543ddfa52de8ce7cb94277982009f1c414306a93721f3e3f1e3beb2ba8"
     },
     {
       "path": "skills/frontier-tuning-optimize/SKILL.md",
-      "sha256": "3779d4a54e71f83050910ccf12bfa222002ee99b021512bd89ab4be80f1ee479"
+      "sha256": "ce616e46d5d3278e4adaee6b9a6feb4548f8c3f89c317a1ca26f074e8ee55f2b"
     },
     {
       "path": "skills/frontier-tuning-optimize/references/GUIDE.md",
-      "sha256": "12b49330e4d54e5e4e0c24473b9e9a1773072c39ff5ccc686925fdf52942b5e2"
+      "sha256": "6a5b9267dba9a2792e5f8820443058a9d79275c13515fb4d991f9dc028886c3a"
     },
     {
-      "path": "skills/frontier-tuning-optimize/references/cli.md",
-      "sha256": "98ac66dcd62c97e6850268aa8506a39ee3cef0de8756981f09615a6d905d14f6"
-    },
-    {
-      "path": "skills/frontier-tuning-optimize/references/troubleshooting.md",
-      "sha256": "724495ff572f7444cf499b4960071a63c30698fde31c075a78053ce21b95d332"
+      "path": "skills/frontier-tuning-optimize/references/mcp.md",
+      "sha256": "9f3a37543ddfa52de8ce7cb94277982009f1c414306a93721f3e3f1e3beb2ba8"
     },
     {
       "path": "skills/frontier-tuning-setup/SKILL.md",
-      "sha256": "8a530794a9b6148495c360fe945fe953c11786546c087e762277993161f271ce"
+      "sha256": "0a99de9421365034cfbcb615cfc3fe6bb6530c71efd4d0c98f5aab40d7366f44"
     },
     {
       "path": "skills/frontier-tuning-setup/references/GUIDE.md",
-      "sha256": "12b49330e4d54e5e4e0c24473b9e9a1773072c39ff5ccc686925fdf52942b5e2"
+      "sha256": "6a5b9267dba9a2792e5f8820443058a9d79275c13515fb4d991f9dc028886c3a"
     },
     {
-      "path": "skills/frontier-tuning-setup/references/cli.md",
-      "sha256": "98ac66dcd62c97e6850268aa8506a39ee3cef0de8756981f09615a6d905d14f6"
-    },
-    {
-      "path": "skills/frontier-tuning-setup/references/troubleshooting.md",
-      "sha256": "724495ff572f7444cf499b4960071a63c30698fde31c075a78053ce21b95d332"
+      "path": "skills/frontier-tuning-setup/references/mcp.md",
+      "sha256": "9f3a37543ddfa52de8ce7cb94277982009f1c414306a93721f3e3f1e3beb2ba8"
     }
   ]
 }

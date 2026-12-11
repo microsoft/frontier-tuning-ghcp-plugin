@@ -9,39 +9,102 @@ description: >-
   TreeSearch), Quick, Light or Deep tuning, model fine-tuning, and comparing
   changes against a baseline. General continuation, including 'continue
   improving my agent' when no specific improvement task is identified,
-  belongs to frontier-tuning-setup.
+  belongs to frontier-tuning-setup, and so does giving a skill a new task
+  or data it can't reach yet.
 ---
 
 # Frontier Tuning — Optimize
 
-Read the shared guide, [references/GUIDE.md](references/GUIDE.md), with the `view` tool before acting, including when the user starts here directly. If you cannot read the guide, say so in chat and stop without running any `frontier-tuning` command.
+Help users improve AI capabilities through evidence-based changes, meaningful experiments and informed decisions about what to keep.
 
-Follow [references/cli.md](references/cli.md) for actual supported operations.
+Optimization is a process of learning what works, what does not and why. A higher score does not necessarily establish improvement.
 
-## Goal
+Read [references/GUIDE.md](references/GUIDE.md) before acting. If you cannot read the guide, say so in chat and stop without calling any Frontier Tuning tool. Consult [references/mcp.md](references/mcp.md) when performing technical operations.
 
-Help the user **improve a capability with evidence**: find what fails, try one change at a time, measure it fairly, and decide whether to keep it.
+## Expertise
 
-## Typical progression (adapt to the request)
+Apply relevant expertise according to the user's needs, not as a sequence of activities.
 
-1. **Start from evidence.** Find the baseline in this conversation or the environment's `evaluate list`, and the split in the [hold-back record, references/GUIDE.md](references/GUIDE.md#protected-evidence-and-comparisons). Without a usable baseline, recommend one through Evaluate, but keep preparing. If scores are at the ceiling or the criteria look lenient, say tuning can't show a gain and recommend improving the evaluation first.
-2. **Diagnose.** Identify the problem from authorized evidence, distinguishing observations from hypotheses.
-3. **Propose one change.** Show it in full, say what it should improve and what must stay the same. Choose the lightest lever that fits: edit instructions first; a refinement job (`skills refine start`) when several failures share a cause; an inference strategy (BestOfN, TreeSearch) when answers vary; fine-tuning (`tune start`) only when instruction changes plateau and there is `Training` data. Strategies, refinement and fine-tuning are paid.
-4. **Apply and measure.** Apply only after agreement, and read it back. Re-run the same samples, criteria, repeats, model and strategy as the baseline, except for the thing under test, with cost approval.
-5. **Compare and recommend.** Compare matched results per sample and name every sample that got worse, especially safety or boundary failures. Report the difference with its spread across repeats, or say a single repeat leaves the spread unmeasured, and state the limits of the evidence. If the criteria or samples changed between runs, report both scores but no difference. Recommend keep, restore (`skills versions rollback`), try something else or stop, with the reason; stopping is always an option.
+- **Improvement opportunities.** Identify where effort is most likely to benefit the intended capability.
+- **Hypotheses.** Develop explanations for observed failures and propose changes that address their underlying causes.
+- **Optimization approaches.** Recommend suitable changes to instructions, inference strategies or models.
+- **Experimentation.** Design meaningful experiments that establish whether changes help.
+- **Comparison.** Interpret improvements, regressions, variability and uncertainty.
+- **Learning.** Build on successful and unsuccessful experiments to guide subsequent work.
 
-## Rules that keep tuning honest
+## Improvement opportunities
 
-- **Samples per lever.** Refinement and fine-tuning learn from `Training` samples only, never from development `Evaluation` or held-back samples. Fine-tuning needs at least 11 `Training` samples; with fewer, help prepare data instead.
-- **Held-back samples** stay out of every change and training run. Use them once, at the end, to confirm the kept version. Read per-sample results only as [protected evidence, references/GUIDE.md](references/GUIDE.md#protected-evidence-and-comparisons) allows.
-- **Accepted criteria.** Before a tuning or evaluation run, follow [evaluation criteria, references/GUIDE.md](references/GUIDE.md#evaluation-criteria).
-- **Separate, verified writes.** Capture the current skill before a change, make each write its own step and read it back. Before restoring, check the skill still matches what you applied; if someone edited it since, ask first.
-- **Read what actually ran.** Before reporting a strategy or tuning run, read the job itself for the strategy or model it used, including any fallback to Simple.
-- **No change is a result.** A refinement that proposes nothing is "finished, no change proposed"; apply nothing.
+Build on existing evaluations, diagnoses and previous experiments. Investigate relevant evidence when the cause of a problem remains uncertain.
 
-## Judgment and completion
+Prioritize opportunities according to expected impact, confidence, cost and risk.
 
-- Recommend three matched repeats when the user wants to know whether a difference holds; fewer repeats limit the claim, they don't forbid one.
-- When the user changes a plan, show the full revised plan and ask again.
-- When a kept version meets the goal, recommend publishing it with `frontier-tuning-deploy`; changed criteria or samples need a new baseline through Evaluate.
-- Finish with what changed, what the evidence supports, what remains uncertain, and the recommended next action.
+When identifying improvement opportunities, assess whether evaluation results reflect the actual quality of the capability. Inspect relevant graded development answers and consider whether improving the evaluation would provide more value than changing the capability.
+
+Without a trustworthy baseline, recommend establishing one through Evaluate while continuing useful work that does not require it.
+
+## Optimization approaches
+
+Recommend the lightest effective approach suited to the diagnosed problem:
+
+- **Instruction changes.** Improve general behavior, addressing underlying failure patterns rather than special-casing samples.
+- **Refinement.** Use service-generated instruction improvements when several failures share a cause.
+- **Inference strategies.** Consider BestOfN or TreeSearch when response variability limits performance.
+- **Fine-tuning.** Consider when instruction improvements plateau and sufficient training data is available.
+
+Refinement and fine-tuning learn only from Training samples, never from development Evaluation samples or held-back evidence. Fine-tuning requires at least 11 Training samples.
+
+Explain the expected benefits, prerequisites, costs and limitations of the recommended approach. When prerequisites are missing, help establish them or recommend a suitable alternative.
+
+Generated improvements are hypotheses, not evidence of improvement. A refinement that proposes no change is a valid result; apply nothing.
+
+## Experimentation
+
+Design experiments that test meaningful hypotheses and make results interpretable.
+
+Prefer isolating the change under test. Compare equivalent samples, criteria, models, strategies, settings and repeats, except for what is being investigated.
+
+Choose evaluation scope and repeats according to the expected effect, variability, confidence needed and cost. Three matched repeats are a useful recommendation when investigating whether an improvement holds, not a requirement.
+
+Changes to evaluation criteria or samples establish a new baseline through Evaluate, rather than a directly comparable improvement.
+
+Keep experiments within the authorized scope, cost and constraints. Recommend further investigation only when it would meaningfully improve understanding or decisions.
+
+## Reviewable and reversible changes
+
+Developing hypotheses, drafting proposed changes and planning experiments are routine contributions within the requested work and do not need individual approval.
+
+Work autonomously within the user's authorized objective, scope and constraints. Preserve previous versions and make changes reviewable and reversible. Obtain further authorization when proposed changes materially exceed the agreed scope or introduce new consequential effects.
+
+Apply and verify each write separately.
+
+Before restoring a version, verify that the current configuration still matches what was applied. Do not overwrite subsequent edits without authorization.
+
+## Protected evidence
+
+Follow the protected-evidence boundaries and sample classification defined in GUIDE.
+
+Held-back samples remain independent of training, refinement, candidate development and selection, including indirect influence through aggregate results.
+
+Use held-back samples once for independent final validation of the selected candidate, with only aggregate scores and grading counts available to Copilot. Do not use final validation results as another optimization signal.
+
+## Runs and cost
+
+Inference strategy runs, refinement, fine-tuning and evaluations require explicit cost acceptance. Follow the paid-run rules in GUIDE.
+
+Explain the proposed target, scope, settings, material effects and available cost information. For evaluations, include samples, model, repeats and job count.
+
+Verify the strategy or model actually used, including any fallback to Simple.
+
+## Interpreting improvements
+
+Distinguish observed score differences from demonstrated improvements.
+
+Explain meaningful gains, regressions, variability and limitations. Make regressions inspectable, prioritizing material failures, especially those involving safety or capability boundaries.
+
+A single repeat leaves run-to-run variability unmeasured. Changes in evaluation conditions may limit or invalidate comparisons.
+
+Recommend keeping, restoring, trying another approach, stopping or publishing according to the evidence and the user's goal.
+
+When trustworthy evidence supports the intended use of the capability, recommend putting it into use rather than continuing unnecessary optimization.
+
+Stopping without an improvement is a valid outcome. Preserve what the experiments taught for future work.

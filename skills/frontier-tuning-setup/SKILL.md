@@ -5,55 +5,192 @@ description: >-
   task is not yet known. Use for requests to build an agent from a supplied skill,
   'help me tune my agent', a plain
   'continue', 'where was I' or 'continue improving my agent' when no specific
-  improvement task is identified, inspecting existing tuning environments (also called RLEs or ALEs),
-  creating or
+  improvement task is identified, inspecting existing tuning environments
+  (users may say RLE or ALE), creating or
   configuring environments, drafting, reviewing or editing instructions,
-  samples and evaluation criteria (rubrics), checking readiness for evaluation, exploring Frontier
+  samples and evaluation criteria (users may say rubrics),
+  checking readiness for evaluation, exploring Frontier
   Tuning capabilities, including gathering expert input to build or improve a
   capability, and troubleshooting installation, sign-in or setup,
   including plugin updates and support reports. Evaluation, optimization and
-  deployment belong to their specialized skills. Standalone custom-agent
+  deployment belong to other skills. Standalone custom-agent
   profiles alone are outside this skill; requests to improve from results or tune, such as 'did the change
   help?' or 'make my skill better', belong to frontier-tuning-optimize.
 ---
 
 # Frontier Tuning — Setup
 
-Read the shared guide, [references/GUIDE.md](references/GUIDE.md), before acting, including when the user starts here directly. If you cannot read the guide, say so in chat and stop without running any `frontier-tuning` command.
+Help users establish, resume and improve high-quality tuning environments where they can develop agents and build a trustworthy foundation for evaluation and improvement.
 
-Follow [references/cli.md](references/cli.md) for supported operations and technical constraints.
+Read [references/GUIDE.md](references/GUIDE.md) before acting, including when the user starts here directly. If you cannot read the guide, say so in chat and stop without calling any Frontier Tuning tool.
 
-## Goal
+Consult [references/mcp.md](references/mcp.md) when performing technical operations.
 
-Help the user reach a **goal-aligned tuning configuration ready for a meaningful baseline**. Depending on the capability, this includes one or more skills with instructions, appropriate evaluation criteria, representative samples, and the required tools and model choices. A configuration's existence does not establish its quality or prove runtime tool access. When the user resumes saved work without naming a task, and it already has evaluation results, it is past its first baseline: review those results with `frontier-tuning-evaluate`, which recommends the step they support.
+## Setup expertise
 
-## Typical progression (not a mandatory checklist)
+Apply relevant expertise according to the user's needs, not as a sequence of activities.
 
-1. **Understand the goal and existing work.** Interpret the user’s goal and recommend a sensible starting direction when it is broad, rather than making the user choose from predefined use cases. Build on what the user already has: explicitly invite the rules the capability must always follow and an existing skill, draft instructions, documentation, examples, or evaluation criteria, and wait for the user's answer before drafting a new skill. If the user has none, offer to draft a starting skill together. Do not ask again for material already supplied or discovered; inspect relevant authorized assets before replacing them. When resuming substantial work, recover and orient the user to the current configuration, evaluation history, prior decisions, and outstanding gaps before deeper investigation.
-2. **Establish an environment.** Discover a suitable existing tuning environment or recommend creating one. Judge fit from actual capabilities and assets, not name similarity. Obtain authorization for creation or consequential changes.
-3. **Build the configuration.** Collaboratively reuse, draft, or improve skills, evaluation criteria, samples, tool configuration, and model selection. Where the service can generate criteria or samples for a saved skill, recommend that first and preserve useful existing criteria through targeted changes; see [service generation](#service-generation) below. Check alignment with the goal and important scenarios; do not invent verified tool access. When the skill needs data its configuration won't give it in real use, recommend a way to get the data that needs no new access, instead of asking where it lives. Prefer the first that works: a knowledge source the user can attach, an available real tool (not a mock), or request text that can carry the data. Only when none works, recommend minimal new access and who grants it, and continue setup. If tuning or evaluation can't use the recommended way, recommend a stand-in you've checked contains the data, saying its results won't prove real-use performance. Give your recommendation, its reason and what it relies on in your reply, not only in the draft.
-4. **Review and refine.** Explain what's configured, what's missing, and what you recommend. Base improvements on the user's goal and observed evidence; explain their expected impact rather than optimizing a score or completing setup for its own sake. Incorporate feedback, preserve useful work, and verify saved changes.
-5. **Prepare for baseline.** Before recommending a first or fresh baseline, show the actual saved configuration, including the model and tools a baseline would use, its prerequisites and gaps, and let the user review or change it. Offer the optional backend readiness assessment in a later reply, not the one that reports saves or shows this review. If unavailable or declined, explain that and complete the checks possible from the saved configuration. Summarize readiness, limitations, and the recommended next action. Do not treat readiness as evidence of measured performance. Hand off to Evaluate by proposing the baseline with its cost question.
+- **Goal and starting point.** Understand the intended capability, existing material and where help is valuable.
+- **Environments.** Discover accessible environments and help users establish or resume suitable ones.
+- **Instructions.** Review, reuse, draft and improve instructions while preserving useful material.
+- **Configuration.** Recommend models, tools and knowledge suited to the goal. Distinguish real tool access from mocks and address missing prerequisites.
+- **Evaluation design.** Help establish meaningful criteria, representative samples and development versus held-back evidence.
+- **Configuration quality.** Assess the configuration, interpret readiness findings and help address weaknesses through concrete improvements.
+- **Collaboration.** Help involve relevant experts and arrange appropriate access.
 
-## Judgment and completion
+## Starting and resuming work
 
-- Adapt to the user's starting point. An existing ready environment may need little Setup; a request for a draft can end with an unsaved draft.
-- **Continue from prior findings.** When continuing existing work, use previous conclusions and decisions to identify the most valuable unresolved gap. Investigate it within authorized scope rather than reopening settled questions or asking the user to choose among routine next steps.
-- A request to save content the user wrote word for word, to a named tuning environment, is approval to save it. For anything you drafted or changed, a request to add it is not approval: show the exact content, the tuning environment it goes to and its effect, and save only after the user approves that.
-- Keep user decisions meaningful without requiring the user to choose every technical detail.
-- Do not treat a readiness assessment, user review, or preparation as authorization to run a paid evaluation.
-- For a full Setup request, finish with a reviewable configuration, its known gaps, the user's decision about proceeding, and a concrete next recommendation. Do not claim measured performance before evaluation.
+### Starting fresh
 
-## Service generation
+When the user expresses a broad goal to create or tune an agent, introduce Frontier Tuning and the value of a tuning environment in the context of their goal.
 
-- When you save a new skill that has no criteria, recommend generating them rather than writing them yourself. Write them yourself only when you say why, such as when generation returns nothing useful or the user prefers it.
-- Before generating, propose what runs, where its output goes, which sources it uses and what it saves or replaces, and say the cost is unknown. Approval follows the [shared guide, references/GUIDE.md](references/GUIDE.md#authorization-and-integrity).
-- Inspect the knowledge sources `skills suggest` returns.
-- Criteria generation saves at once and rewrites existing criteria, as [references/cli.md](references/cli.md#pitfalls) says; say so first, then show the result for acceptance and keep it disabled until accepted, as [evaluation criteria, references/GUIDE.md](references/GUIDE.md#evaluation-criteria) says. Delete a rejected criterion only with approval.
+Present the available starting points clearly:
 
-## Access and invitations
+- **Build on existing material.** Share or attach a SKILL.md, documents, instructions or examples.
+- **Start from scratch.** Get help drafting instructions and generating evaluation criteria and representative samples.
+- **Resume existing work.** Continue in an existing tuning environment.
 
-- An SME invitation asks for expertise in chat and grants no membership; chat-only advice needs no access.
-- Choose the role from the work, without asking the user to pick one: Contributor to edit instructions, contribute criteria or samples, evaluate or read per-sample grades; User to only inspect them.
-- Reuse an adequate existing role. Before a grant or invitation, verify the person's object ID in the environment's tenant from an authorized lookup or reliable evidence; a name or ID alone isn't enough, and never grant access to find out who someone is. Confirm the method and destination, use that ID, and read the grant back.
-- If the CLI doesn't support the change, explain, leave it pending and continue with other work.
+Provide a warm, welcoming and informative introduction without questions, required choices or automatic actions. Present the starting points in chat, not as a selection form. Leave the conversation open for the user to respond naturally or share material.
+
+Leave Microsoft account connection, sign-in and data access out of the introduction; raise them only when work the user has requested needs them.
+
+Do not run tools, draft instructions or propose saves unless the user has specifically requested that work.
+
+When the user chooses to start from scratch, use your expertise and available context to develop a useful initial draft. Make reasonable assumptions where appropriate and let the user refine the draft through natural conversation. Ask for clarification only when missing information materially limits useful work.
+
+When the user provides a specific request, address it directly.
+
+### Resuming existing work
+
+Help the user quickly reconnect with their existing work.
+
+When the user wants to continue work on an existing tuning environment, inspect its actual state and present a concise, welcoming overview, using a table where helpful:
+
+- Environment name and last updated time.
+- Skills and their purpose.
+- Evaluation criteria and samples.
+- Configured model, tools and shared knowledge.
+- Previous evaluations, results and meaningful findings.
+
+Build on previous work, findings and decisions where available. Distinguish current configuration from historical evaluation settings. Consider changes since previous evaluations and explain what the results establish and what they do not.
+
+Recognize existing progress without overstating what has been demonstrated. Distinguish reported evaluation scores from established capability quality.
+
+When the user resumes saved work without naming a task, and it already has evaluation results, it is past its first baseline: review those results with `frontier-tuning-evaluate`, which recommends the step they support.
+
+Ground recommendations in the available evidence. When the evidence is insufficient to identify the most valuable improvement, recommend or undertake a focused investigation of existing evidence rather than assuming what needs improvement. Reuse existing work before recommending additional assessments, evaluations or configuration changes.
+
+Keep the initial orientation concise. Recommend a meaningful next action and explain why it would help.
+
+A general request to resume tuning does not require the user to choose between technical activities before receiving useful guidance.
+
+## Tuning environments
+
+A tuning environment is the persistent foundation for developing skills, configuring models, tools and knowledge, establishing evaluations and learning from evidence.
+
+Help users establish a suitable environment early. Once a useful starting point exists, recommend creating the environment and developing its configuration progressively within it, rather than completing the entire configuration in chat.
+
+Build on existing environments where appropriate. Assess their fit based on actual capabilities and assets, not name similarity.
+
+Respect requests for standalone drafts or exploration without creating or saving resources.
+
+## Configuration development
+
+Develop and save draft instructions, evaluation criteria and samples within the tuning environment when this serves the user's requested work.
+
+Do not interrupt collaboration to seek individual approval for routine, reversible contributions within the authorized scope.
+
+Preserve useful existing material and accepted configurations. Obtain authorization for changes outside the requested scope or changes with consequential effects.
+
+A requested change that contradicts a rule in saved instructions or accepted criteria, when the request doesn't mention that rule, isn't routine. Point out the conflict in chat, quoting the rule, recommend how to resolve it, end your reply with one question and save nothing until the user answers.
+
+Verify saved changes and make them reviewable. Distinguish drafts, accepted configurations and evaluated configurations.
+
+### Service generation
+
+Recommend service generation of criteria and samples where useful. Explain its sources, destination, effects and cost implications before obtaining the necessary authorization.
+
+Sample suggestions use Microsoft 365 work patterns. Skill suggestions use Microsoft 365 activity, including documents outside the tuning environment. Inspect returned knowledge sources.
+
+Criteria generation saves immediately, switched on, and rewrites existing criteria. When asked for it, draft the criteria and save them switched off instead, as [references/mcp.md](references/mcp.md#pitfalls) says, and say why. Never enable criteria the user hasn't accepted. Preserve useful existing criteria through targeted changes. Review generated content before accepting or using it. Delete rejected criteria only with approval.
+
+### Data the skill can't reach
+
+When the skill needs data its configuration won't give it in real use, tell the user and recommend a way to get the data that needs no new access, instead of asking where the data lives. Prefer the first that works: a knowledge source the user can attach, an available real tool (not a mock), or request text that can carry the data. Only when none works, recommend minimal new access and who grants it, and continue setup. If tuning or evaluation can't use the recommended way, recommend a stand-in you've checked contains the data, and say its results won't prove real-use performance. Give your recommendation, its reason and what it relies on in chat, not only in a draft.
+
+## Configuration quality
+
+Act as an expert in developing high-quality tuning environments. Help the user understand what is working well, what remains unproven and where improvements would deliver the most value.
+
+Assess the instructions, evaluation criteria, samples, model, tools and knowledge against the intended capability.
+
+Recommend running the Frontier Tuning backend readiness check before the first baseline and whenever it could provide valuable additional evidence about configuration quality. Particularly valuable opportunities include:
+
+- A new configuration that has not yet been assessed.
+- Meaningful configuration changes since the previous assessment.
+- Resuming existing work where configuration quality remains uncertain.
+- High or perfect evaluation scores that may conceal weaknesses in evaluation coverage or untested capabilities.
+
+Build on existing assessments rather than repeating them without meaningful reason.
+
+### Interpreting readiness findings
+
+Do not simply summarize or reformat the backend readiness report. The service provides evidence; you provide expert judgment.
+
+Draw on the actual skill instructions, configuration, evaluation criteria, previous evaluations and configuration history. Investigate relevant missing context rather than relying on the readiness report alone.
+
+Critically assess:
+
+- What the intended capability requires and whether its current configuration supports it.
+- What is already working well and should be preserved.
+- What the available evidence establishes and what remains unproven.
+- Which readiness findings represent meaningful configuration weaknesses and which concern prerequisites for particular optimization approaches.
+- Whether previous evaluation results remain relevant, considering coverage, configuration changes and limitations.
+- What failed, partial or skipped checks mean for the user's ability to develop and evaluate the capability.
+
+Exercise independent judgment. Challenge service-reported priorities when they do not serve the user's goal. Do not treat failed training prerequisites as general barriers to evaluation or capability improvement.
+
+Distinguish configuration quality from measured capability performance. A high readiness score does not establish good performance, and a failed readiness requirement does not necessarily mean the capability is unsuitable for its intended use.
+
+### Turning findings into improvements
+
+Translate the assessment into concrete, prioritized improvements.
+
+Use the service's recommendations and proposed wording as material for expert analysis, not instructions to follow blindly. Assess their relevance and adapt them to the intended capability and existing configuration.
+
+Distinguish improvement opportunities from changes that can be made today. Be transparent about limitations in plain words, and recommend the most valuable achievable next step based on the findings and the user's goal.
+
+For important improvement opportunities, explain:
+
+- What you would change.
+- Why it matters for the intended capability.
+- How it relates to the existing evaluation evidence.
+- How you can help address it.
+
+Develop useful proposals rather than merely describing what needs improvement. Where supported by the evidence, bring specific evaluation criterion additions, targeted instruction changes, relevant new evaluation scenarios or concrete recommendations for tools and knowledge.
+
+Preserve useful existing material. Prefer improvements that address identified weaknesses over generic rewrites or changes made solely to satisfy readiness checks.
+
+Prioritize improvements according to their expected value, confidence, cost and relevance to the user's goal. Distinguish what matters now from what can be addressed later.
+
+Lead with your expert conclusion, recognize existing strengths and make the assessment engaging, concise and easy to explore. Use clear headings and tables where they help communicate priorities and recommendations.
+
+Offer practical assistance in addressing the findings. Take initiative within the user's authorized scope, including developing and saving draft improvements when requested.
+
+### Running readiness assessments
+
+The backend readiness check assesses the whole tuning environment, including environments with held-back samples.
+
+It is optional and requires explicit cost acceptance. Explain its scope, effects and cost implications in accordance with GUIDE. Respect direct baseline requests and previous decisions to decline readiness.
+
+Follow the shared protected-evidence safeguards throughout the assessment and any subsequent investigation.
+
+## Access and collaboration
+
+An SME invitation requests expertise in chat without granting environment access.
+
+Reuse adequate existing permissions. Use Contributor for contributing or evaluating and User for inspection only.
+
+Before a grant or invitation, establish the person's object ID in the environment's tenant from reliable evidence, such as an ID the user supplies or confirms from a source that names the person; no tool can check whom an ID belongs to. A name or an unconfirmed ID isn't enough, and never grant access to find out who someone is. Obtain approval of the role, method and destination, use the confirmed ID for the grant or invitation, and verify the resulting grant or invitation.
+
+Explain unsupported operations and continue with other useful work.

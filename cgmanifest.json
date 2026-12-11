@@ -1,5 +1,186 @@
 {
   "$schema": "https://json.schemastore.org/component-detection-manifest.json",
   "version": 1,
-  "registrations": []
+  "registrations": [
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@azure/msal-common",
+          "version": "16.17.0"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@azure/msal-node",
+          "version": "7.2.3"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@azure/msal-node-extensions",
+          "version": "5.6.3"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@azure/msal-node-runtime",
+          "version": "0.20.6"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "buffer-equal-constant-time",
+          "version": "1.0.1"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "ecdsa-sig-formatter",
+          "version": "1.0.11"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "jsonwebtoken",
+          "version": "9.0.3"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "jwa",
+          "version": "2.0.1"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "jws",
+          "version": "4.0.1"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "lodash.includes",
+          "version": "4.3.0"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "lodash.isboolean",
+          "version": "3.0.3"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "lodash.isinteger",
+          "version": "4.0.4"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "lodash.isnumber",
+          "version": "3.0.3"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "lodash.isplainobject",
+          "version": "4.0.6"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "lodash.isstring",
+          "version": "4.0.1"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "lodash.once",
+          "version": "4.1.1"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "ms",
+          "version": "2.1.3"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "safe-buffer",
+          "version": "5.2.1"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "semver",
+          "version": "7.8.5"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "zod",
+          "version": "4.6.7"
+        }
+      }
+    }
+  ]
 }
