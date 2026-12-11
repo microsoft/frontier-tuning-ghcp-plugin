@@ -426,3 +426,19 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+# The Frontier Tuning release writes these paths. Keep these rules last.
+!/README.md
+!/plugin.json
+!/mcp.json
+!/mcp/
+!/mcp/**
+!/THIRD_PARTY_NOTICES.txt
+!/skills/
+!/skills/**
+!/com.github.copilot/
+!/com.github.copilot/**
+!/package-manifest.json
+!/LICENSE
+!/cgmanifest.json
+!/.gitattributes
+!/.gitignore

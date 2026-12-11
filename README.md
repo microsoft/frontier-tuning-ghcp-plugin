@@ -38,10 +38,10 @@ After installing the plugin, try asking Copilot:
 ### Requirements
 
 - GitHub Copilot app is the preferred way to use the plugin. It can also be used with the GitHub Copilot CLI.
-- For service operations, the
-  [Frontier Tuning CLI 1.x](https://aka.ms/ft-cli/start), signed in with
-  access to Frontier Tuning. You can explore Frontier Tuning and draft
-  instructions in chat without connecting to the service. The plugin will help you install and sign in to the Frontier Tuning CLI if it's not already done.
+- For service operations, a work account with access to Frontier Tuning, and
+  [Node.js](https://nodejs.org/) 20.3 or later, which runs the plugin's
+  `frontier-tuning` MCP server. You can explore Frontier Tuning and draft
+  instructions in chat without connecting to the service.
 
 ### Install
 
@@ -64,14 +64,21 @@ build or improve.
 
 ### Update
 
-To update the plugin, open **Customize**, then **Plugins**, in the GitHub
-Copilot app and update `frontier-tuning`, or run this command in a terminal:
+We recommend keeping automatic updates enabled to stay up to date with the
+latest improvements.
+
+**GitHub Copilot app:** open **Customize**, select **Installed**, then in
+**Plugins** select the arrow next to **Update** and enable
+**Automatic updates**. You can also select **Update** to update manually.
+
+**GitHub Copilot CLI:** to turn on automatic updates, run
+`/settings autoUpdate true` in a Copilot session. To update manually, run:
 
 ```sh
 copilot plugin update frontier-tuning
 ```
 
-After an update, start a new session to use the new version.
+Start a new session after updating manually to use the latest version.
 
 ### Install directly from this repository
 
@@ -82,7 +89,18 @@ repository instead, then start a new session:
 copilot plugin install microsoft/frontier-tuning-ghcp-plugin
 ```
 
-Update a direct install as [Update](#update) describes.
+A direct install doesn't update automatically. To update it, run
+`copilot plugin update frontier-tuning`, then start a new session.
+
+### Sign in
+
+The first time Copilot uses the service, the plugin signs you in with your
+work account through your system's Microsoft sign-in, which may show a sign-in
+window. The plugin keeps that sign-in, encrypted, for later sessions.
+
+This uses your system's sign-in broker: Web Account Manager on Windows, Company
+Portal on macOS and Microsoft Identity Broker on Linux. On macOS and Linux,
+install and sign in to that app first.
 
 ## Troubleshooting
 
@@ -96,6 +114,5 @@ If Copilot doesn't recognize the plugin, run `copilot plugin list`, check that
 
 ## More information
 
-- [Frontier Tuning CLI documentation](https://aka.ms/ft-cli/start)
 - [Security](https://github.com/microsoft/frontier-tuning-ghcp-plugin/blob/main/SECURITY.md)
 - [MIT License](https://github.com/microsoft/frontier-tuning-ghcp-plugin/blob/main/LICENSE)
