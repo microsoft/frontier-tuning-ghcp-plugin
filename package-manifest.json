@@ -1,8 +1,8 @@
 {
   "name": "frontier-tuning",
-  "version": "1.3.0",
-  "buildId": "11c4d2459aa9627ed4877dc47da3d0e300cb1e93d4af818ed8ffdb6d34c0338c",
-  "aleBackend": "cli",
+  "version": "1.3.11",
+  "buildId": "0a10048337f8f7ac9d1b41ee91ab2b0089be2fc03cb8e75772b00efdc98095e7",
+  "aleBackend": "kserving",
   "target": {
     "runtime": "node",
     "minimumNodeMajor": 20
@@ -14,7 +14,79 @@
     },
     {
       "path": "THIRD_PARTY_NOTICES.txt",
-      "sha256": "e1ae420d052fe5d6f39faa1f7c0957313475c9d518e1c74bafffdfba249f2f91"
+      "sha256": "de0c0773d0c414ca77c2ca6caf50c1d4f0777a028866b9db7f97774880efbd54"
+    },
+    {
+      "path": "com.github.copilot/extensions/frontier-tuning/extension.mjs",
+      "sha256": "df2c9a3ea4dbfd4845b9f3d6cc653c39a4e7a3c2fb2c72abc50f7f4fc43d1900"
+    },
+    {
+      "path": "com.github.copilot/extensions/frontier-tuning/node_modules/@azure/msal-node-runtime/dist/index.cjs",
+      "sha256": "0ef1570ff05e7e852f126d69fbde4d1a7b4be33e19b1ffa05a4ea9785674f5cc"
+    },
+    {
+      "path": "com.github.copilot/extensions/frontier-tuning/node_modules/@azure/msal-node-runtime/dist/linux/rhel10/x64/libmsalruntime.so",
+      "sha256": "001f2b72b0b37084c80ec524d3ca73b070ca485863c87572f3c6f06732b93a1e"
+    },
+    {
+      "path": "com.github.copilot/extensions/frontier-tuning/node_modules/@azure/msal-node-runtime/dist/linux/rhel10/x64/msal-node-runtime.node",
+      "sha256": "50f661787584dae9a9bcbba025e0043970a16bbc9dff33c96c0460e4c913e99d"
+    },
+    {
+      "path": "com.github.copilot/extensions/frontier-tuning/node_modules/@azure/msal-node-runtime/dist/linux/rhel8_9/x64/libmsalruntime.so",
+      "sha256": "957a1e459eef692b70d0044cbd2401f334053a1b4f52bccc2e11d99a7b131d89"
+    },
+    {
+      "path": "com.github.copilot/extensions/frontier-tuning/node_modules/@azure/msal-node-runtime/dist/linux/rhel8_9/x64/msal-node-runtime.node",
+      "sha256": "5b06cf746880268ca3fc9216939d165f97a8a9263728699c6ecb87b46f6b4928"
+    },
+    {
+      "path": "com.github.copilot/extensions/frontier-tuning/node_modules/@azure/msal-node-runtime/dist/linux/ubuntu/x64/libmsalruntime.so",
+      "sha256": "e046e2342725509df7a2d87b06ffba2241aebd4d92996f027e13ec7efb2d4a8e"
+    },
+    {
+      "path": "com.github.copilot/extensions/frontier-tuning/node_modules/@azure/msal-node-runtime/dist/linux/ubuntu/x64/msal-node-runtime.node",
+      "sha256": "1075584cba5ef15a24090a4a92227efb00810d08ede09179f194756b37a8aa3d"
+    },
+    {
+      "path": "com.github.copilot/extensions/frontier-tuning/node_modules/@azure/msal-node-runtime/dist/macos/arm64/libmsalruntime_arm64.dylib",
+      "sha256": "24e90a68a669f59430e982e9f628d4fb8878c134da25272468e51daa9f498c19"
+    },
+    {
+      "path": "com.github.copilot/extensions/frontier-tuning/node_modules/@azure/msal-node-runtime/dist/macos/arm64/msal-node-runtime.node",
+      "sha256": "0139daad3da5282cb14ae3d78198f59b02cae124cbafd42d64f94ecb4b05fa05"
+    },
+    {
+      "path": "com.github.copilot/extensions/frontier-tuning/node_modules/@azure/msal-node-runtime/dist/macos/x64/libmsalruntime_x64.dylib",
+      "sha256": "9b3b7ef1256d85473af26be6f35036a4f9bf8462cea3d0bede1551872e4a264b"
+    },
+    {
+      "path": "com.github.copilot/extensions/frontier-tuning/node_modules/@azure/msal-node-runtime/dist/macos/x64/msal-node-runtime.node",
+      "sha256": "79bdb7e562f6c35e3c2664db161d16ef0ee9a991836f7ec1016161997e532689"
+    },
+    {
+      "path": "com.github.copilot/extensions/frontier-tuning/node_modules/@azure/msal-node-runtime/dist/windows/arm64/msal-node-runtime.node",
+      "sha256": "28eefd9bdfc1721e648efb5cf71538b6760efbec42347be59b0c4028999b2bd1"
+    },
+    {
+      "path": "com.github.copilot/extensions/frontier-tuning/node_modules/@azure/msal-node-runtime/dist/windows/arm64/msalruntime_arm64.dll",
+      "sha256": "c3144caa4e90f3c50070e79c32e1ec14de058767f947a3148cadc63bf7ac1f37"
+    },
+    {
+      "path": "com.github.copilot/extensions/frontier-tuning/node_modules/@azure/msal-node-runtime/dist/windows/x64/msal-node-runtime.node",
+      "sha256": "3caeeaf0acda9114f3d0fe56c127eaa4df06197fad306473d6df74ad74cce5d9"
+    },
+    {
+      "path": "com.github.copilot/extensions/frontier-tuning/node_modules/@azure/msal-node-runtime/dist/windows/x64/msalruntime.dll",
+      "sha256": "37df91917c1aae8d4f5f2bc6414b7660b81657994309dad1a7282ce6dd0d429a"
+    },
+    {
+      "path": "com.github.copilot/extensions/frontier-tuning/node_modules/@azure/msal-node-runtime/package.json",
+      "sha256": "6da7edb31341315c63aab6c45e772c375736e913bc2bf76137cb161307e65793"
+    },
+    {
+      "path": "com.github.copilot/extensions/frontier-tuning/ui/app.js",
+      "sha256": "4b378c061345d035f823ed0c8b5d0fc117a6b8241d6af956dfca874128005578"
     },
     {
       "path": "mcp.json",
@@ -86,11 +158,15 @@
     },
     {
       "path": "mcp/server.mjs",
-      "sha256": "7f0f9092264acd212e03ac7a1d22c32a39694569607a7353071d9a42662c22f9"
+      "sha256": "7242b2ee4d931109e6210a1995036ffa4ff969c2c8f0a90f8aae24a5116a8a23"
     },
     {
       "path": "plugin.json",
-      "sha256": "fbbb133a2cd279333fc12010431de8035e876273700760ac4a71ef4a8b81afca"
+      "sha256": "d97a0ee605a9bf883cece094a312d75f48435b9c9cb5367ecb62ca93ba5ea823"
+    },
+    {
+      "path": "skills/canvas.md",
+      "sha256": "4dadf6b865004b17b8d0af0936ea3dea9b458147a7c66cea156072ae188d4199"
     },
     {
       "path": "skills/frontier-tuning-deploy/SKILL.md",
@@ -98,7 +174,7 @@
     },
     {
       "path": "skills/frontier-tuning-deploy/references/GUIDE.md",
-      "sha256": "6a5b9267dba9a2792e5f8820443058a9d79275c13515fb4d991f9dc028886c3a"
+      "sha256": "52ed4a64e3ffaa36da27cef98e549f4a7030ae238fcda2971367ab321dbac777"
     },
     {
       "path": "skills/frontier-tuning-deploy/references/mcp.md",
@@ -106,11 +182,11 @@
     },
     {
       "path": "skills/frontier-tuning-evaluate/SKILL.md",
-      "sha256": "dbc7e7474a99d80d37ce2467c3b0baa9cc84287fb34ed9b98e25d67e99168d34"
+      "sha256": "ef2fa912eb93ce76ade5bd676944f84159c1bb2a1e7ff5ab93463f8bdbd949a0"
     },
     {
       "path": "skills/frontier-tuning-evaluate/references/GUIDE.md",
-      "sha256": "6a5b9267dba9a2792e5f8820443058a9d79275c13515fb4d991f9dc028886c3a"
+      "sha256": "52ed4a64e3ffaa36da27cef98e549f4a7030ae238fcda2971367ab321dbac777"
     },
     {
       "path": "skills/frontier-tuning-evaluate/references/mcp.md",
@@ -122,7 +198,7 @@
     },
     {
       "path": "skills/frontier-tuning-optimize/references/GUIDE.md",
-      "sha256": "6a5b9267dba9a2792e5f8820443058a9d79275c13515fb4d991f9dc028886c3a"
+      "sha256": "52ed4a64e3ffaa36da27cef98e549f4a7030ae238fcda2971367ab321dbac777"
     },
     {
       "path": "skills/frontier-tuning-optimize/references/mcp.md",
@@ -130,11 +206,11 @@
     },
     {
       "path": "skills/frontier-tuning-setup/SKILL.md",
-      "sha256": "0a99de9421365034cfbcb615cfc3fe6bb6530c71efd4d0c98f5aab40d7366f44"
+      "sha256": "1311db1c8b1e095c63345709dd7d20603a8738a646a6d3f1c0d17ea89a361ea8"
     },
     {
       "path": "skills/frontier-tuning-setup/references/GUIDE.md",
-      "sha256": "6a5b9267dba9a2792e5f8820443058a9d79275c13515fb4d991f9dc028886c3a"
+      "sha256": "52ed4a64e3ffaa36da27cef98e549f4a7030ae238fcda2971367ab321dbac777"
     },
     {
       "path": "skills/frontier-tuning-setup/references/mcp.md",

@@ -42,6 +42,402 @@
       "component": {
         "type": "npm",
         "npm": {
+          "name": "@emotion/hash",
+          "version": "0.9.2"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@floating-ui/core",
+          "version": "1.7.5"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@floating-ui/dom",
+          "version": "1.7.6"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@floating-ui/utils",
+          "version": "0.2.11"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@fluentui/keyboard-keys",
+          "version": "9.0.10"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@fluentui/react-aria",
+          "version": "9.17.17"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@fluentui/react-avatar",
+          "version": "9.11.11"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@fluentui/react-badge",
+          "version": "9.5.9"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@fluentui/react-button",
+          "version": "9.11.4"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@fluentui/react-context-selector",
+          "version": "9.2.22"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@fluentui/react-dialog",
+          "version": "9.18.7"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@fluentui/react-field",
+          "version": "9.5.7"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@fluentui/react-icons",
+          "version": "2.0.346"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@fluentui/react-input",
+          "version": "9.8.10"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@fluentui/react-jsx-runtime",
+          "version": "9.4.8"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@fluentui/react-label",
+          "version": "9.4.7"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@fluentui/react-link",
+          "version": "9.8.7"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@fluentui/react-menu",
+          "version": "9.25.10"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@fluentui/react-message-bar",
+          "version": "9.7.10"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@fluentui/react-motion",
+          "version": "9.16.6"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@fluentui/react-motion-components-preview",
+          "version": "0.15.11"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@fluentui/react-portal",
+          "version": "9.8.18"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@fluentui/react-positioning",
+          "version": "9.23.5"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@fluentui/react-provider",
+          "version": "9.22.24"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@fluentui/react-select",
+          "version": "9.5.9"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@fluentui/react-shared-contexts",
+          "version": "9.26.5"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@fluentui/react-skeleton",
+          "version": "9.7.8"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@fluentui/react-spinner",
+          "version": "9.8.8"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@fluentui/react-tabs",
+          "version": "9.12.7"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@fluentui/react-tabster",
+          "version": "9.26.20"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@fluentui/react-text",
+          "version": "9.6.22"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@fluentui/react-textarea",
+          "version": "9.7.9"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@fluentui/react-tooltip",
+          "version": "9.10.9"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@fluentui/react-utilities",
+          "version": "9.27.1"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@fluentui/tokens",
+          "version": "1.0.0-alpha.25"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@griffel/core",
+          "version": "1.21.2"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@griffel/react",
+          "version": "1.7.4"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@tanstack/history",
+          "version": "1.162.5"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@tanstack/query-core",
+          "version": "5.108.4"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@tanstack/react-query",
+          "version": "5.108.4"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@tanstack/react-router",
+          "version": "1.170.46"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@tanstack/react-store",
+          "version": "0.11.2"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@tanstack/router-core",
+          "version": "1.171.39"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "@tanstack/store",
+          "version": "0.11.2"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
           "name": "buffer-equal-constant-time",
           "version": "1.0.1"
         }
@@ -53,6 +449,15 @@
         "npm": {
           "name": "ecdsa-sig-formatter",
           "version": "1.0.11"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "jotai",
+          "version": "3.0.2"
         }
       }
     },
@@ -80,6 +485,15 @@
         "npm": {
           "name": "jws",
           "version": "4.0.1"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "keyborg",
+          "version": "3.498.0"
         }
       }
     },
@@ -159,6 +573,42 @@
       "component": {
         "type": "npm",
         "npm": {
+          "name": "openapi-fetch",
+          "version": "0.17.0"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "react",
+          "version": "19.3.1"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "react-dom",
+          "version": "19.3.1"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "rtl-css-js",
+          "version": "1.16.1"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
           "name": "safe-buffer",
           "version": "5.2.1"
         }
@@ -168,8 +618,44 @@
       "component": {
         "type": "npm",
         "npm": {
+          "name": "scheduler",
+          "version": "0.28.0"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
           "name": "semver",
           "version": "7.8.5"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "stylis",
+          "version": "4.4.0"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "tabster",
+          "version": "8.8.1"
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "npm",
+        "npm": {
+          "name": "use-sync-external-store",
+          "version": "1.6.0"
         }
       }
     },

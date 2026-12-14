@@ -103,6 +103,8 @@ Obtain explicit cost acceptance before running an evaluation, and follow the pai
 
 ## Interpreting results
 
+When you report finished results, first state the aggregate score from the latest results you read, with unscored results counted separately; when only aggregate results may be read, say their count is unavailable. If no score was produced, say so and why. Then interpret it.
+
 Help the user understand what the evidence establishes, what remains uncertain and what opportunities are worth pursuing.
 
 Recommend further investigation, configuration improvements, evaluation improvements or capability optimization according to the evidence and the user's goal.

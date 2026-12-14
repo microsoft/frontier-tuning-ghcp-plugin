@@ -51,7 +51,7 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 var define_FRONTIER_TUNING_BUILD_default;
 var init_define_FRONTIER_TUNING_BUILD = __esm({
   "<define:__FRONTIER_TUNING_BUILD__>"() {
-    define_FRONTIER_TUNING_BUILD_default = { version: "1.3.0", buildId: "11c4d2459aa9627ed4877dc47da3d0e300cb1e93d4af818ed8ffdb6d34c0338c", aleBackend: "cli" };
+    define_FRONTIER_TUNING_BUILD_default = { version: "1.3.0", buildId: "0a10048337f8f7ac9d1b41ee91ab2b0089be2fc03cb8e75772b00efdc98095e7", aleBackend: "kserving" };
   }
 });
 
@@ -36319,7 +36319,7 @@ var init_auth = __esm({
     init_private_protocol();
     AUTH_AUDIENCE = "https://substrate.office.com/knowledgegraph";
     AUTH_SCOPE = `${AUTH_AUDIENCE}/.default`;
-    authProviderSchema = external_exports.enum(["browser-pkce", "cli"]);
+    authProviderSchema = external_exports.enum(["browser-pkce"]);
     TOKEN_MARGIN_MS = 6e4;
     accountSchema = external_exports.object({ id: external_exports.string().min(1), username: external_exports.string().min(1) }).strict();
     oauthFailureCodeSchema = external_exports.enum([
@@ -36397,9 +36397,7 @@ var init_auth = __esm({
     authStateSchema = external_exports.object({
       epoch: external_exports.number().int().nonnegative(),
       provider: authProviderSchema,
-      // `delegated`: the CLI owns sign-in and no identity has been observed yet.
       phase: external_exports.enum([
-        "delegated",
         "signed-out",
         "connecting",
         "select-account",
@@ -51660,7 +51658,7 @@ var init_dist = __esm({
 });
 
 // src/auth/sign-in-client.ts
-var SIGN_IN_CLIENT_ID, SIGN_IN_AUTHORITY, SIGN_IN_SCOPE;
+var SIGN_IN_CLIENT_ID, SIGN_IN_AUTHORITY, tenantAuthority, SIGN_IN_SCOPE;
 var init_sign_in_client = __esm({
   "src/auth/sign-in-client.ts"() {
     "use strict";
@@ -51668,6 +51666,7 @@ var init_sign_in_client = __esm({
     init_auth();
     SIGN_IN_CLIENT_ID = "d8bb00d9-6108-4aba-b0d7-360e980e6e59";
     SIGN_IN_AUTHORITY = "https://login.microsoftonline.com/organizations";
+    tenantAuthority = (tenantId) => `https://login.microsoftonline.com/${tenantId}`;
     SIGN_IN_SCOPE = AUTH_SCOPE;
   }
 });
@@ -52859,12 +52858,15 @@ var init_native_broker = __esm({
     init_dist();
     init_auth();
     init_sign_in_client();
-    createBrokerApplication = async () => {
+    createBrokerApplication = async ({
+      onLoadFailure
+    } = {}) => {
       let plugin;
       try {
         const { NativeBrokerPlugin: NativeBrokerPlugin2 } = await Promise.resolve().then(() => (init_NativeBrokerPlugin(), NativeBrokerPlugin_exports));
         plugin = new NativeBrokerPlugin2();
-      } catch {
+      } catch (error62) {
+        onLoadFailure?.(error62);
         throw new AuthError("BROKER_UNAVAILABLE", { stage: "initialization" });
       }
       if (!plugin.isBrokerAvailable) throw new AuthError("BROKER_UNAVAILABLE", { stage: "initialization" });
@@ -53417,8 +53419,10 @@ var init_broker_driver = __esm({
         const windowHandle = await untilAborted(hostWindow, operation);
         operation.throwIfAborted();
         if (prompt) throw new AuthError("BUSY");
+        const tenant = options.pickAccountInTenant;
         const request = application.acquireTokenInteractive({
-          authority: SIGN_IN_AUTHORITY,
+          authority: tenant ? tenantAuthority(tenant) : SIGN_IN_AUTHORITY,
+          ...tenant ? { prompt: "select_account" } : {},
           scopes: [SIGN_IN_SCOPE],
           windowHandle,
           // MSAL opens a browser only without a broker, and this application never lacks one.
@@ -53445,7 +53449,7 @@ var init_broker_driver = __esm({
           await core.prepareSignIn(operation);
           const application = await loadBroker(operation);
           let result;
-          if (known) {
+          if (known && !options.pickAccountInTenant) {
             try {
               result = await silent(application, known, operation);
             } catch (error62) {
@@ -55461,14 +55465,16 @@ var init_compose = __esm({
       }
       const signingIn = auth(TERMINAL_SIGN_IN_MS);
       let signedIn;
+      let brokerUnavailable = false;
       try {
         signedIn = await signingIn.signIn(AbortSignal.timeout(TERMINAL_SIGN_IN_MS), true);
+        brokerUnavailable = !signedIn && signingIn.brokerUnavailable?.() === true;
       } finally {
         signingIn.close();
       }
       if (!signedIn) {
         write(
-          `${signingIn.brokerUnavailable?.() ? PROXY_MESSAGES.BROKER_UNAVAILABLE : PROXY_MESSAGES.TERMINAL_SIGN_IN_NOT_FINISHED}
+          `${brokerUnavailable ? PROXY_MESSAGES.BROKER_UNAVAILABLE : PROXY_MESSAGES.TERMINAL_SIGN_IN_NOT_FINISHED}
 `
         );
         return 1;
